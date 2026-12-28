@@ -1,7 +1,7 @@
 // Working mirrors. Each one films what is behind the bike along the true reflection of the rider's line of sight, a little
 // wider than flat glass would give, as real bike mirrors are. They take turns, so only one extra small picture is drawn per frame.
-import { THREE } from './gfx.js?v=car2';
-import { clamp } from './math.js?v=car2';
+import { THREE } from './gfx.js?v=car3';
+import { clamp } from './math.js?v=car3';
 
 const V = () => new THREE.Vector3(), M = V(), N = V(), D = V(), UP = V(), X = V(), Z = V(), E = V(), m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion();
 export const EYE = [0, 1.63, 0.01], LIMIT = 0.42;

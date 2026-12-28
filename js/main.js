@@ -1,55 +1,55 @@
 // Start-up, the frame loop, camera, and the flow between menu, lesson and ride.
-import { THREE, U, SMEAR } from './gfx.js?v=car2';
-import { TIERS, ORDER, guess, governor } from './quality.js?v=car2';
-import { makeTextures } from './textures.js?v=car2';
-import * as TR from './terrain.js?v=car2';
-import { makeGround } from './ground.js?v=car2';
-import { makeWater } from './water.js?v=car2';
-import { makeSky } from './sky.js?v=car2';
-import { makePost } from './post.js?v=car2';
-import { makeFlora } from './flora.js?v=car2';
-import { makeProps } from './props.js?v=car2';
-import { makeRider } from './rider.js?v=car2';
-import { makePerson, animateStander } from './people.js?v=car2';
-import { makeAnimal } from './animals.js?v=car2';
-import { makeRide, idle } from './sim.js?v=car2';
-import { stand, rescue, rpm, CRASH_TIME } from './physics.js?v=car2';
-import { buildSolids } from './world.js?v=car2';
-import { CARS, carSpec } from './car-specs.js?v=car2';
-import { makeInput, codeOf } from './input.js?v=car2';
-import { makeUI } from './ui.js?v=car2';
-import { makeAudio } from './audio.js?v=car2';
-import { store } from './store.js?v=car2';
-import { at, place, mood, roadOf } from './route.js?v=car2';
-import { makeMap, nearest, far, roadDistance } from './map.js?v=car2';
-import { pace } from './gait.js?v=car2';
-import { makePhoto } from './photo.js?v=car2';
-import { lookOf, tint } from './snap.js?v=car2';
-import { diary } from './diary.js?v=car2';
-import { makeLog } from './log.js?v=car2';
-import { makeBoard } from './board.js?v=car2';
-import { tidyCountry } from './flags.js?v=car2';
-import { sectionAt } from './route.js?v=car2';
-import { soft, placeAt } from './needs.js?v=car2';
-import { makePurse, rs, placeOf } from './purse.js?v=car2';
-import { POSTS } from './sites.js?v=car2';
-import { makeGifts } from './gifts.js?v=car2';
-import { DOGS, enclosed } from './course.js?v=car2';
-import { makeLamps } from './lamps.js?v=car2';
-import { START, NOON, RATE, restFor, clockText, dark } from './clock.js?v=car2';
-import { PLACES } from './sites.js?v=car2';
-import { makeFlame } from './flame.js?v=car2';
-import { makeMirrors } from './mirrors.js?v=car2';
-import { makeCockpit } from './cockpit.js?v=car2';
-import { lightTunnel } from './tunnel.js?v=car2';
-import { makeFriends, SPOT } from './friends.js?v=car2';
-import { makeRoom, makeCode, readCode, cleanName, MAX } from './room.js?v=car2';
-import { makeLink } from './net.js?v=car2';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=car2';
-import * as looks from './looks.js?v=car2';
-import { project } from './route.js?v=car2';
-import { clear } from './world.js?v=car2';
-import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car2';
+import { THREE, U, SMEAR } from './gfx.js?v=car3';
+import { TIERS, ORDER, guess, governor } from './quality.js?v=car3';
+import { makeTextures } from './textures.js?v=car3';
+import * as TR from './terrain.js?v=car3';
+import { makeGround } from './ground.js?v=car3';
+import { makeWater } from './water.js?v=car3';
+import { makeSky } from './sky.js?v=car3';
+import { makePost } from './post.js?v=car3';
+import { makeFlora } from './flora.js?v=car3';
+import { makeProps } from './props.js?v=car3';
+import { makeRider } from './rider.js?v=car3';
+import { makePerson, animateStander } from './people.js?v=car3';
+import { makeAnimal } from './animals.js?v=car3';
+import { makeRide, idle } from './sim.js?v=car3';
+import { stand, rescue, rpm, CRASH_TIME } from './physics.js?v=car3';
+import { buildSolids } from './world.js?v=car3';
+import { CARS, carSpec } from './car-specs.js?v=car3';
+import { makeInput, codeOf } from './input.js?v=car3';
+import { makeUI } from './ui.js?v=car3';
+import { makeAudio } from './audio.js?v=car3';
+import { store } from './store.js?v=car3';
+import { at, place, mood, roadOf } from './route.js?v=car3';
+import { makeMap, nearest, far, roadDistance } from './map.js?v=car3';
+import { pace } from './gait.js?v=car3';
+import { makePhoto } from './photo.js?v=car3';
+import { lookOf, tint } from './snap.js?v=car3';
+import { diary } from './diary.js?v=car3';
+import { makeLog } from './log.js?v=car3';
+import { makeBoard } from './board.js?v=car3';
+import { tidyCountry } from './flags.js?v=car3';
+import { sectionAt } from './route.js?v=car3';
+import { soft, placeAt } from './needs.js?v=car3';
+import { makePurse, rs, placeOf } from './purse.js?v=car3';
+import { POSTS } from './sites.js?v=car3';
+import { makeGifts } from './gifts.js?v=car3';
+import { DOGS, enclosed } from './course.js?v=car3';
+import { makeLamps } from './lamps.js?v=car3';
+import { START, NOON, RATE, restFor, clockText, dark } from './clock.js?v=car3';
+import { PLACES } from './sites.js?v=car3';
+import { makeFlame } from './flame.js?v=car3';
+import { makeMirrors } from './mirrors.js?v=car3';
+import { makeCockpit } from './cockpit.js?v=car3';
+import { lightTunnel } from './tunnel.js?v=car3';
+import { makeFriends, SPOT } from './friends.js?v=car3';
+import { makeRoom, makeCode, readCode, cleanName, MAX } from './room.js?v=car3';
+import { makeLink } from './net.js?v=car3';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=car3';
+import * as looks from './looks.js?v=car3';
+import { project } from './route.js?v=car3';
+import { clear } from './world.js?v=car3';
+import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car3';
 
 const Q = new URLSearchParams(location.search), canvas = document.getElementById('view'), breath = () => new Promise(r => setTimeout(r));
 const set = Object.assign({ quality: 'auto', gearbox: 'auto', help: 0.6, assist: 0, revs: true, sound: 0.8, engine: 0.8, music: 0.35, view: 'third', mirrors: 'car', flash: matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 2, pop: 0.8, nails: true, time: 'on' }, store.get('settings', {}));
@@ -82,7 +82,7 @@ async function boot() {
   const kinds = [...new Set(folk.map(f => f.k))]; for (const k of kinds) { makePerson(k, co); ui.progress(0.82 + 0.08 * (kinds.indexOf(k) + 1) / kinds.length); await breath(); } for (const f of folk) { const p = place(f.s, f.l, {}); f.r = makePerson(f.k, co); f.x = p.x; f.z = p.z; f.h = p.h; f.r.root.position.set(p.x, TR.height(p.x, p.z) + (Math.abs(f.l) < 5.4 ? 0.1 : 0), p.z); f.r.root.rotation.y = p.h + f.turn; f.r.root.scale.setScalar(0.95 + (f.s % 7) * 0.012); f.r.root.visible = false; scene.add(f.r.root); }
   for (let j = 0; j < 5; j++) { const a = makeAnimal('cow', j % 3, co); a.root.visible = false; scene.add(a.root); cows.push(a); await breath(); } for (let j = 0; j < DOGS.length; j++) { const a = makeAnimal('dog', j % 2, co); a.root.visible = false; scene.add(a.root); dogs.push(a); }
   makeDust(); sky.S.onThunder = () => audio.play('thunder'); ride = fresh(); makeMarks(); sync();
-  if (q.post) post = makePost(renderer, q); if (Q.has('bot')) { const { makeBot } = await import('./bot.js?v=car2'); bot = makeBot({ ramps: Q.get('bot') === 'ramps' }); }
+  if (q.post) post = makePost(renderer, q); if (Q.has('bot')) { const { makeBot } = await import('./bot.js?v=car3'); bot = makeBot({ ramps: Q.get('bot') === 'ramps' }); }
   addEventListener('resize', resize); resize(); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; closePhoto(); if (mode === 'ride' || mode === 'practice') { input.clear(); } ui.open('lost'); lostT = setTimeout(() => { store.set('tier', ORDER[Math.max(0, ORDER.indexOf(tier) - 1)]); location.reload(); }, 9000); }); canvas.addEventListener('webglcontextrestored', restored);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { bank(); if (mode === 'ride') board.tell(book, true); report(true); if ((mode === 'ride' || mode === 'practice') && !ui.kind && !bot) pause(); audio.suspend(true); } else { if (audio.on) audio.suspend(false); room?.link.nudge(); last = performance.now(); } });
   addEventListener('online', () => room?.link.nudge()); addEventListener('pagehide', () => { bank(); if (mode === 'ride') board.tell(book, true); keep(); }); setInterval(() => { if (mode === 'ride' && Date.now() - purseT > 2000) { purseT = Date.now(); bank(); board.tell(book); } if (!room) return; room.tick(); const t = Date.now(); if (t - wakeT > 1500) { wakeT = t; keep(); } }, 250);
@@ -149,7 +149,7 @@ function react(e) {
     case 'jobEnd': if (e.kind === 'fuel') ui.say((ride.bike.fuel > SPEC.tank - 0.1 ? 'Tank full' : 'Tank at ' + Math.round(ride.bike.fuel / SPEC.tank * 100) + '%') + (e.cost ? '. ' + rs(e.cost) : ''), 'good', 2600); else if (e.kind === 'papers') { if (e.done) { ui.say(e.total ? e.fines.map(f => `${f[0]}: fine ${rs(f[1])}`).join('. ') : 'Papers in order. Ride safely', e.total ? 'bad' : 'good', e.total ? 5500 : 2600); if (e.total) { audio.play('warn'); break; } } } else if (e.kind === 'parcel') { if (e.done) ui.say(`${e.order.what} for ${placeOf(e.order.to).name}`, 'good', 4000); } else if (e.kind === 'drop') { if (e.done) ui.say(`${rs(e.pay.n)} earned${e.pay.knocks ? ', less for the knocks' : e.pay.tip ? ', with a tip for being quick' : ''}`, 'good', 4000); } else if (e.kind === 'eat') { if (e.done) ui.say(`${e.name}. ${e.cost ? rs(e.cost) : 'On the house'}`, 'good', 2800); } else if (e.kind === 'room') { if (e.done) ui.say(e.cost ? `${e.name}. ${rs(e.cost)}` : `${e.name}. Pay when you can`, 'good', 2800); } else if (e.kind === 'cover') ui.say(e.done ? 'Insured for 45 minutes of riding' : `You need ${rs(1500)} for that`, e.done ? 'good' : 'bad', 3000);
      else if (e.kind === 'tyre' && e.done && e.cost) ui.say(`The tyre is mended. ${rs(e.cost)}`, 'good', 2600); else if (e.done) ui.say(JOB[e.kind], 'good'); if (e.done) audio.play('good'); break; case 'give': gifts?.give(e.id); break; case 'horn': audio.play('beep'); break;
     case 'land': audio.play('land', clamp(e.fall / 6)); shake = Math.max(shake, clamp(e.fall * 0.03, 0, 0.4)); dust(8, 0.8); if (e.airT > 0.55) ui.say(`${e.airT.toFixed(1)} s in the air`, 'good'); break;
-    case 'crash': audio.play('crash'); if (e.kind === 'cow') audio.play('moo'); shake = 0.55; ui.say(MSG[e.kind] || 'You fell', 'bad'); dust(24, 1.6); navigator.vibrate?.(120); break; case 'recover': sync(); break; case 'edge': ui.say('The road ends here'); break;
+    case 'crash': audio.play('crash'); if (e.kind === 'cow') audio.play('moo'); shake = 0.55; ui.say(MSG[e.kind] || 'You crashed', 'bad'); dust(24, 1.6); navigator.vibrate?.(120); break; case 'recover': sync(); break; case 'edge': ui.say('The road ends here'); break;
     case 'foot': { const F = ride.foot, w = e.w === 'F' ? 'front' : 'rear', n = e.id && nameOf(room?.find(e.id)); if (e.what === 'wave' || e.what === 'woke') break; if (e.what === 'bed') { innAt = null; restT = 0; } if (e.what !== 'stopped' && e.what !== 'sat' && e.what !== 'stood' && e.what !== 'taken' && e.what !== 'mended' && e.what !== 'fitted') { seeing(true); audio.play('step'); } input.clear();
       if (e.what === 'off') audio.play('key'); else if (e.what === 'on') audio.play('key'); else if (e.what === 'taken') { ui.say(`The ${w} wheel is out. ${pals.all.size ? 'Get in a friend\'s car with it' : 'Carry it to a tyre shop'}`, 'good', 5000); audio.play('good'); } else if (e.what === 'mended') { ui.say(`The wheel is mended${e.cost ? '. ' + rs(e.cost) : ''}. Take it back to your car`, 'good', 5000); audio.play('good'); } else if (e.what === 'fitted') { ui.say(e.more ? (e.ok ? 'That wheel is in. The other tyre is flat too' : 'The flat wheel is back in') : 'The wheel is in. Ready to drive', e.more ? '' : 'good', 3500); audio.play('good'); } else if (e.what === 'lifted') { ui.say(e.cost ? `The driver takes ${rs(e.cost)}` : 'The driver takes nothing', '', 3000); sync(); } else if (e.what === 'back') ui.say(`In the back of ${n}'s car`, 'good', 2600); else if (e.what === 'lost') ui.say('Your friend is gone. You are on foot', 'bad', 4000); break; }
     case 'pop': { const lv = set.flash; flame.pop(e.a, e.n, SPEC.pop.size, lv, Math.max(sky.S.dark, tun * 0.8), vel); audio.pop(e.a, e.n, lv < 2); smoke(e.a); if (lv === 2) shake = Math.max(shake, e.a * 0.09); break; }
@@ -245,7 +245,7 @@ function update(dt, p) {
     a.yaw = a.yaw === undefined ? yaw : a.yaw + wrapPi(yaw - a.yaw) * (1 - Math.exp(-6 * dt)); a.root.rotation.set(0, a.yaw, 0); a.animate(dt, Math.abs(g.v), { bark: g.mode === 1 || g.mode === 2 ? 1 : 0, sit: up ? 0 : 1, head: 0.2, wag: g.mode === 2 ? 0.3 : 1 }); if (g.mode === 1 || g.mode === 2) { a.barkT = (a.barkT || 0) - dt; if (a.barkT < 0 && live0()) { a.barkT = (g.mode === 2 ? 0.35 : 0.6) + Math.random() * 0.7; audio.play('bark', clamp(1.1 - d / 20, 0.1, 0.9)); } } });
   const wf = Math.hypot(TR.fall.x - p.x, TR.fall.z - p.z); audio.update(dt, { v: mode === 'menu' ? 0 : p.v, surf: p.surf, rain: sky.S.rain, air: p.air || F.mode === 'walk', skid: b.crash ? 0.8 * smooth(0, 3, p.v) : skid, squeal: b.surf === 'tar' && !b.crash ? skid * smooth(2, 7, p.v) * (1 - U.uWet.value) : 0, rpm: rpm(b), load: clamp(p.load / 34, -1, 1), engine: b.running || b.crank > 0, fall: smooth(150, 25, wf), night: sky.S.dark, bird: (1 - sky.S.dark) * (1 - sky.S.rain) * (1 - smooth(1450, 1600, mood(p.s)) * 0.6), sea: smooth(260, 20, TR.coastX(p.z) - p.x), high: smooth(1400, 1650, mood(p.s)), menu: mode === 'menu', quiet: mode === 'menu', tunnel: tun });
   // fade out and in around the recovery
-  const c = cur.crash; ui.fade(mode === 'menu' ? 0 : c > CRASH_TIME - 0.32 ? (c - CRASH_TIME + 0.32) / 0.32 : b.grace > 2.2 ? (b.grace - 2.2) / 0.4 : Math.max(clamp(ride.foot.blink * 1.3), black));
+  const c = cur.crash; ui.fade(mode === 'menu' ? 0 : /* CAR: no fall fade */ b.grace > 2.2 ? (b.grace - 2.2) / 0.4 : Math.max(clamp(ride.foot.blink * 1.3), black));
   if (post) { const P = post.C; const eye = 1 + tun * 0.9; P.exposure.value = sky.S.exposure * 1.12 * eye; P.focus.value = camP.distanceTo(V(p.x, p.y + 1, p.z)); P.dof.value = photo.on ? photo.blur * 1.5 : mode === 'menu' ? 0.75 : inside ? 0 : 0.42; if (inside) P.focus.value = 14; P.warm.value = Math.max(smooth(1450, 1650, mood(p.s)), sky.S.gold || 0) * (1 - sky.S.dark); P.cool.value = sky.S.rain * 0.55; P.speed.value = damp(P.speed.value, photo.on ? 0 : smooth(17, 36, p.v) * (inside ? 0.12 : 0.9), 3, photo.on ? 1 : dt); P.hurt.value = damp(P.hurt.value, c && !photo.on ? 0.5 : 0, 4, photo.on ? 1 : dt); } else renderer.toneMappingExposure = sky.S.exposure * 0.95 * (1 + tun * 0.9);
 }
 const live0 = () => mode === 'ride' && !ui.kind, camFocus = (p, h) => mode === 'menu' ? V(camT.x - camP.x, 0, camT.z - camP.z).normalize().multiplyScalar(q.shadowR * 0.5).add(V(p.x, p.y, p.z)) : V(p.x + Math.sin(h) * q.shadowR * 0.52, p.y, p.z + Math.cos(h) * q.shadowR * 0.52);

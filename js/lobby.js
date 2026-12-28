@@ -1,8 +1,8 @@
 // The screens before a ride: rider and bike, riding with friends, and the lobby. Uses the small helpers from ui.js.
-import { CARS, ORDER, carSpec } from './car-specs.js?v=car2';
-import { WHO, GEAR, JACKET, HELMET, SWATCH, PAINT } from './looks.js?v=car2';
-import { CAR_BODY } from './cars.js?v=car2';
-import { readCode } from './room.js?v=car2';
+import { CARS, ORDER, carSpec } from './car-specs.js?v=car3';
+import { WHO, GEAR, JACKET, HELMET, SWATCH, PAINT } from './looks.js?v=car3';
+import { CAR_BODY } from './cars.js?v=car3';
+import { readCode } from './room.js?v=car3';
 
 const PAINTS = { rust: 'Rust', red: 'Red', orange: 'Orange', sun: 'Yellow', lime: 'Green', teal: 'Teal', blue: 'Blue', snow: 'White', night: 'Black' };
 const peak = S => Math.max(...S.torque.map(([n, t]) => n * t / 9549)), off = S => (S.grip.earth + S.grip.mud + S.grip.sand) / 3, part = (v, a, b) => Math.max(0.06, Math.min(1, (v - a) / (b - a)));

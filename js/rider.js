@@ -1,11 +1,11 @@
 // Driver and car together: turns the physics state into a pose. Hands and feet are solved with IK every frame.
-import { THREE, Mesh3, mat, lin } from './gfx.js?v=car2';
-import { makeCar } from './cars.js?v=car2';
-import { makePerson } from './people.js?v=car2';
-import { JACKET, tidy } from './looks.js?v=car2';
-import { flap, bodyMaterial } from './rig.js?v=car2';
-import { clamp, lerp, smooth, damp } from './math.js?v=car2';
-import { boot, walking, stride, PER_METRE } from './gait.js?v=car2';
+import { THREE, Mesh3, mat, lin } from './gfx.js?v=car3';
+import { makeCar } from './cars.js?v=car3';
+import { makePerson } from './people.js?v=car3';
+import { JACKET, tidy } from './looks.js?v=car3';
+import { flap, bodyMaterial } from './rig.js?v=car3';
+import { clamp, lerp, smooth, damp } from './math.js?v=car3';
+import { boot, walking, stride, PER_METRE } from './gait.js?v=car3';
 const step = {}, M4 = new THREE.Matrix4(), B3 = new THREE.Vector3(), QP = new THREE.Quaternion(), S3 = new THREE.Vector3();
 
 const V = () => new THREE.Vector3(), Qn = () => new THREE.Quaternion(), E = new THREE.Euler(), T = Qn(), P = V(), W = V(), W2 = V(), pole = V(), qA = Qn(), qH = Qn(), qF = Qn();
@@ -30,7 +30,7 @@ export function makeRider(scene, spec, { coarse = false, hq = true, look = null,
     eye(o) { R.root.updateWorldMatrix(true, false); return o.set(0, 0.075, -0.11).applyQuaternion(b[4].quaternion).add(b[4].position).applyMatrix4(R.root.matrixWorld); }, reset() { s.stand = s.tuck = s.look = 0; s.down = [1, 0]; s.hang = [0, 0]; },
     /** p = interpolated physics state */
     update(dt, p, inp = {}, foot = null) {
-      load.visible = Boolean(p.parcel); t += dt; const S = Math.sin, cr = p.crash, fall = smooth(0, 0.4, cr), rise = smooth(1.55, 2.6, cr), v = Math.abs(p.v); flap.value = damp(flap.value, clamp(v / 16) * 1.5, 4, dt);
+      load.visible = Boolean(p.parcel); t += dt; const S = Math.sin, cr = p.crash, fall = 0, rise = 0, v = Math.abs(p.v); /* CAR: driver never ejected/falls — seated through a crash, only a shake */ const shake = cr ? Math.max(0, 1 - cr * 1.5) * Math.min(1, (p.crashV || 6) / 9) : 0; flap.value = damp(flap.value, clamp(v / 16) * 1.5, 4, dt);
       const off = foot?.off || '', away = Boolean(foot) && foot.mode !== 'ride'; if (off) p = { ...p, cF: -spec.droop, cR: -spec.droop, steer: 0, airF: 1, airR: 1 }; if (!away) { if (palm.visible) { palm.visible = false; b[10].scale.setScalar(1); } enter('ride', yaw); } s.two = Math.max(0, (s.two || 0) - 1); s.shift = damp(s.shift || 0, s.two ? 1 : 0, 4, dt);
       const still = cr ? 0 : p.stopped, park = 0, prop = 0, L = off ? 0 : p.lean; /* CAR: no stand lean, no feet-down prop */ // leans on a leg when stopped, on its stand when the key is off
       const rough = p.surf !== 'tar' && v > 3.5 ? 0.62 : 0; s.stand = damp(s.stand, 0, p.air ? 8 : 3, dt); s.tuck = damp(s.tuck, clamp((v - 19) / 12) * (inp.throttle > 0.5 ? 1 : 0.4) * (1 - s.stand), 2, dt); s.behind = damp(s.behind || 0, !cr && p.v < -0.3 ? 1 : 0, 5, dt); s.look = damp(s.look, clamp(-p.kappa * 9 - (inp.steer || 0) * 0.35, -0.75, 0.75) * (1 - s.behind) + s.behind, 5, dt); s.push = damp(s.push || 0, cr ? 0 : walking(p), 9, dt); s.walk = (s.walk || 0) + p.v * dt * PER_METRE; s.thr = damp(s.thr, Math.max(inp.throttle || 0, p.revIn || 0), 14, dt);
@@ -39,13 +39,13 @@ export function makeRider(scene, spec, { coarse = false, hq = true, look = null,
 
       // ---- machine: it leans about the line where the tyres meet the ground
       const low = (p.cF * spec.lr + p.cR * spec.lf) / (spec.lf + spec.lr), g0 = p.air ? -spec.droop : clamp(low, -spec.droop, spec.travel), tall = spec.section * (1 - Math.cos(L)), sag = 0.034, sF = sag * (1 - smooth(0, 0.55, p.airF ?? 1)), sR = sag * (1 - smooth(0, 0.55, p.airR ?? 1)); yaw.position.set(p.x, p.y - (p.air ? 0 : sF * 0.5 + sR * 0.5) + (p.trick ? (p.trick > 0 ? spec.rR : spec.rF) * (1 - Math.cos(p.trick)) : 0), p.z); yaw.rotation.set(-p.pitch + (sF - sR) / 1.5, p.h, 0);
-      lean.rotation.z = cr ? 0 : -L * 0.035; /* CAR: tiny outward body roll only, never bike lean */ lean.position.set(-S(L) * -g0 * 0, g0 + tall + (cr ? 0.1 * fall : 0), 0); car.root.position.y = -g0 + (off ? 0.035 : 0); car.jack.visible = Boolean(off); car.jack.position.y = -car.root.position.y; car.wheels.F.visible = off !== 'F'; car.wheels.R.visible = off !== 'R'; load.position.z = -0.2 * s.shift; car.pose({ ...p, steer: p.steer + park * (off ? 0 : -0.45) + (cr ? fall * 0.5 * p.crashSide : 0) - still * (1 - park) * 0.03, parked: park, blink: (t * 1.5) % 1 < 0.55 });
+      lean.rotation.z = cr ? shake * 0.022 * S(t * 42) : -L * 0.035; /* crash shake, stays upright */ /* CAR: tiny outward body roll only, never bike lean */ lean.position.set(shake * 0.012 * S(t * 47), g0 + tall, shake * 0.01 * S(t * 39)); car.root.position.y = -g0 + (off ? 0.035 : 0); car.jack.visible = Boolean(off); car.jack.position.y = -car.root.position.y; car.wheels.F.visible = off !== 'F'; car.wheels.R.visible = off !== 'R'; load.position.z = -0.2 * s.shift; car.pose({ ...p, steer: p.steer + park * (off ? 0 : -0.45) + (cr ? fall * 0.5 * p.crashSide : 0) - still * (1 - park) * 0.03, parked: park, blink: (t * 1.5) % 1 < 0.55 });
 
       // ---- rider, in the frame of the car: pushes it down under them on a supermoto, stands up off road
       if (away) { K.L = L; if (foot.mode === 'walk') onFoot(dt, foot); return; }
       const root = R.root; root.rotation.set(0, 0, L * fall); /* CAR: driver upright */ root.position.set(0, lerp(lean.position.y - g0, 0, fall), 0); const st = s.stand, tk = Math.max(s.tuck, car.crouch * (1 - st)), bump = clamp((p.cR + p.cF) * -0.5, -0.05, 0.05), breathe = S(t * 1.9) * 0.005;
       const hx = -0.34 + clamp(p.lean, -0.8, 0.8) * -0.03 + S(t * 0.6) * 0.004 * still, hy = car.seat.y + st * 0.13 + bump * (0.3 + st * 1.3) - tk * 0.01, hz = car.seat.z + s.shift * 0.06 + st * 0.12 + s.hz * (1 - st * 0.4) + turn * 0.1 - tk * 0.05 - (p.air ? 0.06 : 0) - Math.abs(p.trick || 0) * 0.17, back = -0.02 + st * 0.16 + tk * 0.42 + clamp(p.acc * 0.014, -0.08, 0.1) + (p.pitch - (p.air ? 0 : 0)) * 0.35 - turn * 0.06 - Math.max(0, p.trick || 0) * 0.3 - Math.min(0, p.trick || 0) * 0.35, roll = -p.lean * 0.05;
-      const hipQ = qA.copy(eq(back * 0.55, 0, roll * 0.45)), sd = p.crashSide || 1; W.set(hx, hy, hz); if (cr) { P.set(-sd * (0.5 + 0.5 * fall), lerp(0.22 + 0.5 * S(Math.min(1, cr * 2.2) * Math.PI), 0.14, rise), 0.3 + Math.min(p.crashV, 14) * 0.13 * fall); if (p.crashF || p.crashL) { P.x = p.crashL * 1.15 - sd * 0.25; P.z = p.crashF * 0.95; } W.lerp(P, fall); hipQ.slerp(eq(lerp(1.0, -0.55, rise), sd * 0.3, lerp(-sd * 1.3, 0, rise)), fall); } b[0].position.copy(W); b[0].quaternion.copy(hipQ);
+      const hipQ = qA.copy(eq(back * 0.55, 0, roll * 0.45)), sd = p.crashSide || 1; W.set(hx + shake * 0.035 * S(t * 44) * sd, hy + shake * 0.02 * Math.abs(S(t * 38)), hz + shake * 0.03 * S(t * 41)); if (false) { P.set(-sd * (0.5 + 0.5 * fall), lerp(0.22 + 0.5 * S(Math.min(1, cr * 2.2) * Math.PI), 0.14, rise), 0.3 + Math.min(p.crashV, 14) * 0.13 * fall); if (p.crashF || p.crashL) { P.x = p.crashL * 1.15 - sd * 0.25; P.z = p.crashF * 0.95; } W.lerp(P, fall); hipQ.slerp(eq(lerp(1.0, -0.55, rise), sd * 0.3, lerp(-sd * 1.3, 0, rise)), fall); } b[0].position.copy(W); b[0].quaternion.copy(hipQ);
       const spine = lerp(back, lerp(0.75, -0.62, rise), fall), side = lerp(roll, lerp(-sd * 1.1, 0, rise), fall), hl = 1 - fall; R.follow(1, 0, eq(spine, 0, side)); R.follow(2, 1, eq(spine * 1.12 + breathe, s.look * 0.2, side * 1.1)); R.follow(3, 2, eq(spine * 0.55 * hl + 0.1 * fall, s.look * 0.4, (-p.lean * 0.6) * hl + side * 0.7 * fall)); R.follow(4, 3, eq((-tk * 0.3 - p.pitch * 0.3 + S(t * 0.7) * 0.02 * still) * hl + fall * 0.22, s.look + still * S(t * 0.31) * 0.35 + fall * rise * S(cr * 9) * 0.3 * (1 - smooth(2.3, 2.9, cr)), (-p.lean * 0.82) * hl + side * 0.4 * fall));
       this.head.copy(b[4].position); root.updateMatrix(); this.head.applyMatrix4(root.matrix);
       for (const i of [0, 1]) { const x = i ? -1 : 1, a = 5 + i * 3, k = 11 + i * 3; R.follow(a, 2); R.follow(k, 0);

@@ -1,12 +1,12 @@
 // Vegetation: tea hedges, trees with baked distant copies, and verge plants. Everything is instanced and sways in the wind.
-import { THREE, U, Mesh3, mat } from './gfx.js?v=car2';
-import { rng, hash, fbm, clamp, lerp, smooth, TAU } from './math.js?v=car2';
-import { LEAF, leafUV } from './textures.js?v=car2';
-import * as TR from './terrain.js?v=car2';
-import { teaAt } from './ground.js?v=car2';
-import { spine, project, bounds, within, Z_MAX, at, place } from './route.js?v=car2';
-import { clearings } from './props.js?v=car2';
-import { addSolid } from './world.js?v=car2';
+import { THREE, U, Mesh3, mat } from './gfx.js?v=car3';
+import { rng, hash, fbm, clamp, lerp, smooth, TAU } from './math.js?v=car3';
+import { LEAF, leafUV } from './textures.js?v=car3';
+import * as TR from './terrain.js?v=car3';
+import { teaAt } from './ground.js?v=car3';
+import { spine, project, bounds, within, Z_MAX, at, place } from './route.js?v=car3';
+import { clearings } from './props.js?v=car3';
+import { addSolid } from './world.js?v=car3';
 
 const V = () => new THREE.Vector3(), SWAY = /* glsl */`
 #ifdef USE_INSTANCING
@@ -115,7 +115,7 @@ export function makeFlora(T, q, scene, renderer) {
   const base = () => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
   const sheet = n => { const g = base(), a = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), b = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); g.setAttribute('aAt', a); g.setAttribute('aSz', b); g.instanceCount = 0; const m = new THREE.Mesh(g, impM); m.frustumCulled = false; m.receiveShadow = false; scene.add(m); return { g, a, b, n: 0, add(x, y, z, k, s, f) { if (this.n >= n) return; const o = kinds[k]; a.array.set([x, y, z, 0], this.n * 4); b.array.set([o.hw * s, o.hh * s, k, f], this.n * 4); this.n++; }, done() { g.instanceCount = this.n; a.needsUpdate = b.needsUpdate = true; } }; };
   const mids = sheet(trees.length), hills = sheet(12000);
-  { const r = rng(55), xe = TR.X0 + (TR.NX - 1) * TR.STEP, ze = TR.Z0 + (TR.NZ - 1) * TR.STEP; hills.fill = async n => { const { farHeight } = await import('./ground.js?v=car2'); hills.n = 0; for (let i = 0; i < n * 3 && hills.n < n; i++) { const x = lerp(TR.X0 - 620, xe + 620, r()), z = lerp(TR.Z0 - 300, ze + 820, r()); if (x > TR.X0 && x < xe && z > TR.Z0 && z < ze) continue; const y = farHeight(x, z); if (y < TR.SEA + 4) continue; if (fbm(x * 0.008, z * 0.008, 3, 0, 9) < 0.47) continue; const h = r(); hills.add(x, y - 0.4, z, byName(h < 0.5 ? 'broad' : h < 0.7 ? 'giant' : h < 0.9 ? 'albizia' : 'gum', r()), 1 + r() * 0.8, r() > 0.5 ? 1 : 0); } hills.done(); }; }
+  { const r = rng(55), xe = TR.X0 + (TR.NX - 1) * TR.STEP, ze = TR.Z0 + (TR.NZ - 1) * TR.STEP; hills.fill = async n => { const { farHeight } = await import('./ground.js?v=car3'); hills.n = 0; for (let i = 0; i < n * 3 && hills.n < n; i++) { const x = lerp(TR.X0 - 620, xe + 620, r()), z = lerp(TR.Z0 - 300, ze + 820, r()); if (x > TR.X0 && x < xe && z > TR.Z0 && z < ze) continue; const y = farHeight(x, z); if (y < TR.SEA + 4) continue; if (fbm(x * 0.008, z * 0.008, 3, 0, 9) < 0.47) continue; const h = r(); hills.add(x, y - 0.4, z, byName(h < 0.5 ? 'broad' : h < 0.7 ? 'giant' : h < 0.9 ? 'albizia' : 'gum', r()), 1 + r() * 0.8, r() > 0.5 ? 1 : 0); } hills.done(); }; }
 
   // ---- tea bushes
   const bush = (seg, rings, leaves) => { const g = new Mesh3(), r = rng(17), b = g.size; for (let j = 0; j <= rings; j++) for (let i = 0; i <= seg; i++) { const a = i / seg * TAU, t = j / rings, y = 0.86 * Math.pow(Math.sin(Math.min(1, t * 1.02) * Math.PI / 2), 0.62) - 0.12, rr = Math.pow(Math.cos(t * Math.PI / 2 * 0.985), 0.42) * (0.88 + 0.1 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 7 + j)), n = V().set(Math.cos(a) * (1 - t * 0.85), 0.25 + t * 1.6, Math.sin(a) * (1 - t * 0.85)).normalize(), d = lerp(0.35, 1, smooth(0, 0.5, t)); g.v(Math.cos(a) * rr * 0.68, y, Math.sin(a) * rr * 0.76, n.x, n.y, n.z, a, t, t * 0.25, [d, d, d]); } for (let j = 0; j < rings; j++) for (let i = 0; i < seg; i++) { const a = b + j * (seg + 1) + i; g.q(a, a + seg + 1, a + seg + 2, a + 1); } const lf = new Mesh3(), ctr = V().set(0, -0.4, 0); for (let i = 0; i < leaves; i++) { const a = i * 2.399, R = Math.sqrt((i + 0.5) / leaves), x = Math.cos(a) * R * 0.62, z = Math.sin(a) * R * 0.68, e = smooth(0.6, 1, R), up = V().set(Math.cos(a) * e * 0.9, 1, Math.sin(a) * e * 0.9).normalize(), s = 0.34 + r() * 0.14; card(lf, V().set(x, 0.72 - e * 0.22, z), up, V().set(Math.cos(a * 3), 0, Math.sin(a * 3)), s * 1.25, s, LEAF.tea, ctr, 0.5, [0.95 + r() * 0.3, 0.95 + r() * 0.3, 0.8]); } return { dome: g.build(), leaf: lf.build() }; };

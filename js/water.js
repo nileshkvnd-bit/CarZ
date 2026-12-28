@@ -1,8 +1,8 @@
 // The stream under the bridge and the waterfall that feeds it.
-import { THREE, U, FOG, mat, shader } from './gfx.js?v=car2';
-import { stream, fall, height, BRIDGE_S, SEA, coastX, Z0, NZ, STEP } from './terrain.js?v=car2';
-import { at } from './route.js?v=car2';
-import { clamp, lerp, smooth, rng, noise } from './math.js?v=car2';
+import { THREE, U, FOG, mat, shader } from './gfx.js?v=car3';
+import { stream, fall, height, BRIDGE_S, SEA, coastX, Z0, NZ, STEP } from './terrain.js?v=car3';
+import { at } from './route.js?v=car3';
+import { clamp, lerp, smooth, rng, noise } from './math.js?v=car3';
 
 export function makeWater(T, q, scene) {
   const grp = new THREE.Group(), b = at(BRIDGE_S, {});

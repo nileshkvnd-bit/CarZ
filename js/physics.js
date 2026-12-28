@@ -1,9 +1,9 @@
 // The car. Fixed 60 Hz ticks, each split into four smaller steps for the springs and the drivetrain.
 // Knows nothing about rendering. Two sprung wheels, engine, clutch, gearbox, and a grip budget shared by driving, braking and turning.
-import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car2';
-import { at, place, project, roadOf } from './route.js?v=car2';
-import { ground, hit, touch, clear, EDGE } from './world.js?v=car2';
-import { torqueAt, DRIVER_MASS, revs, ROLL } from './car-specs.js?v=car2';
+import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car3';
+import { at, place, project, roadOf } from './route.js?v=car3';
+import { ground, hit, touch, clear, EDGE } from './world.js?v=car3';
+import { torqueAt, DRIVER_MASS, revs, ROLL } from './car-specs.js?v=car3';
 
 export const DT = 1 / 60, G = 9.81, CRASH_TIME = 3.1;
 const SUB = 4, dt = DT / SUB, RHO = 1.12, KIN = 0.84, RPM = 60 / (2 * Math.PI);
@@ -36,7 +36,7 @@ export const ratio = b => (b.gear ? b.spec.gears[b.gear - 1] : 0);
 
 export function crash(b, kind, side) {
   if (b.crash > 0 || b.grace > 0) return false; b.crash = 1e-6; b.crashF = b.crashL = 0; b.crashV = Math.abs(b.v); b.crashKind = kind; b.crashSide = side || (Math.abs(b.lean) > 0.06 ? Math.sign(b.lean) : b.lat > 0 ? -1 : 1); b.crashSpin = b.crashSide * clamp(b.crashV * 0.09, 0, 1.5) * (kind === 'highside' ? -1.4 : 1);
-  b.locked = false; b.gear = 0; b.shift = 0; say(b, 'crash', { kind, v: b.crashV }); return true;
+  b.locked = false; if (!b.spec.car) b.gear = 0; b.shift = 0; say(b, 'crash' /* CAR: stays in gear, engine keeps running, drive away */, { kind, v: b.crashV }); return true;
 }
 
 /** Switches: key, starter, kill switch, gears, lights, indicators, horn. They act on the moment of pressing. */
@@ -257,6 +257,17 @@ function crashStep(b, env) {
   const sh = Math.sin(b.h), ch = Math.cos(b.h); ground(b.x + sh * S.lf, b.z + ch * S.lf, gF, b.s); ground(b.x - sh * S.lr, b.z - ch * S.lr, gR, b.s); b.s = gR.s; b.lat = gR.lat; b.d = gR.d; b.surf = gR.surf;
   const L = S.lf + S.lr, y = Math.max((gF.y * S.lr + gR.y * S.lf) / L, gR.y - 0.4); if (b.y > y + 0.02) { b.vy -= G * DT; b.y = Math.max(y, b.y + b.vy * DT); } else { b.y = damp(b.y, y, 25, DT); b.vy = 0; } b.air = false; b.airT = 0;
   b.pitch = damp(b.pitch, Math.atan2(gF.y - gR.y, L), 9, DT); b.pitchV = 0; b.lean = damp(b.lean, S.car ? 0 : b.crashSide * 1.22, 7, DT); /* CAR: stays on its wheels */ b.leanV = 0; b.slip = 0; b.spinF = b.spinR = 0; b.cF = damp(b.cF, 0, 8, DT); b.cR = damp(b.cR, 0, 8, DT); b.kappa = 0;
+  if (S.car) { // CAR (GTA-style): stays on its wheels, driver seated, engine running.
+    // Brief slide/spin while it sheds speed, then control returns in place — no fall,
+    // no ejection, no teleport. Only water / off-the-edge still recover to the road.
+    if (b.running) b.we = damp(b.we, S.idle / RPM, 3, DT); else b.we = damp(b.we, 0, 4, DT);
+    const stranded = b.crashKind === 'water' || b.crashKind === 'edge';
+    if (stranded ? b.crash >= 1.2 : (b.crash > 0.85 || (b.crash > 0.4 && b.v < 0.4))) {
+      if (stranded) recover(b, env);
+      else { b.crash = 0; b.crashSpin = 0; b.grace = 1.2; b.m = b.h; b.slip = 0; say(b, 'recover'); }
+    }
+    return;
+  }
   if (b.running) { b.we = damp(b.we, 700 / RPM, 3, DT); if (b.crash > 0.6) stop(b, 'fall'); } else b.we = damp(b.we, 0, 4, DT); if (t0 < CRASH_TIME && b.crash >= CRASH_TIME) recover(b, env);
 }
 /** Stand up again at the last good place before the fall. */

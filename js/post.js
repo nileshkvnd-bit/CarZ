@@ -1,5 +1,5 @@
 // Post-processing chain: ambient occlusion, bloom, sun shafts, depth of field, tone curve and colour grade.
-import { THREE, U } from './gfx.js?v=car2';
+import { THREE, U } from './gfx.js?v=car3';
 
 export function makePost(renderer, q) {
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));

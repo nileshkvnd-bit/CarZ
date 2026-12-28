@@ -1,6 +1,6 @@
 // The shared leaderboard over plain fetch: anonymous sign-in, then a few database functions that decide by themselves what to believe.
 // Nothing is sent, and nobody is signed in, until the rider asks to be on the board.
-import { flag, countries } from './flags.js?v=car2';
+import { flag, countries } from './flags.js?v=car3';
 export function makeBoard({ url, key, store, fetch = (...a) => globalThis.fetch(...a), now = Date.now }) {
   let who = store.get('board', null), going = null, trip = null, starting = null, sentAt = 0, sentM = 0, sending = false, n = 0; const save = v => { who = v; store.set('board', v); };
   const oops = (kind, text) => Object.assign(new Error(text), { kind });

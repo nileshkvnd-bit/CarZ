@@ -70,9 +70,9 @@ test('jump: the earth ramp throws the bike up and it lands on its springs', () =
 test('traction: full throttle without help spins or lifts, with help it holds', () => {
   const run = (help, surf) => { const r = rig({ help }), b = r.bike; stand(b, surf === 'grass' ? 520 : EMPTY, surf === 'grass' ? 3.6 : 0); let spin = 0, p = 0; r.go(2, () => { spin = Math.max(spin, b.spinR); p = Math.max(p, b.pitch); return { throttle: 1 }; }); return { spin, p, v: b.v }; }, a = run(0, 'tar'), c = run(0.6, 'tar'), g0 = run(0, 'grass'), g1 = run(0.6, 'grass'); console.log('  tar', JSON.stringify([a, c], (k, v) => (v.toFixed ? +v.toFixed(2) : v)), 'grass', JSON.stringify([g0, g1], (k, v) => (v.toFixed ? +v.toFixed(2) : v))); assert.ok(g0.spin > g1.spin * 1.5); assert.ok(g1.v > 3.5); assert.ok(c.p < 0.45);
 });
-test('falls: walls and trees hurt at speed, a brush does not; recovery is upright, clear and running', () => {
+test('crashes: walls and trees hurt at speed, a brush does not; car stays upright, running, in place', () => {
   const go = (ang, v) => { const r = rig({ help: 0 }), b = r.bike; stand(b, 1012, 1.6); b.h = b.m = b.h - ang; roll(r, v); r.go(0.9, {}); return r; }; assert.ok(go(0.9, 12).has('crash')); const soft = go(0.12, 9); assert.ok(!soft.has('crash')); assert.ok(Math.abs(soft.bike.lat) < 3.3);
-  const r = rig(), b = r.bike; stand(b, 600, -1); roll(r, 12); r.go(3, { throttle: 0.2 }); const s = b.s; crash(b, 'test'); r.go(CRASH_TIME + 0.1, {}); assert.equal(b.crash, 0); assert.ok(b.s < s + 20 && b.running && b.grace > 0 && !hit(b.x, b.z, 0.9));
+  const r = rig(), b = r.bike; stand(b, 600, -1); roll(r, 12); r.go(3, { throttle: 0.2 }); const s = b.s; crash(b, 'test'); r.go(1.2, {}); assert.equal(b.crash, 0, 'crash over fast, no fall timer'); assert.ok(Math.abs(b.lean) < 0.2 && b.s < s + 20 && b.running && b.grace > 0); r.go(3, { throttle: 0.7 }); assert.ok(b.v > 3, 'drives away after crash');
 });
 test('never stuck: rescue brings the bike back to the road from anywhere, and it can walk backwards', () => {
   for (const [s, l] of [[120, 60], [700, -80], [1012, 14], [1300, 70], [1650, -60]]) { const r = rig(), b = r.bike, p = place(s, l, {}); standAt(b, p.x, p.z, 2); r.go(0.05, { rescue: true }); assert.ok(Math.abs(b.lat) < 2, `${s} ${b.lat}`); assert.ok(!hit(b.x, b.z, 0.9)); }

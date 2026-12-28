@@ -32,3 +32,34 @@ test('stale saved look never gives an undefined car spec (regression: reading sh
   assert.equal(makeRide({ bike: 'drz' }).bike.spec.id, DEFAULT_CAR, 'sim with stale id');
   assert.equal(makeRide({}).bike.spec.id, 'sultan', 'sim default unchanged');
 });
+
+test('crash: car stays on wheels, engine running, driver drives away (no fall/teleport)', async () => {
+  const { crash } = await import('../js/physics.js');
+  for (const id of ['fmj', 'sultan', 'issi']) {
+    const r = rig(id), b = r.bike; stand(b, 3014, 0); b.running = true; roll(r, 16);
+    const x0 = b.x, z0 = b.z; assert.ok(crash(b, 'tree', 1), id + ' crash registers');
+    let peakLean = 0; for (let i = 0; i < 90; i++) { r.go(DT, {}); peakLean = Math.max(peakLean, Math.abs(b.lean)); }
+    assert.equal(b.crash, 0, id + ' crash ends quickly, not CRASH_TIME fall');
+    assert.ok(peakLean < 0.2, id + ' stays upright, lean ' + peakLean);
+    assert.ok(b.running, id + ' engine still running');
+    assert.ok(Math.hypot(b.x - x0, b.z - z0) < 25, id + ' no teleport recover');
+    const s0 = b.s; r.go(4, { throttle: 0.8 });
+    assert.ok(b.v > 4 && Math.abs(b.s - s0) > 5, id + ' drives away v=' + b.v.toFixed(1));
+  }
+});
+
+test('twin headlights + smooth loft body on every car', async () => {
+  const { makeCar } = await import('../js/cars.js');
+  for (const id of ORDER) {
+    const c = makeCar(CARS[id], {});
+    assert.equal(c.beams.length, 2, id + ' two beams');
+    assert.ok(c.beams[0].position.x > 0.3 && c.beams[1].position.x < -0.3, id + ' beams at left/right lenses');
+    c.pose({ key: true, light: 1, steer: 0, wheelF: 0, wheelR: 0, cF: 0, cR: 0, ind: 0, blink: false, brakeOn: false });
+    assert.ok(c.beams.every(b => b.intensity > 0), id + ' both beams on');
+    assert.ok(Math.abs(c.beams[0].target.position.x) > 0.4 && Math.sign(c.beams[0].target.position.x) !== Math.sign(c.beams[1].target.position.x), id + ' separate road pools');
+    let tris = 0, smooth = 0; c.root.traverse(o => { if (o.isMesh) { const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; if (g.attributes.normal && !o.material.flatShading) smooth++; } });
+    assert.ok(tris > 3000 && smooth > 20, id + ' lofted smooth body tris=' + Math.round(tris));
+    assert.ok(c.cabin.roof > c.seat.y + 0.55, id + ' roof above driver');
+    c.release();
+  }
+});

@@ -1,7 +1,7 @@
 // Height of the land. One smooth cross-section per stretch of road, detail noise, a stream gorge and the road bed.
-import { clamp, lerp, smooth, fbm, ridge, noise } from './math.js?v=car2';
-import { at, place, project, projectNear, spine, bounds, Z_MIN, Z_MAX, ROAD_HALF, VERGE, within, tarAt, ROADS, JOINTS, T_LIGHT } from './route.js?v=car2';
-import { PLACES } from './sites.js?v=car2';
+import { clamp, lerp, smooth, fbm, ridge, noise } from './math.js?v=car3';
+import { at, place, project, projectNear, spine, bounds, Z_MIN, Z_MAX, ROAD_HALF, VERGE, within, tarAt, ROADS, JOINTS, T_LIGHT } from './route.js?v=car3';
+import { PLACES } from './sites.js?v=car3';
 
 export const STEP = 2.5;
 export const X0 = Math.floor(bounds.x0 - 190), Z0 = Math.floor(Z_MIN - 60) - 640; // whole 160 m tiles further south than the hill road alone

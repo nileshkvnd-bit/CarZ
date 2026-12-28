@@ -1,14 +1,14 @@
 // Off the bike: walking, taking a flat wheel out, carrying it, and riding on the back seat of a friend's bike to a tyre shop and home again.
 // Pure simulation, so the tests run it too. Nobody is ever stuck: the wheel is always in the rider's hands, a tuk-tuk gives a lift both ways, and R goes back to the bike.
-import { ground, hit, touch, EDGE } from './world.js?v=car2';
-import { clamp, damp, wrapPi } from './math.js?v=car2';
-import { DT, rpm } from './physics.js?v=car2';
-import { soft } from './needs.js?v=car2';
-import { PRICE } from './purse.js?v=car2';
-import { PLACES } from './sites.js?v=car2';
-import { roadDistance } from './roads.js?v=car2';
-import { pace } from './gait.js?v=car2';
-import { benchAt } from './bench.js?v=car2';
+import { ground, hit, touch, EDGE } from './world.js?v=car3';
+import { clamp, damp, wrapPi } from './math.js?v=car3';
+import { DT, rpm } from './physics.js?v=car3';
+import { soft } from './needs.js?v=car3';
+import { PRICE } from './purse.js?v=car3';
+import { PLACES } from './sites.js?v=car3';
+import { roadDistance } from './roads.js?v=car3';
+import { pace } from './gait.js?v=car3';
+import { benchAt } from './bench.js?v=car3';
 
 export const WALK = 3.6, LADEN = 2.8, SEAT = 2, NEAR = 1.9, FAR = 60; // m/s on foot and with a wheel; metres to a friend's seat, to the own bike, and from where a tuk-tuk is worth it
 const TIME = { take: 5, fit: 5, mend: 4, lift: 8, eat: 3, room: 1.4 }, g = {}, g2 = {}, n = { x: 0, z: 0 }, box = { w: 0.3, l: 0.95 };
