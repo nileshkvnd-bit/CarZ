@@ -103,18 +103,19 @@ export function step(b, inp, env) {
   b.gripT = mu * (1 + 0.15 * sure); b.hold = sure; b.turning = damp(b.turning, Math.abs(inp.steer) * sure * smooth(3, 7, v), Math.abs(inp.steer) > b.turning ? 14 : 3.5, DT); // drive comes back gradually out of the bend
   const share = clamp(v * v * Math.abs(b.kappa) / (b.gripT * G)); if (help && !b.air && !nose) { const room = Math.sqrt(Math.max(0.05, 1 - share * share)); front *= lerp(1, room, help); if (b.spinF < -0.6) front *= Math.max(0.1, 1 - 1.4 * help); const dive = slope(b) - b.pitch - 0.05; if (dive > 0) front *= clamp(1 - dive * 11 * help); if (slope(b) < -0.12) front *= lerp(1, smooth(0.02, 0.22, b.rearT), help); if (b.spinR < -0.8) rear *= 1 - 1.4 * help; }
   // walking it backwards: hold the brake at a standstill
-  if (v < 0.35 && rear > 0.3 && b.thr < 0.05 && !b.air) b.back += DT; else if (rear < 0.1) b.back = 0; const backing = b.back > 0.55;
+  if (v < 0.35 && rear > 0.3 && b.thr < 0.05 && !b.air && (!S.car || b.running)) b.back += DT; /* CAR: no reverse without engine */ else if (rear < 0.1) b.back = 0; const backing = b.back > 0.55;
   if (backing) { b.v = damp(b.v, -1.15, 3, DT); front = rear = 0; b.brakeOn = false; } else if (b.v < 0) b.v = damp(b.v, 0, 6, DT) > -0.02 ? 0 : damp(b.v, 0, 6, DT);
 
   // off the road at a standstill, paddle the front round with the feet; on a bank too steep to climb the bike swings across it
   if (Math.abs(inp.steer) > 0.2) b.lastSide = Math.sign(inp.steer);
-  if (help && !b.air && v < 1.6 && Math.abs(b.lat) > 4.5 && (b.thr > 0.1 || backing)) { const turn = Math.abs(inp.steer) > 0.2 ? inp.steer : slope(b) > 0.4 && v < 0.6 ? (b.lastSide || 1) * 0.8 : 0; b.m -= turn * 1.1 * (backing ? -1 : 1) * smooth(1.6, 0.8, v) * DT; b.h = b.m - b.slip; }
+  if (help && (!S.car || b.running) && !b.air && v < 1.6 && Math.abs(b.lat) > 4.5 && (b.thr > 0.1 || backing)) { const turn = Math.abs(inp.steer) > 0.2 ? inp.steer : slope(b) > 0.4 && v < 0.6 ? (b.lastSide || 1) * 0.8 : 0; b.m -= turn * 1.1 * (backing ? -1 : 1) * smooth(1.6, 0.8, v) * DT; b.h = b.m - b.slip; }
 
   // a flat tyre squirms, more the faster it goes
   if (tyres < 1 && !b.air) { const w = (1 - tyres) * 2.5 * smooth(5, 16, v) * Math.sin(b.time * 8.3) * 0.0042; b.m += w; b.h = b.m - b.slip; }
   b.round = round; const v0 = b.v; for (let i = 0; i < SUB && !b.crash; i++) sub(b, S, M, mu, front, rear, help, backing); if (b.crash) return;
   // engine off and the throttle hand forward: walk the bike along with both feet
-  const walk = !b.running && !b.crank && !b.air && !backing && (inp.throttle || 0) > 0.1 && b.v < 1.7 && b.v >= 0; b.push = damp(b.push, walk || (backing && b.v < -0.1) ? 1 : 0, 7, DT); if (walk) { b.gear = 0; const top = 1.5 * (1 - 0.7 * smooth(0.05, 0.16, slope(b))); if (b.v < top) b.v = Math.min(top, v0 + 1.4 * DT); }
+  const walk = !S.car && !b.running && !b.crank && !b.air && !backing && (inp.throttle || 0) > 0.1 && b.v < 1.7 && b.v >= 0; /* CAR: never pushed/walked; engine off = parked */ b.push = damp(b.push, walk || (backing && b.v < -0.1) ? 1 : 0, 7, DT); if (walk) { b.gear = 0; const top = 1.5 * (1 - 0.7 * smooth(0.05, 0.16, slope(b))); if (b.v < top) b.v = Math.min(top, v0 + 1.4 * DT); }
+  if (S.car && !b.running && !b.crank && Math.abs(b.v) < 0.45) { b.v = damp(b.v, 0, 9, DT); if (Math.abs(b.v) < 0.02) b.v = 0; b.push = 0; } /* CAR: handbrake holds it parked, no gravity creep */
   b.acc = damp(b.acc, (b.v - v0) / DT, 10, DT); b.stopped = damp(b.stopped, Math.abs(b.v) < 1.1 || backing || (walk && b.v < 1.7) ? 1 : 0, 7, DT); b.odo += Math.abs(b.v) * DT; b.fx = b.acc;
 
   // ---- falls
@@ -122,7 +123,7 @@ export function step(b, inp, env) {
     const tip = b.pitch - slope(b); if (!b.air && Math.abs(b.trick) < 0.02 && Math.abs(tip) > 0.5) { b.pitch = damp(b.pitch, slope(b) + Math.sign(tip) * 0.3, 10, DT); b.pitchV *= 0.7; } b.wash = 0; b.slip = clamp(b.slip, -0.5, 0.5);
   }
   const relPitch = b.pitch - slope(b), held = help && Math.abs(b.trick) > 0.02; if (!held && !b.air && relPitch > (sure > 0.9 ? 9 : help && v < 4 ? 1.6 : 1.05)) return void crash(b, 'loop'); if (!held && !b.air && relPitch < (sure > 0.9 ? -9 : -0.95)) return void crash(b, 'stoppie');
-  if (!b.air && sure <= 0.9) { const lost = (b.spinF < -1 && Math.abs(b.lean) > 0.14 && v > 3.5) || share > 1.14; b.wash = lost ? b.wash + DT * (b.spinF < -1 ? 1.5 : 1) : Math.max(0, b.wash - DT * 2); if (b.wash > lerp(0.3, 0.7, help) || Math.abs(b.slip) > 1.05) return void crash(b, 'lowside'); }
+  if (!b.air && sure <= 0.9 && !S.car) { const lost = (b.spinF < -1 && Math.abs(b.lean) > 0.14 && v > 3.5) || share > 1.14; b.wash = lost ? b.wash + DT * (b.spinF < -1 ? 1.5 : 1) : Math.max(0, b.wash - DT * 2); if (b.wash > lerp(0.3, 0.7, help) || Math.abs(b.slip) > 1.05) return void crash(b, 'lowside'); }
   if (gR.water > 0.55 || gF.water > 0.8) return void crash(b, 'water');
   if (b.x < EDGE.x0 || b.x > EDGE.x1 || b.z < EDGE.z0 || b.z > EDGE.z1) { say(b, 'edge'); return rescue(b); }
 
@@ -204,7 +205,7 @@ function sub(b, S, M, mu, front, rear, help, backing) {
   const share = clamp((nF + nR) / (M * G), 0, 1.6), air = 0.5 * RHO * S.cda * b.v * Math.abs(b.v), roll = b.v > 0.02 ? (ROLL[b.surf] + 0.05 * (1 - b.airF) + 0.06 * (1 - b.airR)) * (nF + nR) * (b.surf === 'bush' ? smooth(0, 5, b.v) + 0.3 : 1) : 0, inert = M + (nR > 0 && b.spinR === 0 ? extra : 0);
   const inc = Math.sin(Math.atan(b.slope)), pull = b.round * 7.5 * (nF + nR > 0 ? 1 : 0) + b.hold * 24 * smooth(0.06, 0.4, Math.max(gF.water || 0, gR.water || 0)) * smooth(0.8, 3, b.v) + G * (help && Math.abs(inc) > 0.26 ? Math.sign(inc) * (0.26 + (Math.abs(inc) - 0.26) * lerp(1, 0.25, help)) : inc) * share, // help: steep banks pull less
      push = (fF + fR - air - roll) / inert; let nv = b.v + (push - pull) * dt;
-  const hold = (bF + bR + (b.locked ? 60 : 0) + (b.stopped > 0.5 && (b.thr < 0.05 || !b.gear) ? 700 : 0)) / M; if (!backing && b.v >= 0 && nv < 0) nv = 0; if (b.v < 0.06 && nv < 0.12 && hold > Math.abs(pull) && force < 60 && !backing) nv = 0; // brakes, or a foot on the ground, hold it on a hill
+  const hold = (bF + bR + (b.locked ? 60 : 0) + (S.car && !b.running && !b.crank ? 1e7 : b.stopped > 0.5 && (b.thr < 0.05 || !b.gear) ? 700 : 0)) / M; /* CAR: parked handbrake */ if (!backing && b.v >= 0 && nv < 0) nv = 0; if (b.v < 0.06 && nv < 0.12 && hold > Math.abs(pull) && force < 60 && !backing) nv = 0; // brakes, or a foot on the ground, hold it on a hill
   b.v = nv;
 
   // ---- heave and pitch
@@ -249,7 +250,7 @@ function crashStep(b, env) {
   b.x += Math.sin(b.m) * b.v * DT; b.z += Math.cos(b.m) * b.v * DT; for (let i = 0; i < 2; i++) { const c = hit(b.x, b.z, 0.55); if (c) { b.x += c.n.x * c.e; b.z += c.n.z * c.e; b.v *= 0.35; } }
   const sh = Math.sin(b.h), ch = Math.cos(b.h); ground(b.x + sh * S.lf, b.z + ch * S.lf, gF, b.s); ground(b.x - sh * S.lr, b.z - ch * S.lr, gR, b.s); b.s = gR.s; b.lat = gR.lat; b.d = gR.d; b.surf = gR.surf;
   const L = S.lf + S.lr, y = Math.max((gF.y * S.lr + gR.y * S.lf) / L, gR.y - 0.4); if (b.y > y + 0.02) { b.vy -= G * DT; b.y = Math.max(y, b.y + b.vy * DT); } else { b.y = damp(b.y, y, 25, DT); b.vy = 0; } b.air = false; b.airT = 0;
-  b.pitch = damp(b.pitch, Math.atan2(gF.y - gR.y, L), 9, DT); b.pitchV = 0; b.lean = damp(b.lean, b.crashSide * 1.22, 7, DT); b.leanV = 0; b.slip = 0; b.spinF = b.spinR = 0; b.cF = damp(b.cF, 0, 8, DT); b.cR = damp(b.cR, 0, 8, DT); b.kappa = 0;
+  b.pitch = damp(b.pitch, Math.atan2(gF.y - gR.y, L), 9, DT); b.pitchV = 0; b.lean = damp(b.lean, S.car ? 0 : b.crashSide * 1.22, 7, DT); /* CAR: stays on its wheels */ b.leanV = 0; b.slip = 0; b.spinF = b.spinR = 0; b.cF = damp(b.cF, 0, 8, DT); b.cR = damp(b.cR, 0, 8, DT); b.kappa = 0;
   if (b.running) { b.we = damp(b.we, 700 / RPM, 3, DT); if (b.crash > 0.6) stop(b, 'fall'); } else b.we = damp(b.we, 0, 4, DT); if (t0 < CRASH_TIME && b.crash >= CRASH_TIME) recover(b, env);
 }
 /** Stand up again at the last good place before the fall. */

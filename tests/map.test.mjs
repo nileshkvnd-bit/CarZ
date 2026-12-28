@@ -23,10 +23,10 @@ test('places: bikes can stand at every one, none is inside a wall, and each is o
   for (const p of PLACES) { assert.ok(!hit(p.x, p.z, 0.9), p.name + ' is blocked'); const g = ground(p.x, p.z, {}), a = ground(p.x + 1.5, p.z, {}).y, b = ground(p.x, p.z + 1.5, {}).y; assert.ok(!g.water); assert.ok(Math.abs(a - g.y) < 0.7 && Math.abs(b - g.y) < 0.7, p.name + ' slopes'); const q = place(p.s, p.l, {}); assert.ok(Math.abs(TR.height(q.x, q.z) - at(p.s).y) < 2.6, `${p.name} stands ${(TR.height(q.x, q.z) - at(p.s).y).toFixed(1)} m off the road`); }
   for (const s of [3300, 4400, 3100]) for (let l = -2.4; l <= 2.4; l += 0.4) { const q = place(s, l, {}); assert.ok(!hit(q.x, q.z, 0.3)); }
 });
-test('petrol: riding burns it, the reserve warns, an empty tank stops the engine, and pushing still gets you along', () => {
+test('petrol: riding burns it, the reserve warns, an empty tank stops the engine, and a car cannot be pushed', () => {
   const r = rig(), b = r.bike; stand(b, 3060, -1.3); b.fuel = b.spec.reserve + 0.01; r.go(6, { throttle: 0.6, steer: 0 }); assert.ok(r.has('reserve')); b.fuel = 0.002; stand(b, 700, -1); b.running = true; r.go(6, { throttle: 0.5 }); assert.ok(r.has('engineOff', 'fuel') && !b.running && b.fuel === 0);
-  r.go(4, { front: 0.5 }); r.go(0.1, { start: true }).go(0.1); assert.ok(r.log.some(e => e.why === 'fuel' && e.type === 'refuse')); const x = b.x, z = b.z; r.go(20, { throttle: 1 }); const d = Math.hypot(b.x - x, b.z - z); console.log('  pushed', d.toFixed(1), 'm in 20 s'); assert.ok(d > 20 && d < 36); assert.ok(!r.has('crash'));
-  stand(b, 3650, -1.3, -1); const x2 = b.x, z2 = b.z; r.go(20, { throttle: 1 }); assert.ok(Math.hypot(b.x - x2, b.z - z2) > 6, 'uphill too'); r.go(3, { front: 1 });
+  r.go(4, { front: 0.5 }); r.go(0.1, { start: true }).go(0.1); assert.ok(r.log.some(e => e.why === 'fuel' && e.type === 'refuse')); const x = b.x, z = b.z; r.go(20, { throttle: 1 }); const d = Math.hypot(b.x - x, b.z - z); console.log('  pushed', d.toFixed(1), 'm in 20 s'); assert.ok(d < 0.1, 'car does not move engine off'); assert.ok(!r.has('crash'));
+  stand(b, 3650, -1.3, -1); const x2 = b.x, z2 = b.z; r.go(20, { throttle: 1 }); assert.ok(Math.hypot(b.x - x2, b.z - z2) < 0.1, 'no uphill creep either'); r.go(3, { front: 1 });
   assert.equal(r.needs.offer(b).kind, 'help'); r.go(0.1, { use: true }).go(13); assert.ok(Math.abs(b.fuel - HELP) < 0.01); r.go(0.1, { start: true }).go(1.5); assert.ok(b.running, 'starts again');
 });
 test('petrol station: fills the tank, stops when asked, and only when standing there', () => {

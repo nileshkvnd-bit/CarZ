@@ -13,6 +13,13 @@ test('starting: key, then starter; the kill switch and key both stop it', () => 
   r.go(0.1, { kill: true }).go(0.1, {}).go(0.1, { start: true }).go(0.1, {}); assert.ok(r.log.some(e => e.why === 'kill')); r.go(0.1, { kill: true }).go(0.1, {}).go(0.1, { start: true }).go(1.5, {}); assert.ok(b.running); assert.ok(Math.abs(rpm(b) - b.spec.idle) < 200, 'idle ' + rpm(b));
   r.go(0.1, { kill: true }); assert.ok(!b.running); r.go(0.1, {}).go(0.1, { kill: true }).go(0.1, {}).go(0.1, { start: true }).go(1.5, {}); assert.ok(b.running); r.go(0.1, { key: true }); assert.ok(!b.running && !b.key);
 });
+test('car does not move with engine off: no push, no reverse, no creep; moves after key+start', () => {
+  const r = rig({ cold: true }), b = r.bike; stand(b, EMPTY, -1); const x = b.x, z = b.z;
+  r.go(3, { throttle: 1 }); assert.equal(b.v, 0); assert.ok(Math.hypot(b.x - x, b.z - z) < 0.01, 'moved engine off');
+  r.go(2, { rear: 1 }); assert.equal(b.v, 0); assert.ok(Math.hypot(b.x - x, b.z - z) < 0.01, 'reversed engine off');
+  r.go(0.1, { key: true }).go(0.1, {}); r.go(2, { throttle: 1 }); assert.equal(b.v, 0, 'key on, engine not started');
+  r.go(0.1, { start: true }).go(1.5, {}); assert.ok(b.running); r.go(2, { throttle: 1 }); assert.ok(b.v > 2, 'moves after start ' + b.v);
+});
 test('acceleration, top speed and engine braking are in the range of a sports sedan', () => {
   const r = rig({ help: 1 }), b = r.bike; stand(b, 385, 0); let t50, t80; for (let i = 0; i < 60 * 12 && !t80; i++) { r.go(DT, { throttle: 1 }); if (!t50 && b.v > 13.9) t50 = i / 60; if (b.v > 22.2) t80 = i / 60; }
   let top = 0; const S = BIKES.sultan; for (let v = 5; v < 60; v += 0.2) { const f = Math.max(...S.gears.map(g => { const n = v / S.rR * g * 9.549; return n > S.limit ? 0 : torqueAt(S, n) * g * S.eff / S.rR; })); if (f > 0.56 * S.cda * v * v + 0.014 * (S.mass + 76) * G) top = v; }
