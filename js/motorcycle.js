@@ -14,14 +14,14 @@ export const BODY = { rust: ['#c23a16', '#ece9e0'], teal: ['#0f6a63', '#efe6cf']
  * past the axles, sill height, and the detail kit each style wears.
  */
 const SHAPE = {
-  supercar: { w: 0.99, roof: 1.16, cabF: 0.42, cabB: -0.72, bonnet: 0.72, boot: 0.88, overF: 1.02, overR: 1.0, sill: 0.13, wing: 'gt', vents: true, exhaust: 2, grille: 'intake', lamps: 'slim', stripe: true, diffuser: true },
-  sport:    { w: 0.94, roof: 1.38, cabF: 0.62, cabB: -1.0, bonnet: 0.84, boot: 0.96, overF: 0.95, overR: 0.95, sill: 0.15, wing: 'lip', vents: true, exhaust: 4, grille: 'kidney', lamps: 'angular', diffuser: true },
-  evmuscle: { w: 0.97, roof: 1.42, cabF: 0.58, cabB: -1.02, bonnet: 0.88, boot: 0.98, overF: 0.98, overR: 0.98, sill: 0.16, wing: 'duck', scoop: true, exhaust: 0, grille: 'lightbar', lamps: 'bar', stripe: true, diffuser: true },
-  sedan:    { w: 0.90, roof: 1.44, cabF: 0.72, cabB: -1.05, bonnet: 0.88, boot: 0.95, overF: 0.92, overR: 0.92, sill: 0.17, exhaust: 2, grille: 'bars', lamps: 'angular' },
-  hatch:    { w: 0.88, roof: 1.47, cabF: 0.70, cabB: -1.3, bonnet: 0.86, boot: 1.04, overF: 0.88, overR: 0.82, sill: 0.17, hatch: true, wing: 'lip', exhaust: 1, grille: 'mesh', lamps: 'angular' },
-  compact:  { w: 0.83, roof: 1.49, cabF: 0.62, cabB: -1.08, bonnet: 0.84, boot: 1.0, overF: 0.82, overR: 0.78, sill: 0.18, hatch: true, exhaust: 1, grille: 'mesh', lamps: 'round' },
-  coupe:    { w: 0.91, roof: 1.35, cabF: 0.55, cabB: -0.97, bonnet: 0.86, boot: 0.93, overF: 0.94, overR: 0.92, sill: 0.15, wing: 'lip', exhaust: 2, grille: 'mesh', lamps: 'slim', diffuser: true },
-  muscle:   { w: 0.94, roof: 1.37, cabF: 0.50, cabB: -0.92, bonnet: 0.90, boot: 0.95, overF: 0.96, overR: 0.94, sill: 0.16, scoop: true, exhaust: 2, grille: 'bars', lamps: 'round', stripe: true },
+  supercar: { w: 0.99, roof: 1.24, cabF: 0.42, cabB: -0.72, bonnet: 0.72, boot: 0.88, overF: 1.02, overR: 1.0, sill: 0.13, wing: 'gt', vents: true, exhaust: 2, grille: 'intake', lamps: 'slim', stripe: true, diffuser: true },
+  sport:    { w: 0.94, roof: 1.45, cabF: 0.62, cabB: -1.0, bonnet: 0.84, boot: 0.96, overF: 0.95, overR: 0.95, sill: 0.15, wing: 'lip', vents: true, exhaust: 4, grille: 'kidney', lamps: 'angular', diffuser: true },
+  evmuscle: { w: 0.97, roof: 1.48, cabF: 0.58, cabB: -1.02, bonnet: 0.88, boot: 0.98, overF: 0.98, overR: 0.98, sill: 0.16, wing: 'duck', scoop: true, exhaust: 0, grille: 'lightbar', lamps: 'bar', stripe: true, diffuser: true },
+  sedan:    { w: 0.90, roof: 1.50, cabF: 0.72, cabB: -1.05, bonnet: 0.88, boot: 0.95, overF: 0.92, overR: 0.92, sill: 0.17, exhaust: 2, grille: 'bars', lamps: 'angular' },
+  hatch:    { w: 0.88, roof: 1.53, cabF: 0.70, cabB: -1.3, bonnet: 0.86, boot: 1.04, overF: 0.88, overR: 0.82, sill: 0.17, hatch: true, wing: 'lip', exhaust: 1, grille: 'mesh', lamps: 'angular' },
+  compact:  { w: 0.83, roof: 1.55, cabF: 0.62, cabB: -1.08, bonnet: 0.84, boot: 1.0, overF: 0.82, overR: 0.78, sill: 0.18, hatch: true, exhaust: 1, grille: 'mesh', lamps: 'round' },
+  coupe:    { w: 0.91, roof: 1.42, cabF: 0.55, cabB: -0.97, bonnet: 0.86, boot: 0.93, overF: 0.94, overR: 0.92, sill: 0.15, wing: 'lip', exhaust: 2, grille: 'mesh', lamps: 'slim', diffuser: true },
+  muscle:   { w: 0.94, roof: 1.44, cabF: 0.50, cabB: -0.92, bonnet: 0.90, boot: 0.95, overF: 0.96, overR: 0.94, sill: 0.16, scoop: true, exhaust: 2, grille: 'bars', lamps: 'round', stripe: true },
 };
 function decal(w, h, paint) { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 let shared = null;
@@ -30,12 +30,12 @@ function materials() {
   const dirt = 'float dirt = smoothstep(.42,.75, texture2D(uNoise, vW.xy*1.7 + vW.z).g); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.20,.15,.10), dirt*DD); diffuseColor.rgb *= mix(1., .82, uWet);', wet = 'roughnessFactor = mix(roughnessFactor, roughnessFactor*.45, uWet);';
   return shared = {
     // metallic clearcoat look: low roughness, some metalness, strong env reflection
-    paint: mat({ vertexColors: true, roughness: 0.16, metalness: 0.35, envMapIntensity: 2.1 }, { key: 'mcpaint', fColor: dirt.replace('DD', '.05'), fRough: wet }),
+    paint: mat({ vertexColors: true, roughness: 0.34, metalness: 0.08, envMapIntensity: 1.35 }, { key: 'mcpaint', fColor: dirt.replace('DD', '.05'), fRough: wet }),
     metal: mat({ vertexColors: true, roughness: 0.22, metalness: 0.92, envMapIntensity: 2.0 }, { key: 'mcmetal', fRough: wet }),
     cast: mat({ vertexColors: true, roughness: 0.5, metalness: 0.55, envMapIntensity: 1.3 }, { key: 'mccast', fColor: dirt.replace('DD', '.22'), fRough: wet }),
     soft: mat({ vertexColors: true, roughness: 0.82 }, { key: 'mcsoft', fColor: dirt.replace('DD', '.10'), fRough: wet }),
     rubber: mat({ vertexColors: true, roughness: 0.94, envMapIntensity: 0.5 }, { key: 'mcrubber', fColor: dirt.replace('DD', '.26'), fRough: wet }),
-    glass: mat({ color: 0x2c3e48, roughness: 0.05, metalness: 0.4, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 2.2 }, { key: 'mcglass' }),
+    glass: mat({ color: 0x141e26, roughness: 0.08, metalness: 0.25, envMapIntensity: 1.8 }, { key: 'mcglass' }),
     mirror: mat({ color: 0xbfc8cc, roughness: 0.04, metalness: 1, envMapIntensity: 2.6 }, { key: 'mcmirror' }),
   };
 }
@@ -109,7 +109,7 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
     bot: [[tail, 0.30], [tail + 0.4, Y.sill + 0.04], [0, Y.sill], [nose - 0.5, Y.sill + 0.02], [nose, 0.30]],
   };
   const arches = [{ z: S.lf, r: S.rF + 0.085, y: S.rF }, { z: -S.lr, r: S.rR + 0.085, y: S.rR }];
-  add(root, loft(tail, nose, bodyKeys, { stations: hq ? 44 : 30, around: hq ? 30 : 22, arch: arches, colAt: () => c1 }), MT.paint);
+  add(root, loft(tail, nose, bodyKeys, { stations: hq ? 44 : 30, around: hq ? 30 : 22, arch: arches, colAt: () => c1, flat: 0.82 }), MT.paint);
   // dark underbody / arch tubs so you never see through the car
   box(D, lin('#0b0b0c'), 0, 0.24, midZ, W * 1.55, 0.30, len - 0.35);
   for (const x of [1, -1]) for (const z of [S.lf, -S.lr]) {
@@ -121,7 +121,7 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
   }
   // side skirts, character crease, door shut lines + handles, fuel cap
   for (const x of [1, -1]) {
-    box(D, CARBON, x * (W - 0.02), Y.sill + 0.03, midZ + 0.05, 0.07, 0.13, S.lf + S.lr - 0.55);
+    box(D, CARBON, x * (W - 0.03), Y.sill + 0.01, midZ + 0.05, 0.06, 0.08, S.lf + S.lr - 0.55);
     P.paint(c2); curve(P, [[x * (W * 0.985), shoulder - 0.16, S.lf - 0.15], [x * (W * 0.975), shoulder - 0.20, 0], [x * (W * 0.99), shoulder - 0.14, -S.lr + 0.1]], 0.014, 6); // side stripe / crease
     D.paint(lin('#101012'));
     for (const dz of [0.52, -0.42]) curve(D, [[x * (W * 0.972), shoulder - 0.04, dz], [x * (W * 0.985), 0.62, dz], [x * (W * 0.96), Y.sill + 0.16, dz]], 0.008, 5); // door shut lines
@@ -129,17 +129,18 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
     M.paint(CHROME); M.box(x * (W * 0.985), shoulder - 0.11, 0.38, 0.02, 0.028, 0.19); M.box(x * (W * 0.99), shoulder - 0.11, -0.52, 0.02, 0.028, 0.19); // handles
     if (x > 0) { M.paint(DARKMETAL); M.lathe([[0.001, 0.012], [0.055, 0.012], [0.055, -0.012], [0.001, -0.012]], 20, new THREE.Matrix4().makeRotationZ(-Math.PI / 2).setPosition(x * (W * 0.985), shoulder - 0.18, -S.lr - 0.42)); } // fuel cap
     if (Y.vents) { // side intake behind the door (supercar / sport)
-      box(D, CARBON, x * (W * 0.97), 0.62, -S.lr + 0.52, 0.06, 0.34, 0.62, [0, 0, x * 0.06]);
+      box(D, CARBON, x * (W * 0.97), 0.64, -S.lr + 0.52, 0.05, 0.24, 0.48, [0, 0, x * 0.06]);
       for (let i = 0; i < 3; i++) box(D, BLACK, x * (W * 0.995), 0.52 + i * 0.1, -S.lr + 0.52, 0.03, 0.035, 0.5);
     }
   }
   // bonnet: power bulge / scoop / vents + centre stripe following the slope
   if (Y.scoop) { box(P, c1, 0, Y.bonnet + 0.035, nose - 0.72, 0.46, 0.09, 0.62, [0.05, 0, 0]); box(D, BLACK, 0, Y.bonnet + 0.06, nose - 0.48, 0.36, 0.07, 0.16, [0.05, 0, 0]); }
   if (Y.vents) for (const x of [1, -1]) for (let i = 0; i < 3; i++) box(D, CARBON, x * 0.42, Y.bonnet - 0.015 - i * 0.012, nose - 0.62 - i * 0.16, 0.3, 0.025, 0.09, [0.08, 0, 0]);
-  if (Y.stripe) { const pts = []; for (let i = 0; i <= 8; i++) { const z = lerp(tail + 0.25, nose - 0.22, i / 8); pts.push([0, profile(bodyKeys.top, z) + 0.012, z]); } P.paint(c2); P.tube(pts.map(p => [...p, 0.17]), 4, {}); }
+  if (Y.stripe) for (let i = 0; i < 14; i++) { const z = lerp(tail + 0.35, nose - 0.3, i / 13), y = profile(bodyKeys.top, z); if (z > Y.cabB && z < Y.cabF) continue; box(P, c2, 0, y + 0.006, z, 0.34, 0.014, (nose - tail) / 13 + 0.02); }
   // front end: splitter, intakes, grille by style
-  box(D, CARBON, 0, 0.16, nose - 0.10, W * 1.72, 0.09, 0.42, [0.06, 0, 0]); // splitter
-  for (const x of [1, -1]) box(D, BLACK, x * (W - 0.34), 0.38, nose - 0.06, 0.5, 0.26, 0.18, [0, x * -0.18, 0]); // corner intakes
+  box(P, c1, 0, 0.40, nose - 0.10, W * 1.66, 0.30, 0.26, [0.05, 0, 0]); // body-colour front bumper
+  box(D, CARBON, 0, 0.17, nose - 0.08, W * 1.6, 0.07, 0.30, [0.06, 0, 0]); // splitter
+  for (const x of [1, -1]) box(D, BLACK, x * (W - 0.36), 0.36, nose - 0.02, 0.42, 0.18, 0.12, [0, x * -0.18, 0]); // corner intakes
   if (Y.grille === 'kidney') for (const x of [1, -1]) { box(D, BLACK, x * 0.24, 0.58, nose - 0.03, 0.4, 0.3, 0.1, [0.1, 0, 0]); M.paint(CHROME); for (let i = -2; i <= 2; i++) M.box(x * 0.24 + i * 0.07, 0.58, nose + 0.025, 0.028, 0.26, 0.02, [0.1, 0, 0]); }
   else if (Y.grille === 'lightbar') { box(D, CARBON, 0, 0.56, nose - 0.04, W * 1.5, 0.22, 0.1, [0.08, 0, 0]); }
   else if (Y.grille === 'intake') { box(D, BLACK, 0, 0.42, nose - 0.05, W * 1.25, 0.3, 0.14, [0.12, 0, 0]); M.paint(DARKMETAL); for (let i = 0; i < 3; i++) M.box(0, 0.33 + i * 0.1, nose + 0.01, W * 1.2, 0.025, 0.03); }
@@ -159,25 +160,35 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
     box(P, c1, 0, Y.boot + 0.045, tail + (Y.hatch ? 0.34 : 0.18), W * 1.72, 0.05, 0.3, [-0.14, 0, 0]);
   }
 
-  // ---- cabin: lofted glasshouse, painted roof, pillars, interior
-  const cabLen = Y.cabF - Y.cabB, cabMid = (Y.cabF + Y.cabB) / 2, belt = shoulder - 0.02;
+  // ---- cabin: CLOSED glasshouse. Opaque dark-tinted glass (front faces only, so the
+  // cockpit camera inside sees out), solid body-colour roof slab, thick pillars.
+  // The driver sits inside, head below the roof, like a GTA car.
+  const cabLen = Y.cabF - Y.cabB, cabMid = (Y.cabF + Y.cabB) / 2, belt = shoulder - 0.04;
   const cabKeys = {
-    w: [[Y.cabB, W * 0.72], [Y.cabB + 0.35, W * 0.82], [cabMid, W * 0.85], [Y.cabF - 0.3, W * 0.83], [Y.cabF, W * 0.74]],
-    top: [[Y.cabB, belt + 0.10], [Y.cabB + 0.42, Y.roof - 0.03], [cabMid, Y.roof], [Y.cabF - 0.42, Y.roof - 0.02], [Y.cabF, belt + 0.08]],
-    bot: [[Y.cabB, belt - 0.06], [cabMid, belt - 0.08], [Y.cabF, belt - 0.06]],
+    w: [[Y.cabB, W * 0.76], [Y.cabB + 0.35, W * 0.86], [cabMid, W * 0.88], [Y.cabF - 0.3, W * 0.86], [Y.cabF, W * 0.78]],
+    top: [[Y.cabB, belt + 0.12], [Y.cabB + 0.42, Y.roof - 0.02], [cabMid, Y.roof], [Y.cabF - 0.42, Y.roof - 0.01], [Y.cabF, belt + 0.10]],
+    bot: [[Y.cabB, belt - 0.14], [cabMid, belt - 0.16], [Y.cabF, belt - 0.14]],
   };
-  { const glassMesh = new THREE.Mesh(loft(Y.cabB, Y.cabF, cabKeys, { stations: 26, around: 24, colAt: () => [0.1, 0.14, 0.17], flat: 0.55 }), MT.glass);
-    glassMesh.renderOrder = 2; glassMesh.castShadow = false; root.add(glassMesh); }
-  // roof panel following the cabin crown
-  { const pts = []; for (let i = 0; i <= 10; i++) { const z = lerp(Y.cabB + 0.30, Y.cabF - 0.30, i / 10); pts.push([0, profile(cabKeys.top, z) + 0.008, z]); }
-    P.paint(c1); P.tube(pts.map(p => [...p, W * 0.62]), 6, { flat: 0.10 });
-    if (Y.stripe) { P.paint(c2); P.tube(pts.map(p => [p[0], p[1] + 0.045, p[2], 0.17]), 4, { flat: 0.12 }); } }
+  { const glassMesh = new THREE.Mesh(loft(Y.cabB, Y.cabF, cabKeys, { stations: 30, around: 28, colAt: () => [0.05, 0.08, 0.11], flat: 0.72 }), MT.glass);
+    glassMesh.castShadow = true; root.add(glassMesh); }
+  // solid roof slab: a shallow loft following the cabin crown, body colour
+  { const rz0 = Y.cabB + 0.28, rz1 = Y.cabF - 0.28;
+    const roofKeys = {
+      w: [[rz0, W * 0.66], [(rz0 + rz1) / 2, W * 0.72], [rz1, W * 0.68]],
+      top: [[rz0, Y.roof + 0.015], [(rz0 + rz1) / 2, Y.roof + 0.035], [rz1, Y.roof + 0.02]],
+      bot: [[rz0, Y.roof - 0.07], [(rz0 + rz1) / 2, Y.roof - 0.05], [rz1, Y.roof - 0.06]],
+    };
+    add(root, loft(rz0, rz1, roofKeys, { stations: 18, around: 24, colAt: () => c1, flat: 0.7 }), MT.paint);
+    if (Y.stripe) for (let i = 0; i < 8; i++) { const z = lerp(rz0 + 0.05, rz1 - 0.05, i / 7); box(P, c2, 0, Y.roof + 0.038, z, 0.34, 0.014, (rz1 - rz0) / 7 + 0.02); }
+    // roof rails / drip edges body colour, tying roof to pillars
+    for (const x of [1, -1]) curve(P, [[x * W * 0.74, Y.roof - 0.06, rz0], [x * W * 0.78, Y.roof - 0.03, cabMid], [x * W * 0.74, Y.roof - 0.05, rz1]], 0.035, 7);
+  }
   for (const x of [1, -1]) {
-    P.paint(c1);
-    curve(P, [[x * W * 0.78, belt, Y.cabF - 0.06], [x * W * 0.80, (belt + Y.roof) / 2, Y.cabF - 0.24], [x * W * 0.76, Y.roof - 0.05, Y.cabF - 0.44]], 0.035, 7); // A pillar
-    curve(P, [[x * W * 0.84, belt, cabMid - 0.08], [x * W * 0.82, Y.roof - 0.04, cabMid - 0.10]], 0.03, 7); // B pillar
-    curve(P, [[x * W * 0.78, belt, Y.cabB + 0.08], [x * W * 0.80, (belt + Y.roof) / 2, Y.cabB + 0.26], [x * W * 0.74, Y.roof - 0.05, Y.cabB + 0.46]], 0.045, 7); // C pillar
-    D.paint(BLACK); curve(D, [[x * W * 0.86, belt + 0.015, Y.cabF - 0.12], [x * W * 0.87, belt + 0.015, cabMid], [x * W * 0.86, belt + 0.015, Y.cabB + 0.14]], 0.016, 6); // window trim
+    // thick body-colour A and C pillars, dark B pillar: boxes, not sticks
+    box(P, c1, x * W * 0.82, (belt + Y.roof) / 2, Y.cabF - 0.26, 0.10, Y.roof - belt + 0.10, 0.14, [0.62, 0, x * -0.05]); // A
+    box(D, BLACK, x * W * 0.87, (belt + Y.roof) / 2, cabMid - 0.10, 0.07, Y.roof - belt, 0.09); // B
+    box(P, c1, x * W * 0.82, (belt + Y.roof) / 2, Y.cabB + 0.28, 0.11, Y.roof - belt + 0.10, 0.20, [-0.55, 0, x * -0.05]); // C
+    D.paint(BLACK); curve(D, [[x * W * 0.89, belt + 0.01, Y.cabF - 0.12], [x * W * 0.90, belt + 0.01, cabMid], [x * W * 0.89, belt + 0.01, Y.cabB + 0.14]], 0.018, 6); // window trim
   }
   // shark-fin antenna + wipers
   box(P, c1, 0, Y.roof + 0.045, Y.cabB + 0.52, 0.035, 0.09, 0.2, [-0.35, 0, 0]);
@@ -268,14 +279,15 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
 
   // ---- wheels: treaded tyre, multi-spoke alloy, brake disc + caliper. Front pair steers.
   const wheelMesh = (R, wide, spokes) => {
-    const g = new THREE.Group(), T = new Mesh3().paint(RUBBER), H = new Mesh3(), wHalf = wide / 2, rim = R * 0.64;
+    const g = new THREE.Group(), T = new Mesh3().paint(RUBBER), H = new Mesh3(), wHalf = wide / 2, rim = R * 0.60;
     T.lathe([[rim, -wHalf * 0.8], [R - 0.045, -wHalf], [R - 0.008, -wHalf * 0.72], [R, -wHalf * 0.3], [R, wHalf * 0.3], [R - 0.008, wHalf * 0.72], [R - 0.045, wHalf], [rim, wHalf * 0.8], [rim - 0.015, 0], [rim, -wHalf * 0.8]], 44, RZ);
     T.paint(lin('#262627')); // tread blocks
     const blocks = hq ? 36 : 24;
     for (let i = 0; i < blocks; i++) { const a = i / blocks * TAU; for (const s of [1, -1]) T.box(s * wHalf * 0.48, Math.cos(a) * (R - 0.004), Math.sin(a) * (R - 0.004), wHalf * 0.82, 0.018, 0.055, [a, 0, s * 0.35]); }
     H.paint(DARKMETAL); H.lathe([[rim - 0.03, -wHalf * 0.78], [rim, -wHalf * 0.8], [rim, wHalf * 0.8], [rim - 0.03, wHalf * 0.78], [rim - 0.045, 0], [rim - 0.03, -wHalf * 0.78]], 40, RZ); // rim barrel
-    H.paint(ALLOY);
-    for (let i = 0; i < spokes; i++) { const a = i / spokes * TAU; H.box(0, Math.cos(a) * rim * 0.52, Math.sin(a) * rim * 0.52, wide * 0.72, rim * 0.98, 0.045, [a, 0, 0]); }
+    H.paint(lin('#3c4046')); // graphite spokes, recessed, not silver stars
+    for (let i = 0; i < spokes; i++) { const a = i / spokes * TAU; H.box(0, Math.cos(a) * rim * 0.50, Math.sin(a) * rim * 0.50, wide * 0.55, rim * 0.92, 0.075, [a, 0, 0]); }
+    H.paint(ALLOY); for (const s of [1, -1]) H.lathe([[rim - 0.012, s * wHalf * 0.80], [rim + 0.004, s * wHalf * 0.84], [rim + 0.004, s * wHalf * 0.70]], 40, RZ); // polished rim lip
     H.lathe([[0.001, wHalf * 0.42], [0.075, wHalf * 0.42], [0.085, wHalf * 0.2], [0.085, -wHalf * 0.2], [0.001, -wHalf * 0.2]], 24, RZ); // hub
     H.paint(STEEL); H.lathe([[0.055, 0.014], [rim * 0.74, 0.014], [rim * 0.74, -0.014], [0.055, -0.014]], 36, RZ); // brake disc
     H.paint(lin('#8a8d90')); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; H.box(0, Math.cos(a) * rim * 0.58, Math.sin(a) * rim * 0.58, 0.032, 0.02, 0.02, [a, 0, 0]); } // drilled holes hint
@@ -286,7 +298,7 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
   const corners = [];
   for (const [front, z, R] of [[true, S.lf, S.rF], [false, -S.lr, S.rR]]) for (const x of [1, -1]) {
     const wide = (S.shape === 'supercar' && !front ? 0.32 : S.shape === 'supercar' || S.shape === 'evmuscle' || S.shape === 'muscle' ? 0.27 : 0.235);
-    const steerG = new THREE.Group(); steerG.position.set(x * (W - wide / 2 + 0.015), R, z); root.add(steerG);
+    const steerG = new THREE.Group(); steerG.position.set(x * (W - wide / 2 - 0.01), R, z); root.add(steerG);
     const spin = wheelMesh(R, wide, spokes); steerG.add(spin); corners.push({ front, x, steerG, spin, R, z });
   }
   add(root, P, MT.paint); add(root, M, MT.metal); add(root, K, MT.cast); add(root, D, MT.soft);
@@ -311,10 +323,10 @@ export function makeMotorcycle(S, { colour = 'rust', hq = true, lamp: real = tru
   return {
     dash, paint, release() { for (const [T] of dye) T.dispose(); lcd.dispose(); plateT.dispose(); },
     tipAt(o, d) { o.copy(tip).applyMatrix4(root.matrixWorld); d.copy(tipDir).transformDirection(root.matrixWorld); },
-    root: out, deck, crouch: 0, mirrorOut: 0.5, eye: [-0.38, Math.min(1.18, Y.roof - 0.22), -0.12], grip, peg, tip, jack,
+    root: out, deck, crouch: 0, mirrorOut: 0.5, eye: [-0.38, Math.min(1.14, Y.roof - 0.20), -0.12], grip, peg, tip, jack,
     wheels: { F: corners[0].steerG, R: corners[2].steerG },
     pegs2: [V3(0.38, 0.30, -0.95), V3(-0.38, 0.30, -0.95)],
-    tipDir, mirrors, beam, steerQ: new THREE.Quaternion(), seat: V3(-0.38, 0.66, -0.30), HEAD: V3(-0.38, wheelC.y, 0.30),
+    tipDir, mirrors, beam, steerQ: new THREE.Quaternion(), seat: V3(-0.38, 0.54, -0.30), HEAD: V3(-0.38, wheelC.y, 0.30),
     /** p: { steer (+ right), wheelF, wheelR, cF, cR, light, ind, blink, brakeOn, key, parked } */
     pose(p) {
       const cF = clamp(p.cF, -S.droop, S.travel + 0.02), cR = clamp(p.cR, -S.droop, S.travel + 0.02);
