@@ -1,8 +1,8 @@
 // When the exhaust pops. Unburnt fuel reaches a hot pipe when the throttle snaps shut at high revs, on a downshift,
 // on the rev limiter, or when the kill switch cuts the spark. Pure logic with its own seeded dice, stepped at 60 Hz,
 // so it can be tested, and later sent to friends as plain events: { type: 'pop', a: strength 0..1, n: dice 0..1, why }.
-import { DT, rpm } from './physics.js?v=car3';
-import { clamp, smooth, damp, rng } from './math.js?v=car3';
+import { DT, rpm } from './physics.js?v=car4';
+import { clamp, smooth, damp, rng } from './math.js?v=car4';
 
 export function makeBackfire(spec, seed = 11) {
   const R = rng(seed), P = spec.pop, queue = []; let heat = 0.35, peak = 0, armed = false, gap = 0, limGap = 0;

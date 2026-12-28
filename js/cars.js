@@ -2,9 +2,23 @@
 // swept along the car, smooth normals), closed cabin, twin headlights, four wheels
 // in arches. Model space: x left, y up, z forward, origin on the ground under the
 // centre of mass. Driver sits at x=-0.38 (right-hand drive).
-import { THREE, mat } from './gfx.js?v=car3';
-import { clamp } from './math.js?v=car3';
-import { CARS, DEFAULT_CAR } from './car-specs.js?v=car3';
+import { THREE, mat } from './gfx.js?v=car4';
+import { clamp } from './math.js?v=car4';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car4';
+import { CAR_MODELS } from './car-models.js?v=car4';
+import { parseCarGLB } from './glb.js?v=car4';
+
+// Detailed licensed GLB body per style (see CREDITS.md). Loft body below is
+// the fallback + interior/dash/beams/wheel-interface donor.
+const MODEL_FOR = { supercar: 'supercar', sport: 'sport', evmuscle: 'muscle', muscle: 'muscle', coupe: 'coupe', sedan: 'sedan', hatch: 'hatch', compact: 'compact' };
+const templateCache = {};
+function modelTemplate(key) {
+  if (!templateCache[key]) {
+    try { templateCache[key] = parseCarGLB(CAR_MODELS[key]); }
+    catch { templateCache[key] = null; }
+  }
+  return templateCache[key];
+}
 
 export const CAR_BODY = {
   rust: ['#c23a16', '#ece9e0'], teal: ['#0f6a63', '#efe6cf'], blue: ['#1f4f9c', '#ece9e0'],
@@ -286,11 +300,66 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
   box(jack, mat({ color: '#8c2a1c', roughness: 0.7 }, { key: 'body' }), W - 0.1, 0.17, 0, 0.08, 0.34, 0.3);
   const deck = new THREE.Group(); deck.position.set(0, belt + 0.02, tail + 0.55); root.add(deck);
 
+  // ---- detailed GLB body (licensed models, CREDITS.md) over the loft fallback
+  let glbWheels = [], paintMats = [], glbGroup = null;
+  const tpl = modelTemplate(MODEL_FOR[S.shape] || 'sedan');
+  if (tpl) {
+    glbGroup = tpl.group.clone(true);
+    // clone materials so paint() per car doesn't recolour every car
+    const matClone = new Map();
+    glbGroup.traverse(o => {
+      if (!o.isMesh) return;
+      if (!matClone.has(o.material)) { const c = o.material.clone(); c.name = o.material.name; matClone.set(o.material, c); }
+      o.material = matClone.get(o.material);
+      o.castShadow = o.receiveShadow = true;
+    });
+    const allMats = [...matClone.values()];
+    paintMats = allMats.filter(m => /body|paint|chasis|chassis|^(blue|white|orange|red|lightblue)$/i.test(m.name));
+    if (!paintMats.length) paintMats = allMats.filter(m => !/glass|window|tire|tyre|black|grey|gray|chrome|metal|light|rim|plastic|bottom|interior/i.test(m.name)).slice(0, 1);
+    for (const m of paintMats) { m.map = null; m.metalness = 0.25; m.roughness = 0.32; m.needsUpdate = true; }
+    for (const m of allMats) if (/glass|window/i.test(m.name)) {
+      m.color.set('#10161e'); m.transparent = true; m.opacity = 0.92; m.metalness = 0.4; m.roughness = 0.12; m.map = null; m.needsUpdate = true;
+    }
+    // scale/align: uniform scale by wheelbase (front/rear wheel node centres)
+    // or body length; ground at y=0; wheelbase centred on lf/lr.
+    glbGroup.updateMatrixWorld(true);
+    const bbox = new THREE.Box3().setFromObject(glbGroup);
+    const size = bbox.getSize(V3());
+    const wheelNodes = [];
+    glbGroup.traverse(o => { if (/wheel/i.test(o.name) && o.children.some(c => c.isMesh)) wheelNodes.push(o); });
+    const centres = wheelNodes.map(o => new THREE.Box3().setFromObject(o).getCenter(V3()));
+    const frontZ = centres.filter(c => c.z > 0), rearZ = centres.filter(c => c.z <= 0);
+    let scale, zOff;
+    if (frontZ.length && rearZ.length) {
+      const fz = Math.max(...frontZ.map(c => c.z)), rz = Math.min(...rearZ.map(c => c.z));
+      scale = (S.lf + S.lr) / Math.max(0.1, fz - rz);
+      zOff = S.lf - fz * scale;
+    } else { scale = (nose - tail) / Math.max(0.1, size.z); zOff = (nose + tail) / 2 - (bbox.min.z + bbox.max.z) / 2 * scale; }
+    const wrap = new THREE.Group();
+    wrap.scale.set(scale, scale * (MODEL_FOR[S.shape] === 'hatch' ? 0.8 : 1), scale);
+    wrap.position.set(0, -bbox.min.y * scale, zOff);
+    wrap.add(glbGroup); root.add(wrap);
+    // hide loft body/wheels/mirrors; keep dash + steering wheel for first person
+    root.traverse(o => { if (o.isMesh && o.material !== dashM && !swheel.children.includes(o) && !wrap.children.includes(o)) o.visible = false; });
+    wrap.traverse(o => { if (o.isMesh) o.visible = !/logo/i.test(o.name); });
+    // wheel pivots: spin + front steer around car axes at each wheel centre
+    root.updateMatrixWorld(true);
+    for (const node of wheelNodes) {
+      const c = new THREE.Box3().setFromObject(node).getCenter(V3());
+      const local = root.worldToLocal(c.clone());
+      const pivot = new THREE.Group(); pivot.position.copy(local); pivot.rotation.order = 'YXZ';
+      root.add(pivot); pivot.attach(node);
+      glbWheels.push({ pivot, front: local.z > 0, sx: Math.sign(local.x) || 1, y: local.y });
+    }
+    if (!hq) wrap.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  }
+
   const grip = [V3(), V3()];
   let painted = '';
   const paint = k => {
     if (k === painted || !CAR_BODY[k]) return; painted = k;
     paintM.color.set(CAR_BODY[k][0]); stripeM.color.set(CAR_BODY[k][1]);
+    for (const m of paintMats) m.color.set(CAR_BODY[k][0]);
   };
   paint(colour);
   if (!hq) root.traverse(o => { if (o.isMesh) o.castShadow = false; });
@@ -310,6 +379,7 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
     seat: V3(-0.38, seatY, seatZ),
     HEAD: V3(-0.38, belt - 0.02, 0.32),
     cabin: { roof: roofY + 0.04, glass: { x: glassW, y0: belt, y1: roofY, z0: Y.cabR, z1: Y.cabF } },
+    model: glbGroup ? (MODEL_FOR[S.shape] || 'sedan') : null, glbWheels: glbWheels.length, paintMats: paintMats.length,
     /** p: { steer (+ right), wheelF, wheelR, cF, cR, light, ind, blink, brakeOn, key } */
     pose(p) {
       const cF = clamp(p.cF || 0, -S.droop, S.travel + 0.02), cR = clamp(p.cR || 0, -S.droop, S.travel + 0.02);
@@ -317,6 +387,11 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
         c.steerG.rotation.y = c.front ? -(p.steer || 0) : 0;
         c.steerG.position.y = c.R - (c.front ? cF : cR);
         c.spin.rotation.x = ((c.front ? p.wheelF : p.wheelR) || 0) % (Math.PI * 2);
+      }
+      for (const w of glbWheels) {
+        w.pivot.rotation.y = w.front ? -(p.steer || 0) : 0;
+        w.pivot.rotation.x = ((w.front ? p.wheelF : p.wheelR) || 0) % (Math.PI * 2);
+        w.pivot.position.y = w.y - (w.front ? cF : cR);
       }
       const wa = -(p.steer || 0) * 2.6;
       swheel.rotation.z = wa;

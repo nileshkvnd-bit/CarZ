@@ -1,17 +1,17 @@
 // One session in the world: car, traffic and contact between them, stepped together at 60 Hz. Browser and tests share this.
-import { makeBike, step, bounce, crash, rescue, DT, HARD } from './physics.js?v=car3';
-import { makeTraffic, rainAt, HALF } from './course.js?v=car3';
-import { carSpec } from './car-specs.js?v=car3';
-import { touch } from './world.js?v=car3';
-import { place } from './route.js?v=car3';
-import { lerp, damp } from './math.js?v=car3';
-import { makeBackfire } from './backfire.js?v=car3';
-import { makeRevs } from './revs.js?v=car3';
-import { makeNeeds } from './needs.js?v=car3';
-import { makePolice } from './police.js?v=car3';
-import { makeFoot } from './foot.js?v=car3';
-import { soft } from './needs.js?v=car3';
-import { RATE, START, restFor } from './clock.js?v=car3';
+import { makeBike, step, bounce, crash, rescue, DT, HARD } from './physics.js?v=car4';
+import { makeTraffic, rainAt, HALF } from './course.js?v=car4';
+import { carSpec } from './car-specs.js?v=car4';
+import { touch } from './world.js?v=car4';
+import { place } from './route.js?v=car4';
+import { lerp, damp } from './math.js?v=car4';
+import { makeBackfire } from './backfire.js?v=car4';
+import { makeRevs } from './revs.js?v=car4';
+import { makeNeeds } from './needs.js?v=car4';
+import { makePolice } from './police.js?v=car4';
+import { makeFoot } from './foot.js?v=car4';
+import { soft } from './needs.js?v=car4';
+import { RATE, START, restFor } from './clock.js?v=car4';
 
 export const idle = () => ({ throttle: 0, front: 0, rear: 0, clutch: 0, steer: 0, key: false, start: false, kill: false, up: false, down: false, light: false, left: false, right: false, horn: false, rescue: false, use: false, leave: false, wheelie: false, stoppie: false });
 export function makeRide({ bike: id, car, help = 0.6, assist = 0, gearbox = 'auto', s, lat, dice } = {}) {

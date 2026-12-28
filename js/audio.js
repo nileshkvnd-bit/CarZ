@@ -1,7 +1,7 @@
 // All sound is synthesised with Web Audio: ride noises follow the physics, the hills have birds and rain, music is generated.
-import { clamp, lerp } from './math.js?v=car3';
-import { popWave } from './pop.js?v=car3';
-import { CARS, DEFAULT_CAR } from './car-specs.js?v=car3';
+import { clamp, lerp } from './math.js?v=car4';
+import { popWave } from './pop.js?v=car4';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car4';
 export function makeAudio(spec) {
   if (!spec || typeof spec !== 'object' || !spec.fire || !spec.tone || !spec.pop) spec = CARS[DEFAULT_CAR];
   let C = null, out, sfx, mus, rev, noise, L = {}, vol = { sound: 0.8, music: 0.5 }, t0 = 0, next = 0, beat = 0, bird = 2, tick = 0, on = false, frog = 1, cricket = 1, eng = null, engV = 0.8, engG = null, pops = [], popV = 0.8, popG = null, tunS = null, tunE = null;

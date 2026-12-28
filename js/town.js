@@ -1,8 +1,8 @@
 // Everything built along the loop road: the town street, petrol stations, tyre shops, food stalls, guest houses, boats, the lighthouse, and the bus.
-import { THREE, Mesh3, lin } from './gfx.js?v=car3';
-import { rng, clamp, lerp, hash, TAU } from './math.js?v=car3';
-import { PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS } from './sites.js?v=car3';
-import * as TR from './terrain.js?v=car3';
+import { THREE, Mesh3, lin } from './gfx.js?v=car4';
+import { rng, clamp, lerp, hash, TAU } from './math.js?v=car4';
+import { PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS } from './sites.js?v=car4';
+import * as TR from './terrain.js?v=car4';
 
 export const SIGNS2 = [['ඉන්ධන', 'FILLING STATION', '#b3301f', '#fff3d6'], ['ටයර්', 'TYRE HOUSE', '#e3b02c', '#1c1a14'], ['බත් කඩේ', 'RICE AND CURRY', '#1f5a4a', '#fff3d6'], ['කොත්තු', 'KOTTU CORNER', '#c4501e', '#fff3d6'], ['මාළු රොටි', 'FISH ROTI', '#24648a', '#fff3d6'], ['නවාතැන', 'GUEST HOUSE', '#f2ead2', '#7a2418'], ['පොත් හල', 'BOOK SHOP', '#f2ead2', '#24408a'], ['ඖෂධ', 'PHARMACY', '#e9f2ea', '#1c7a48'], ['රෙදි', 'TEXTILES', '#7a2a5a', '#fff3d6'], ['අමතර කොටස්', 'MOTOR SPARES', '#1f2c3c', '#f0c23c'], ['කඳේවත්ත', 'KANDEWATTA', '#f2ead2', '#1d4b36'], ['ප්‍රදීපාගාරය', 'LIGHTHOUSE', '#f2ead2', '#a8281f']];
 export const SIGNS3 = [['වෙරළ පාර', '\u2190 BEACH ROAD', '#1d4b36', '#f5ecd2'], ['වෙරළ පාර', 'BEACH ROAD \u2192', '#1d4b36', '#f5ecd2'], ['ප්‍රදීපාගාරය', '\u2190 LIGHTHOUSE', '#1d4b36', '#f5ecd2'], ['ප්‍රදීපාගාරය', 'LIGHTHOUSE \u2192', '#1d4b36', '#f5ecd2'], ['ගමට', 'VILLAGE \u2191', '#1d4b36', '#f5ecd2'], ['බලන තැන', 'VIEWPOINT', '#20584c', '#f5ecd2'], ['නගරයට', 'TOWN \u2191', '#1d4b36', '#f5ecd2'], ['ගම / කඳු මුදුන', '\u2190 VILLAGE  SUMMIT \u2192', '#1d4b36', '#f5ecd2'], ['බේකරිය', 'BAKERY', '#35627a', '#fff3d6'], ['තේ කඩේ', 'TEA AND SNACKS', '#b5312a', '#fff3d6'], ['හාල් / බඩු', 'GROCERY', '#e59a2b', '#40220a'], ['තැඹිලි', 'KING COCONUT', '#e59a2b', '#40220a']];

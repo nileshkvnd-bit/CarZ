@@ -63,3 +63,20 @@ test('twin headlights + smooth loft body on every car', async () => {
     c.release();
   }
 });
+
+test('detailed licensed GLB body on every car', async () => {
+  const { makeCar } = await import('../js/cars.js');
+  const { THREE } = await import('../js/gfx.js');
+  for (const id of ORDER) {
+    const c = makeCar(CARS[id], { colour: 'red' });
+    assert.ok(c.model, id + ' has GLB model');
+    assert.ok(c.paintMats >= 1, id + ' paint material');
+    const box = new THREE.Box3(); c.root.traverse(o=>{if(o.isMesh&&o.visible)box.expandByObject(o)}); const size = box.getSize(new THREE.Vector3());
+    assert.ok(size.z > 3.4 && size.z < 5.6, id + ' length ' + size.z.toFixed(2));
+    assert.ok(size.x > 1.5 && size.x < 2.4, id + ' width ' + size.x.toFixed(2));
+    assert.ok(box.min.y > -0.15 && box.min.y < 0.25, id + ' ground ' + box.min.y.toFixed(2));
+    c.pose({ key: true, light: 1, steer: 0.4, wheelF: 2, wheelR: 2, cF: 0, cR: 0, ind: 0, blink: false, brakeOn: false });
+    c.paint('blue'); c.release();
+    console.log(`  ${id} model=${c.model} wheels=${c.glbWheels} size=${size.x.toFixed(2)}x${size.y.toFixed(2)}x${size.z.toFixed(2)}`);
+  }
+});

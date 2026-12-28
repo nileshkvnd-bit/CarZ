@@ -1,8 +1,8 @@
 // Dogs and cattle: sculpted volumes on a 20-bone skeleton. Paws are placed by gait and solved with IK, so feet do not skate.
-import { THREE, lin } from './gfx.js?v=car3';
-import { vol, meshVolumes, ball, join } from './sdf.js?v=car3';
-import { makeRig } from './rig.js?v=car3';
-import { clamp, lerp, smooth, damp, TAU } from './math.js?v=car3';
+import { THREE, lin } from './gfx.js?v=car4';
+import { vol, meshVolumes, ball, join } from './sdf.js?v=car4';
+import { makeRig } from './rig.js?v=car4';
+import { clamp, lerp, smooth, damp, TAU } from './math.js?v=car4';
 
 // bones: 0 pelvis 1 chest 2 neck 3 head 4 jaw 5 tail 6 tail tip 7 ears, then four legs of (upper, lower, paw): FL 8, FR 11, HL 14, HR 17
 const DOGS = [{ coat: lin('#b07a45'), belly: lin('#e2cda6'), dark: lin('#4a2f1c') }, { coat: lin('#3a2c22'), belly: lin('#c79a62'), dark: lin('#1a1410') }];

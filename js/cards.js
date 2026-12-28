@@ -1,8 +1,8 @@
 // Postcards left on wooden stakes beside the roads. Four small paintings on one canvas; a found card is taken off its stake.
-import { THREE, Mesh3, mat } from './gfx.js?v=car3';
-import { CARDS } from './sites.js?v=car3';
-import * as TR from './terrain.js?v=car3';
-import { rng } from './math.js?v=car3';
+import { THREE, Mesh3, mat } from './gfx.js?v=car4';
+import { CARDS } from './sites.js?v=car4';
+import * as TR from './terrain.js?v=car4';
+import { rng } from './math.js?v=car4';
 
 const VIEWS = [['TEA COUNTRY', '#f0c987', '#7fa35a'], ['THE COAST', '#8fd0de', '#2f8fa8'], ['MISTY HILLS', '#d7dfe2', '#5f8a7c'], ['LIGHTHOUSE', '#f3b27a', '#3a7f96']];
 function paint() {

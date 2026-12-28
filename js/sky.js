@@ -1,10 +1,10 @@
 // Sky dome, sun, weather and light along the ride, rain, drifting mist and the sea of cloud below the summit.
-import { THREE, U, FOG, shader } from './gfx.js?v=car3';
-import { clamp, lerp, smooth, damp, rng } from './math.js?v=car3';
-import { height, roadY } from './terrain.js?v=car3';
-import { at, mood } from './route.js?v=car3';
-import { rainAt, mistAt } from './course.js?v=car3';
-import * as clock from './clock.js?v=car3';
+import { THREE, U, FOG, shader } from './gfx.js?v=car4';
+import { clamp, lerp, smooth, damp, rng } from './math.js?v=car4';
+import { height, roadY } from './terrain.js?v=car4';
+import { at, mood } from './route.js?v=car4';
+import { rainAt, mistAt } from './course.js?v=car4';
+import * as clock from './clock.js?v=car4';
 
 const C = h => new THREE.Color(h);
 // Light along the road: s, zenith, horizon, sun colour, sun power, sky light, fog, glow, cloud cover, exposure

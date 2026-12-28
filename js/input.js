@@ -1,6 +1,6 @@
 // Keyboard, on-screen buttons and touch pads, merged into one state that the physics reads once per step.
-import { clamp, lerp, smooth } from './math.js?v=car3';
-import { idle } from './sim.js?v=car3';
+import { clamp, lerp, smooth } from './math.js?v=car4';
+import { idle } from './sim.js?v=car4';
 const KEY = { ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'both', KeyS: 'both', KeyF: 'front', Space: 'rear', ArrowLeft: 'sl', KeyA: 'sl', ArrowRight: 'sr', KeyD: 'sr', ShiftLeft: 'clutch', ShiftRight: 'clutch', KeyE: 'up', KeyQ: 'down', KeyI: 'key', KeyK: 'kill', Enter: 'start', KeyL: 'light', KeyZ: 'left', KeyX: 'right', KeyH: 'horn', KeyB: 'horn', KeyR: 'rescue', KeyJ: 'wheelie', KeyN: 'stoppie', KeyG: 'use', KeyT: 'leave' };
 /** Some tablet keyboards send the letter but not the place of the key. */
 export const codeOf = e => (e.code && e.code !== 'Unidentified' ? e.code : /^[a-z]$/i.test(e.key || '') ? 'Key' + e.key.toUpperCase() : { ' ': 'Space', Shift: 'ShiftLeft', Esc: 'Escape', Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight' }[e.key] || e.key || ''), keyOf = e => KEY[codeOf(e)];

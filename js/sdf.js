@@ -1,7 +1,7 @@
 // Bodies are modelled as blended volumes (signed distance fields), turned into a mesh with surface nets,
 // and weighted to bones by how close each bone's volumes are.
-import { THREE } from './gfx.js?v=car3';
-import { clamp, lerp } from './math.js?v=car3';
+import { THREE } from './gfx.js?v=car4';
+import { clamp, lerp } from './math.js?v=car4';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

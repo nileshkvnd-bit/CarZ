@@ -1,10 +1,10 @@
 // The one place the simulation asks about the world: what is under a wheel, and what is solid.
 // It takes plain x, z positions, so the road layout behind it can change without touching the physics.
-import { clamp, lerp, smooth, noise } from './math.js?v=car3';
-import { at, place, project, LENGTH, ROAD_HALF, tarAt, mouth } from './route.js?v=car3';
-import * as TR from './terrain.js?v=car3';
-import { moundAt, reliefAt, onMud, DOG_GATES, TUNNELS } from './course.js?v=car3';
-import { HOUSES, FACTORY, wallRuns, PLACES, POSTS, SHOPS, CLOCK, LIGHT, BOATS } from './sites.js?v=car3';
+import { clamp, lerp, smooth, noise } from './math.js?v=car4';
+import { at, place, project, LENGTH, ROAD_HALF, tarAt, mouth } from './route.js?v=car4';
+import * as TR from './terrain.js?v=car4';
+import { moundAt, reliefAt, onMud, DOG_GATES, TUNNELS } from './course.js?v=car4';
+import { HOUSES, FACTORY, wallRuns, PLACES, POSTS, SHOPS, CLOCK, LIGHT, BOATS } from './sites.js?v=car4';
 
 let tea = null; /** The planted fields are laid out with the ground mesh; it hands the lookup over here. */
 export const setTea = fn => { tea = fn; };

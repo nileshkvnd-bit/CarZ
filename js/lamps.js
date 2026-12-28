@@ -1,10 +1,10 @@
 // Light after dark: street lamps on the existing electricity poles, a bulb at every place that serves riders, and the lights of traffic and friends.
 // The nearest six light the ground and walls (see NEAR in gfx.js); every other one is a glow in the distance.
-import { THREE, U, mat } from './gfx.js?v=car3';
-import { PLACES, POSTS } from './sites.js?v=car3';
-import { place } from './route.js?v=car3';
-import * as TR from './terrain.js?v=car3';
-import { smooth, clamp } from './math.js?v=car3';
+import { THREE, U, mat } from './gfx.js?v=car4';
+import { PLACES, POSTS } from './sites.js?v=car4';
+import { place } from './route.js?v=car4';
+import * as TR from './terrain.js?v=car4';
+import { smooth, clamp } from './math.js?v=car4';
 export const NEAREST = 6, MOVING = 16;
 export function makeLamps(scene, poles) {
   const fixed = [], heads = [], add = (x, y, z, w, size) => fixed.push({ x, y, z, w, size });

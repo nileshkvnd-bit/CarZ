@@ -1,9 +1,9 @@
 // The map: a small one that turns with the rider, and a page with the whole island. Both draw the same roads, land, places and friends on a 2D canvas.
-import { ROADS, G_ROADS as G, LENGTH, JOIN_S, project, at, T_VILLAGE, T_LIGHT, roadOf, place } from './route.js?v=car3';
-import { PLACES, SHOPS, HOUSES, POSTS } from './sites.js?v=car3';
-import { roadDistance } from './roads.js?v=car3';
-import * as TR from './terrain.js?v=car3';
-import { clamp, smooth } from './math.js?v=car3';
+import { ROADS, G_ROADS as G, LENGTH, JOIN_S, project, at, T_VILLAGE, T_LIGHT, roadOf, place } from './route.js?v=car4';
+import { PLACES, SHOPS, HOUSES, POSTS } from './sites.js?v=car4';
+import { roadDistance } from './roads.js?v=car4';
+import * as TR from './terrain.js?v=car4';
+import { clamp, smooth } from './math.js?v=car4';
 
 export const KINDS = { fuel: ['Petrol', '#b3301f'], tyre: ['Tyres', '#2a2d2e'], food: ['Food', '#a86412'], guest: ['Rooms', '#2f5f86'], view: ['Viewpoint', '#2f6b47'], cover: ['Insurance', '#24408a'] };
 const MARK = { ...KINDS, police: ['Police', '#1f2f5c'], parcel: ['Parcel', '#e3a83a'], bike: ['Your bike', '#7a2d1c'] };

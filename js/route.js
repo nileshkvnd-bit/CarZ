@@ -1,6 +1,6 @@
 // The road: built from segments of [length m, turn degrees (+ = right), grade %], sampled once per metre.
 // World axes: the ride heads towards +z, y is up, and the rider's right-hand side is -x.
-import { clamp, lerp, smooth } from './math.js?v=car3';
+import { clamp, lerp, smooth } from './math.js?v=car4';
 
 export const SECTIONS = [
   { id: 'tea', name: 'Tea estates', from: 0 },

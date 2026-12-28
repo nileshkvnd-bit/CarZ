@@ -1,16 +1,16 @@
 // Screens and heads-up display. Plain DOM; text always goes through textContent.
-import { sectionAt } from './route.js?v=car3';
-import { rpm } from './physics.js?v=car3';
-import { clamp } from './math.js?v=car3';
-import { lobbyPages } from './lobby.js?v=car3';
-import { diaryPage } from './diary.js?v=car3';
-import { boardPage } from './board.js?v=car3';
-import { rs, PRICE, placeOf, COVER } from './purse.js?v=car3';
-import { CARDS } from './sites.js?v=car3';
-import { placeAt, soft } from './needs.js?v=car3';
-import { LOW, WORN, ROOM } from './body.js?v=car3';
-import { clockText } from './clock.js?v=car3';
-import { KINDS, drawWhole, nearest, far, roadDistance } from './map.js?v=car3';
+import { sectionAt } from './route.js?v=car4';
+import { rpm } from './physics.js?v=car4';
+import { clamp } from './math.js?v=car4';
+import { lobbyPages } from './lobby.js?v=car4';
+import { diaryPage } from './diary.js?v=car4';
+import { boardPage } from './board.js?v=car4';
+import { rs, PRICE, placeOf, COVER } from './purse.js?v=car4';
+import { CARDS } from './sites.js?v=car4';
+import { placeAt, soft } from './needs.js?v=car4';
+import { LOW, WORN, ROOM } from './body.js?v=car4';
+import { clockText } from './clock.js?v=car4';
+import { KINDS, drawWhole, nearest, far, roadDistance } from './map.js?v=car4';
 
 const $ = s => document.querySelector(s), el = (t, o = {}, ...kids) => { const e = document.createElement(t); for (const k in o) k === 'text' ? (e.textContent = o[k]) : k in e ? (e[k] = o[k]) : e.setAttribute(k, o[k]); e.append(...kids); return e; };
 const DO = { fuel: w => 'Fill the tank' + (w ? `, ${rs(PRICE.litre)} a litre` : ''), tyre: w => 'Mend the tyre' + (w ? `, ${rs(PRICE.patch)}` : ''), help: () => 'Wave down a driver', papers: () => 'Show licence and insurance', drop: w => `Hand over the parcel, ${rs(w.worth())}`, parcel: (w, o) => `Take a parcel to ${placeOf(o.order.to).name}, ${rs(o.order.pay)}`, cover: () => `Renew insurance, ${rs(PRICE.cover)}`, eat: (w, o) => `${o.meal.name}, ${rs(o.meal.cost)}`, room: () => `Take a room, ${rs(ROOM)}`, wake: () => 'Get up', sit: () => 'Sit on the bench', stand: () => 'Stand up', off: () => 'Get out of the car', on: () => 'Get in the car', down: () => 'Get down', take: (w, o) => `Take the ${o.w === 'F' ? 'front' : 'rear'} wheel out`, fit: (w, o, F) => (F.ok ? 'Put the wheel back in' : 'Put the flat wheel back in'), mend: w => 'Have the wheel mended' + (w ? `, ${rs(PRICE.patch)}` : ''), back: (w, o, F, name) => `Get in the back of ${name(o.id)}'s car`, lift: (w, o) => `Take a tuk-tuk to ${o.to === 'tyre' ? 'the tyre shop' : 'your car'}` + (w ? `, ${rs(PRICE.lift)}` : '') }, DOING = { eat: 'Eating', room: 'Taking the key', fuel: 'Filling. Press to stop', tyre: 'Mending the tyre', help: 'Waiting for a driver', papers: 'The officer reads your papers', drop: 'Handing it over', parcel: 'Tying it on', cover: 'Signing the form', take: 'Taking the wheel out', fit: 'Putting the wheel in', mend: 'Mending the wheel', lift: 'Waiting for a tuk-tuk' }, DOOR = { doze: 'Rest here', off: 'Get out', on: 'Get in', down: 'Get down', fit: 'Put the flat wheel back' };
