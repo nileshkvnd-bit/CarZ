@@ -39,7 +39,11 @@ BIKES.schafter = car({ id: 'schafter', name: 'Benefactor Schafter', mark: ['SCHA
 BIKES.oracle = car({ id: 'oracle', name: 'Ubermacht Oracle', mark: ['ORACLE', 'XS'], shape: 'sedan', paint: 'teal', kind: 'Executive sedan', about: 'Sharp executive sedan. Balanced and quick.', mass: 1500, peak: 340, red: 6600, gs: 0.98, tank: 56, tar: 0.97, cda: 0.65, lf: 1.42, lr: 1.38, r: 0.335, cyl: 6, bore: 1.15 });
 
 /** The order in the garage. */
-export const ORDER = ['sultan', 'futo', 'blista', 'issi', 'dilettante', 'buffalo', 'dominator', 'vigero', 'phoenix', 'emperor', 'tailgater', 'schafter', 'oracle'];
+BIKES.fmj = car({ id: 'fmj', name: 'Vapid FMJ Mk V', mark: ['FMJ', 'MK V'], shape: 'supercar', paint: 'blue', kind: 'Supercar', about: 'Mid-engine track supercar. 1250 kg, huge grip, GT wing. Handle with respect.', mass: 1250, peak: 560, red: 7600, gs: 1.16, tank: 58, tar: 1.02, cda: 0.74, lf: 1.42, lr: 1.38, r: 0.345, cyl: 8, bore: 1.55, flick: 6.8 });
+BIKES.sentinel = car({ id: 'sentinel', name: 'Ubermacht Sentinel GTS', mark: ['SENTINEL', 'GTS'], shape: 'sport', paint: 'lime', kind: 'Sports sedan', about: 'Twin-turbo sports sedan, 1870 kg of muscle and precision. Quad exhausts.', mass: 1870, peak: 545, red: 7200, gs: 1.02, tank: 60, tar: 1.0, cda: 0.62, lf: 1.46, lr: 1.42, r: 0.35, cyl: 6, bore: 1.35, flick: 6.2 });
+BIKES.evx = car({ id: 'evx', name: 'Bravado Buffalo EVX', mark: ['BUFFALO', 'EVX'], shape: 'evmuscle', paint: 'night', kind: 'Electric muscle', about: 'All-electric AWD muscle. Instant torque, light bar, no exhaust, all attitude.', mass: 1820, peak: 610, red: 7200, gs: 1.06, tank: 62, tar: 1.0, cda: 0.64, lf: 1.48, lr: 1.44, r: 0.355, cyl: 4, bore: 0.7, flick: 6.0, thirst: 4.2e-7 });
+
+export const ORDER = ['fmj', 'sentinel', 'evx', 'sultan', 'futo', 'blista', 'issi', 'dilettante', 'buffalo', 'dominator', 'vigero', 'phoenix', 'emperor', 'tailgater', 'schafter', 'oracle'];
 export const RIDER_MASS = 76;
 /** Drag of the surface itself, as a share of weight. */
 export const ROLL = { tar: 0.014, earth: 0.028, grass: 0.045, sand: 0.085, mud: 0.09, bush: 0.17 };

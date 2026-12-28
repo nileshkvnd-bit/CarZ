@@ -21,6 +21,9 @@ create index if not exists riders_places on public.riders (places desc, metres d
 create index if not exists riders_trips on public.riders (trips desc, metres desc);
 
 insert into public.bikes (id, top) values
+  ('fmj', 86),
+  ('sentinel', 82),
+  ('evx', 84),
   ('sultan', 72),
   ('futo', 70),
   ('blista', 62),
