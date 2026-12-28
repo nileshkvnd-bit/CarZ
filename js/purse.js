@@ -1,10 +1,10 @@
 // The wallet: money, licence, insurance, the parcel being carried and the postcards found. Pure rules, no graphics, so the tests run them.
 // Nobody can be ruined: petrol for the next few kilometres and a mended tyre are always given on credit, and fines stop at a limit.
-import { PLACES, CARDS } from './sites.js?v=car1';
-import { roadDistance } from './roads.js?v=car1';
-import { DT } from './physics.js?v=car1';
-import { clamp, hash } from './math.js?v=car1';
-import { makeBody } from './body.js?v=car1';
+import { PLACES, CARDS } from './sites.js?v=car2';
+import { roadDistance } from './roads.js?v=car2';
+import { DT } from './physics.js?v=car2';
+import { clamp, hash } from './math.js?v=car2';
+import { makeBody } from './body.js?v=car2';
 
 export const PRICE = { litre: 320, patch: 400, cover: 1500, run: 2500, lapsed: 1500, noise: 500, card: 100, set: 2000, lift: 150 };
 export const START = 2500, FLOOR = -3000, CREDIT = 2.5, COVER = 45 * 60, SOON = 5 * 60; // rupees; the lowest a fine can take you; litres filled on credit; seconds of riding a policy lasts; when to warn

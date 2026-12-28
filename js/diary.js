@@ -1,5 +1,5 @@
 // The ride diary: photos kept in this browser with the place, the day and a note. Nothing is sent anywhere.
-import { cleanNote } from './snap.js?v=car1';
+import { cleanNote } from './snap.js?v=car2';
 export const MAX_PHOTOS = 80; let db = null, spare = null; // spare: kept only until the page closes, when the browser gives us no storage
 const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function open() { if (db || spare) return db; try { const r = indexedDB.open('riders-diary', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id', autoIncrement: true }); db = await wait(r); db.onversionchange = () => { db.close(); db = null; }; } catch { spare = []; } return db; }

@@ -1,11 +1,11 @@
 // Driver and car together: turns the physics state into a pose. Hands and feet are solved with IK every frame.
-import { THREE, Mesh3, mat, lin } from './gfx.js?v=car1';
-import { makeCar } from './cars.js?v=car1';
-import { makePerson } from './people.js?v=car1';
-import { JACKET, tidy } from './looks.js?v=car1';
-import { flap, bodyMaterial } from './rig.js?v=car1';
-import { clamp, lerp, smooth, damp } from './math.js?v=car1';
-import { boot, walking, stride, PER_METRE } from './gait.js?v=car1';
+import { THREE, Mesh3, mat, lin } from './gfx.js?v=car2';
+import { makeCar } from './cars.js?v=car2';
+import { makePerson } from './people.js?v=car2';
+import { JACKET, tidy } from './looks.js?v=car2';
+import { flap, bodyMaterial } from './rig.js?v=car2';
+import { clamp, lerp, smooth, damp } from './math.js?v=car2';
+import { boot, walking, stride, PER_METRE } from './gait.js?v=car2';
 const step = {}, M4 = new THREE.Matrix4(), B3 = new THREE.Vector3(), QP = new THREE.Quaternion(), S3 = new THREE.Vector3();
 
 const V = () => new THREE.Vector3(), Qn = () => new THREE.Quaternion(), E = new THREE.Euler(), T = Qn(), P = V(), W = V(), W2 = V(), pole = V(), qA = Qn(), qH = Qn(), qF = Qn();

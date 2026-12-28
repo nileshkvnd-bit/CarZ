@@ -1,7 +1,7 @@
 // Where people can sit: the two benches at each roadside viewpoint, looking out over the rail.
-import { PLACES } from './sites.js?v=car1';
-import { place } from './route.js?v=car1';
-import * as TR from './terrain.js?v=car1';
+import { PLACES } from './sites.js?v=car2';
+import { place } from './route.js?v=car2';
+import * as TR from './terrain.js?v=car2';
 let list = null;
 /** [{ x, y (the ground under the feet), z, h (the way a sitter looks) }]. Needs the terrain. */
 export function benches() {

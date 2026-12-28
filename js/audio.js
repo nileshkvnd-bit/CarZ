@@ -1,7 +1,9 @@
 // All sound is synthesised with Web Audio: ride noises follow the physics, the hills have birds and rain, music is generated.
-import { clamp, lerp } from './math.js?v=car1';
-import { popWave } from './pop.js?v=car1';
+import { clamp, lerp } from './math.js?v=car2';
+import { popWave } from './pop.js?v=car2';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car2';
 export function makeAudio(spec) {
+  if (!spec || typeof spec !== 'object' || !spec.fire || !spec.tone || !spec.pop) spec = CARS[DEFAULT_CAR];
   let C = null, out, sfx, mus, rev, noise, L = {}, vol = { sound: 0.8, music: 0.5 }, t0 = 0, next = 0, beat = 0, bird = 2, tick = 0, on = false, frog = 1, cricket = 1, eng = null, engV = 0.8, engG = null, pops = [], popV = 0.8, popG = null, tunS = null, tunE = null;
   const env = (g, t, a, d, v) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(v, 0.0002), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
   const gain = (v, to) => { const g = C.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -31,6 +33,7 @@ export function makeAudio(spec) {
   }
   /** A friend's car: its own engine and exhaust, placed left or right and fading with distance. */
   function voice(spec) {
+    if (!spec || typeof spec !== 'object' || !spec.fire || !spec.tone || !spec.pop) spec = CARS[DEFAULT_CAR];
     if (!C) return null; const pops = bangs(spec); const pan = C.createStereoPanner ? C.createStereoPanner() : gain(1, sfx), air = filt('lowpass', 9000, 0.3, pan), g = gain(0, air), eg = gain(engV, g), pg = gain(popV, g), hg = gain(1, g), echo = gain(0, tunS); if (pan.pan) pan.connect(sfx); air.connect(echo); let n = null, dead = false; const sh = C.createBiquadFilter(); sh.type = 'lowshelf'; sh.frequency.value = 140; sh.gain.value = 4; sh.connect(eg);
     if (C.audioWorklet) C.audioWorklet.addModule(new URL('./engine-worklet.js', import.meta.url)).then(() => { if (dead) return; n = new AudioWorkletNode(C, 'engine', { outputChannelCount: [1], processorOptions: { fire: spec.fire, tone: spec.tone } }); n.connect(sh); }).catch(() => {});
     return {
@@ -56,7 +59,7 @@ export function makeAudio(spec) {
   }
   const chirp = () => { const t = C.currentTime + 0.02, p = C.createStereoPanner ? C.createStereoPanner() : gain(1, sfx); if (p.pan) { p.pan.value = Math.random() * 1.8 - 0.9; p.connect(sfx); } const k = Math.random() * 4 | 0, v = 0.018 + Math.random() * 0.022; if (k === 0) for (let i = 0; i < 5; i++) osc('sine', 3300 + Math.random() * 300, t + i * 0.11, 0.012, 0.06, v, p, 4300); else if (k === 1) { osc('sine', 1750, t, 0.05, 0.22, v * 1.3, p, 2300); osc('sine', 2450, t + 0.33, 0.05, 0.4, v * 1.3, p, 1800); } else if (k === 2) for (let i = 0; i < 9; i++) osc('triangle', 2700 - i * 70, t + i * 0.055, 0.008, 0.035, v, p, 2900 - i * 70); else for (let i = 0; i < 3; i++) osc('sine', 900 + i * 40, t + i * 0.42, 0.06, 0.26, v * 1.5, p, 1010 + i * 60); };
   return {
-    init, voice, /** Another car: its own engine note and its own bangs. */ car(S) { if (S === spec) return; spec = S; if (!C) return; pops = bangs(S); quit(); engine(); }, get on() { return on; }, vol, setVol(k, v) { if (k === 'pop') { popV = v; if (popG) popG.gain.setTargetAtTime(v, C.currentTime, 0.05); return; } if (k === 'engine') { engV = v; if (engG) engG.gain.setTargetAtTime(v, C.currentTime, 0.1); return; } vol[k] = v; if (!C) return; (k === 'sound' ? sfx : mus).gain.setTargetAtTime(v, C.currentTime, 0.1); }, mute(m) { if (C) out.gain.setTargetAtTime(m ? 0 : 0.9, C.currentTime, 0.12); }, suspend(s) { if (C) s ? C.suspend() : C.resume(); },
+    init, voice, /** Another car: its own engine note and its own bangs. */ car(S) { if (!S || typeof S !== 'object' || !S.fire) S = CARS[DEFAULT_CAR]; if (S === spec) return; spec = S; if (!C) return; pops = bangs(S); quit(); engine(); }, get on() { return on; }, vol, setVol(k, v) { if (k === 'pop') { popV = v; if (popG) popG.gain.setTargetAtTime(v, C.currentTime, 0.05); return; } if (k === 'engine') { engV = v; if (engG) engG.gain.setTargetAtTime(v, C.currentTime, 0.1); return; } vol[k] = v; if (!C) return; (k === 'sound' ? sfx : mus).gain.setTargetAtTime(v, C.currentTime, 0.1); }, mute(m) { if (C) out.gain.setTargetAtTime(m ? 0 : 0.9, C.currentTime, 0.12); }, suspend(s) { if (C) s ? C.suspend() : C.resume(); },
     /** One backfire. a = strength, n = dice 0..1, quiet = the reduced setting. */
     pop(a, n, quiet) { if (!ready()) return; const s = C.createBufferSource(), g = gain((0.10 + a * a * 0.95) * spec.pop.loud * (quiet ? 0.4 : 1), popG), t = C.currentTime + 0.005; s.buffer = pops[(a < 0.38 ? 0 : a < 0.7 ? 3 : 6) + Math.floor(n * 2.999)]; s.playbackRate.value = 0.88 + ((n * 7.31) % 1) * 0.26; s.connect(g); s.start(t); s.onended = () => g.disconnect(); },
     /** st: { v, surf, rain, air, skid, crank, pedal, tired, fall, bird, chase, menu, quiet } */

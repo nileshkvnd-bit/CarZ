@@ -1,8 +1,8 @@
 // Photo mode: a free camera around the rider, with zoom, blur and looks. The picture itself is made by the game (see shoot in main.js).
-import { THREE } from './gfx.js?v=car1';
-import { LOOKS, lookOf, svg, tether } from './snap.js?v=car1';
-import { hand } from './diary.js?v=car1';
-import { clamp, damp } from './math.js?v=car1';
+import { THREE } from './gfx.js?v=car2';
+import { LOOKS, lookOf, svg, tether } from './snap.js?v=car2';
+import { hand } from './diary.js?v=car2';
+import { clamp, damp } from './math.js?v=car2';
 const MOVE = { KeyW: [0, 0, 1], ArrowUp: [0, 0, 1], KeyS: [0, 0, -1], ArrowDown: [0, 0, -1], KeyA: [-1, 0, 0], ArrowLeft: [-1, 0, 0], KeyD: [1, 0, 0], ArrowRight: [1, 0, 0], KeyE: [0, 1, 0], KeyQ: [0, -1, 0] };
 /** api: { cam, floor(x, z), me() -> { x, y, z }, shoot(look) -> entry, leave(), click(), touchy(), blurs() } */
 export function makePhoto(canvas, api) {

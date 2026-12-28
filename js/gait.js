@@ -1,5 +1,5 @@
 // Feet walking the bike along. Pure maths, so the tests run it too.
-import { lerp, smooth } from './math.js?v=car1';
+import { lerp, smooth } from './math.js?v=car2';
 const REACH = 0.24; // metres ahead of and behind the rider that a boot comes down
 export const PER_METRE = Math.PI / (2 * REACH); // step angle for each metre rolled; negative metres (backwards) play the steps in reverse
 /** Where one boot is at a step angle: z ahead of the rider and height. For half the cycle it is planted, so it moves back exactly as fast as the bike moves on; then it lifts and swings through. */

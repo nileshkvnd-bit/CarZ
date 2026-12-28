@@ -1,61 +1,61 @@
 // Start-up, the frame loop, camera, and the flow between menu, lesson and ride.
-import { THREE, U, SMEAR } from './gfx.js?v=car1';
-import { TIERS, ORDER, guess, governor } from './quality.js?v=car1';
-import { makeTextures } from './textures.js?v=car1';
-import * as TR from './terrain.js?v=car1';
-import { makeGround } from './ground.js?v=car1';
-import { makeWater } from './water.js?v=car1';
-import { makeSky } from './sky.js?v=car1';
-import { makePost } from './post.js?v=car1';
-import { makeFlora } from './flora.js?v=car1';
-import { makeProps } from './props.js?v=car1';
-import { makeRider } from './rider.js?v=car1';
-import { makePerson, animateStander } from './people.js?v=car1';
-import { makeAnimal } from './animals.js?v=car1';
-import { makeRide, idle } from './sim.js?v=car1';
-import { stand, rescue, rpm, CRASH_TIME } from './physics.js?v=car1';
-import { buildSolids } from './world.js?v=car1';
-import { CARS } from './car-specs.js?v=car1';
-import { makeInput, codeOf } from './input.js?v=car1';
-import { makeUI } from './ui.js?v=car1';
-import { makeAudio } from './audio.js?v=car1';
-import { store } from './store.js?v=car1';
-import { at, place, mood, roadOf } from './route.js?v=car1';
-import { makeMap, nearest, far, roadDistance } from './map.js?v=car1';
-import { pace } from './gait.js?v=car1';
-import { makePhoto } from './photo.js?v=car1';
-import { lookOf, tint } from './snap.js?v=car1';
-import { diary } from './diary.js?v=car1';
-import { makeLog } from './log.js?v=car1';
-import { makeBoard } from './board.js?v=car1';
-import { tidyCountry } from './flags.js?v=car1';
-import { sectionAt } from './route.js?v=car1';
-import { soft, placeAt } from './needs.js?v=car1';
-import { makePurse, rs, placeOf } from './purse.js?v=car1';
-import { POSTS } from './sites.js?v=car1';
-import { makeGifts } from './gifts.js?v=car1';
-import { DOGS, enclosed } from './course.js?v=car1';
-import { makeLamps } from './lamps.js?v=car1';
-import { START, NOON, RATE, restFor, clockText, dark } from './clock.js?v=car1';
-import { PLACES } from './sites.js?v=car1';
-import { makeFlame } from './flame.js?v=car1';
-import { makeMirrors } from './mirrors.js?v=car1';
-import { makeCockpit } from './cockpit.js?v=car1';
-import { lightTunnel } from './tunnel.js?v=car1';
-import { makeFriends, SPOT } from './friends.js?v=car1';
-import { makeRoom, makeCode, readCode, cleanName, MAX } from './room.js?v=car1';
-import { makeLink } from './net.js?v=car1';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=car1';
-import * as looks from './looks.js?v=car1';
-import { project } from './route.js?v=car1';
-import { clear } from './world.js?v=car1';
-import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car1';
+import { THREE, U, SMEAR } from './gfx.js?v=car2';
+import { TIERS, ORDER, guess, governor } from './quality.js?v=car2';
+import { makeTextures } from './textures.js?v=car2';
+import * as TR from './terrain.js?v=car2';
+import { makeGround } from './ground.js?v=car2';
+import { makeWater } from './water.js?v=car2';
+import { makeSky } from './sky.js?v=car2';
+import { makePost } from './post.js?v=car2';
+import { makeFlora } from './flora.js?v=car2';
+import { makeProps } from './props.js?v=car2';
+import { makeRider } from './rider.js?v=car2';
+import { makePerson, animateStander } from './people.js?v=car2';
+import { makeAnimal } from './animals.js?v=car2';
+import { makeRide, idle } from './sim.js?v=car2';
+import { stand, rescue, rpm, CRASH_TIME } from './physics.js?v=car2';
+import { buildSolids } from './world.js?v=car2';
+import { CARS, carSpec } from './car-specs.js?v=car2';
+import { makeInput, codeOf } from './input.js?v=car2';
+import { makeUI } from './ui.js?v=car2';
+import { makeAudio } from './audio.js?v=car2';
+import { store } from './store.js?v=car2';
+import { at, place, mood, roadOf } from './route.js?v=car2';
+import { makeMap, nearest, far, roadDistance } from './map.js?v=car2';
+import { pace } from './gait.js?v=car2';
+import { makePhoto } from './photo.js?v=car2';
+import { lookOf, tint } from './snap.js?v=car2';
+import { diary } from './diary.js?v=car2';
+import { makeLog } from './log.js?v=car2';
+import { makeBoard } from './board.js?v=car2';
+import { tidyCountry } from './flags.js?v=car2';
+import { sectionAt } from './route.js?v=car2';
+import { soft, placeAt } from './needs.js?v=car2';
+import { makePurse, rs, placeOf } from './purse.js?v=car2';
+import { POSTS } from './sites.js?v=car2';
+import { makeGifts } from './gifts.js?v=car2';
+import { DOGS, enclosed } from './course.js?v=car2';
+import { makeLamps } from './lamps.js?v=car2';
+import { START, NOON, RATE, restFor, clockText, dark } from './clock.js?v=car2';
+import { PLACES } from './sites.js?v=car2';
+import { makeFlame } from './flame.js?v=car2';
+import { makeMirrors } from './mirrors.js?v=car2';
+import { makeCockpit } from './cockpit.js?v=car2';
+import { lightTunnel } from './tunnel.js?v=car2';
+import { makeFriends, SPOT } from './friends.js?v=car2';
+import { makeRoom, makeCode, readCode, cleanName, MAX } from './room.js?v=car2';
+import { makeLink } from './net.js?v=car2';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=car2';
+import * as looks from './looks.js?v=car2';
+import { project } from './route.js?v=car2';
+import { clear } from './world.js?v=car2';
+import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car2';
 
 const Q = new URLSearchParams(location.search), canvas = document.getElementById('view'), breath = () => new Promise(r => setTimeout(r));
 const set = Object.assign({ quality: 'auto', gearbox: 'auto', help: 0.6, assist: 0, revs: true, sound: 0.8, engine: 0.8, music: 0.35, view: 'third', mirrors: 'car', flash: matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 2, pop: 0.8, nails: true, time: 'on' }, store.get('settings', {}));
 if (!store.get('carView1', false)) { set.view = 'third'; store.set('carView1', true); store.set('settings', set); }
 let land, renderer, tier, q, scene, cam, sky, post, flora, props, water, rider, ride, mode = 'load', ui, input, folk = [], cows = [], dogs = [], lost = false, bot = null, flame, mir, pit, first = false, tun = 0, tip, tipD, vel;
-let SPEC = CARS[looks.tidy(store.get('look', null)).bike]; const audio = makeAudio(SPEC), prev = {}, cur = {}, V = (x, y, z) => new THREE.Vector3(x, y, z), camP = V(), camT = V(), gov = governor(k => adapt(k));
+let SPEC = carSpec(looks.tidy(store.get('look', null)).car); const audio = makeAudio(SPEC), prev = {}, cur = {}, V = (x, y, z) => new THREE.Vector3(x, y, z), camP = V(), camT = V(), gov = governor(k => adapt(k));
 const SNAP = ['airF', 'airR', 'push', 'trick', 'revIn', 'x', 'y', 'z', 'v', 'lean', 'steer', 'pitch', 'cF', 'cR', 'wheelF', 'wheelR', 's', 'lat', 'crash', 'kappa', 'acc', 'stopped', 'we', 'spinR', 'load'], KEEP = ['air', 'crashSide', 'crashV', 'crashF', 'crashL', 'surf', 'key', 'light', 'ind', 'brakeOn', 'parcel'];
 const me = { name: cleanName(store.get('name', '')), country: tidyCountry(store.get('country', '')), look: looks.tidy(store.get('look', null)) }; let pals = null, room = null, wakeT = 0;
 const fresh = o => { const r = makeRide({ ...o, bike: SPEC.id, help: set.help, assist: set.assist, gearbox: set.gearbox, dice: Math.random() * 1e9 | 0 }); r.env.revs = set.revs; r.env.nails = set.nails; r.needs.gift = () => { const g = room && gifts?.offer(); return g && { ...g, name: nameOf(room.find(g.id)) }; }; r.foot.friends = () => (pals && room ? [...pals.all.values()].filter(f => f.ghost.known && f.p && f.p !== f.park).map(f => ({ id: f.id, x: f.p.x, y: f.p.y, z: f.p.z, h: f.p.h, v: f.p.v, s: f.p.s, lat: f.p.lat, d: f.p.d, crash: f.p.crash, riding: f.foot.mode === 'ride' && !f.foot.off, gone: f.lost, free: ![...pals.all.values()].some(o => o !== f && o.foot.on === f.id) })) : []); r.foot.others = () => (pals && room ? [...pals.all.values()].filter(f => f.foot.act > 4).map(f => f.foot) : []); return r; };
@@ -82,7 +82,7 @@ async function boot() {
   const kinds = [...new Set(folk.map(f => f.k))]; for (const k of kinds) { makePerson(k, co); ui.progress(0.82 + 0.08 * (kinds.indexOf(k) + 1) / kinds.length); await breath(); } for (const f of folk) { const p = place(f.s, f.l, {}); f.r = makePerson(f.k, co); f.x = p.x; f.z = p.z; f.h = p.h; f.r.root.position.set(p.x, TR.height(p.x, p.z) + (Math.abs(f.l) < 5.4 ? 0.1 : 0), p.z); f.r.root.rotation.y = p.h + f.turn; f.r.root.scale.setScalar(0.95 + (f.s % 7) * 0.012); f.r.root.visible = false; scene.add(f.r.root); }
   for (let j = 0; j < 5; j++) { const a = makeAnimal('cow', j % 3, co); a.root.visible = false; scene.add(a.root); cows.push(a); await breath(); } for (let j = 0; j < DOGS.length; j++) { const a = makeAnimal('dog', j % 2, co); a.root.visible = false; scene.add(a.root); dogs.push(a); }
   makeDust(); sky.S.onThunder = () => audio.play('thunder'); ride = fresh(); makeMarks(); sync();
-  if (q.post) post = makePost(renderer, q); if (Q.has('bot')) { const { makeBot } = await import('./bot.js?v=car1'); bot = makeBot({ ramps: Q.get('bot') === 'ramps' }); }
+  if (q.post) post = makePost(renderer, q); if (Q.has('bot')) { const { makeBot } = await import('./bot.js?v=car2'); bot = makeBot({ ramps: Q.get('bot') === 'ramps' }); }
   addEventListener('resize', resize); resize(); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; closePhoto(); if (mode === 'ride' || mode === 'practice') { input.clear(); } ui.open('lost'); lostT = setTimeout(() => { store.set('tier', ORDER[Math.max(0, ORDER.indexOf(tier) - 1)]); location.reload(); }, 9000); }); canvas.addEventListener('webglcontextrestored', restored);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { bank(); if (mode === 'ride') board.tell(book, true); report(true); if ((mode === 'ride' || mode === 'practice') && !ui.kind && !bot) pause(); audio.suspend(true); } else { if (audio.on) audio.suspend(false); room?.link.nudge(); last = performance.now(); } });
   addEventListener('online', () => room?.link.nudge()); addEventListener('pagehide', () => { bank(); if (mode === 'ride') board.tell(book, true); keep(); }); setInterval(() => { if (mode === 'ride' && Date.now() - purseT > 2000) { purseT = Date.now(); bank(); board.tell(book); } if (!room) return; room.tick(); const t = Date.now(); if (t - wakeT > 1500) { wakeT = t; keep(); } }, 250);
@@ -185,12 +185,12 @@ function heard(R, type, d) {
 /** In the lobby our own bike stands at our place on the start line. */
 function lineUp(R) { const r = R.find(R.me.id); if (mode !== 'menu' || !r) return; const p = SPOT(r.slot); if (Math.abs(ride.bike.s - p.s) < 0.05 && Math.abs(ride.bike.lat - p.lat) < 0.05) return; stand(ride.bike, p.s, p.lat); ride.bike.key = true; sync(); }
 /** Swap the car for the one chosen in the garage. Only before a ride. */
-function mount() { SPEC = CARS[me.look.car]; rider.free(); mir.free(); rider = makeRider(scene, SPEC, { coarse: tier !== 'high', hq: q.hq, look: me.look }); mir = makeMirrors(renderer, rider.car, q); mir.setAim(store.get('aim.' + SPEC.id, null)); pit = makeCockpit(rider); audio.car(SPEC); ride = fresh(); ride.bike.key = true; if (room) lineUp(room); sync(); seeing(); }
+function mount() { SPEC = carSpec(me.look.car); rider.free(); mir.free(); rider = makeRider(scene, SPEC, { coarse: tier !== 'high', hq: q.hq, look: me.look }); mir = makeMirrors(renderer, rider.car, q); mir.setAim(store.get('aim.' + SPEC.id, null)); pit = makeCockpit(rider); audio.car(SPEC); ride = fresh(); ride.bike.key = true; if (room) lineUp(room); sync(); seeing(); }
 /** Next to a friend, on the road, a little behind, where nothing is in the way. */
 function beside() { let best = null; for (const f of pals.all.values()) if (f.ghost.known && f.p && f.p !== f.park && !f.lost && f.at && (!best || f.d < best.d)) best = f; if (!best) return null; const s0 = project(best.at.x, best.at.z).s, o = {}; for (let i = 0; i < 12; i++) { const r = roadOf(s0), s = clamp(s0 - 7 - i * 2, r.from, r.to); place(s, -1.3, o); if (clear(o.x, o.z, 1)) return { s, lat: -1.3 }; } const r = roadOf(s0); return { s: clamp(s0 - 7, r.from, r.to), lat: -1.3 }; }
 const social = {
   me: () => me, wanted: () => readCode(Q.get('join')), room: () => (room ? { code: room.code, room: room.room, me: room.me.id, hosting: room.hosting, allReady: room.allReady, live: room.live, max: MAX } : null), invite: () => `${location.origin}${location.pathname}?join=${room.code}`, saved() { const s = session.get(); return s && Date.now() - s.t < 600000 && !room ? s.code : null; },
-  setMe(p) { if ('name' in p) { me.name = cleanName(p.name); store.set('name', me.name); } if ('country' in p) { me.country = tidyCountry(p.country); store.set('country', me.country); return; } if (p.look) { me.look = looks.tidy({ ...me.look, ...p.look }); store.set('look', me.look); if (CARS[me.look.car] !== SPEC) mount(); rider.wear(me.look); mir.prime(); } clearTimeout(social.t); social.t = setTimeout(() => room?.change({ name: me.name || 'Rider', look: looks.pack(me.look) }), 250); },
+  setMe(p) { if ('name' in p) { me.name = cleanName(p.name); store.set('name', me.name); } if ('country' in p) { me.country = tidyCountry(p.country); store.set('country', me.country); return; } if (p.look) { me.look = looks.tidy({ ...me.look, ...p.look }); store.set('look', me.look); if (carSpec(me.look.car) !== SPEC) mount(); rider.wear(me.look); mir.prime(); } clearTimeout(social.t); social.t = setTimeout(() => room?.change({ name: me.name || 'Rider', look: looks.pack(me.look) }), 250); },
   createRoom: () => enterRoom(makeCode(), true), joinRoom: c => enterRoom(c, false), rejoin() { const s = session.get(); if (s) enterRoom(s.code, false, s.room); }, ready(v) { room?.change({ ready: v }); }, startRoom() { room?.start(); },
   enterRide() { if (!room || mode === 'ride') return; const r = room.find(room.me.id), at = room.back; room.back = null; pals.line(); begin(false, at || SPOT(r?.slot || 0)); if (at?.needs) ride.needs.load(ride.bike, at.needs); if (at?.foot) { ride.foot.load(ride.bike, at.foot); sync(); seeing(); } if (!at && room.trip > 4) social.t2 = performance.now(); },
   leaveRoom() { const R = room; if (!R) return; R.leave(); room = null; session.put(null); pals.roster(null); toMenu(); }, catchUp() { const p = beside(); if (!p) { ui.say('No friend in reach'); return; } resume(); if (ride.foot.away) { const o = place(p.s, p.lat, {}), F = ride.foot; F.mode = 'walk'; F.on = F.job = null; F.put(o.x, o.z, o.h); F.blink = 1; sync(); return; } stand(ride.bike, p.s, p.lat); ride.bike.grace = 2.4; ride.bike.gear = 0; ride.bike.spots.length = 0; if (ride.bike.key && set.gearbox !== 'clutch') { ride.bike.running = true; ride.bike.we = SPEC.idle / 9.549; } pals.sender.event({ type: 'recover' }, performance.now()); sync(); },

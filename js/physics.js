@@ -1,9 +1,9 @@
 // The car. Fixed 60 Hz ticks, each split into four smaller steps for the springs and the drivetrain.
 // Knows nothing about rendering. Two sprung wheels, engine, clutch, gearbox, and a grip budget shared by driving, braking and turning.
-import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car1';
-import { at, place, project, roadOf } from './route.js?v=car1';
-import { ground, hit, touch, clear, EDGE } from './world.js?v=car1';
-import { torqueAt, DRIVER_MASS, revs, ROLL } from './car-specs.js?v=car1';
+import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car2';
+import { at, place, project, roadOf } from './route.js?v=car2';
+import { ground, hit, touch, clear, EDGE } from './world.js?v=car2';
+import { torqueAt, DRIVER_MASS, revs, ROLL } from './car-specs.js?v=car2';
 
 export const DT = 1 / 60, G = 9.81, CRASH_TIME = 3.1;
 const SUB = 4, dt = DT / SUB, RHO = 1.12, KIN = 0.84, RPM = 60 / (2 * Math.PI);

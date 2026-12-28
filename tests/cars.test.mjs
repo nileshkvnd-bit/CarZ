@@ -1,7 +1,7 @@
 // Every bike in the garage: sensible numbers, clearly different, and none of them loses the easy handling of the first one.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { build } from '../js/terrain.js'; import { buildSolids } from '../js/world.js'; build(); buildSolids();
-import { makeRide, idle } from '../js/sim.js'; import { stand, DT, rpm } from '../js/physics.js'; import { CARS, ORDER, torqueAt } from '../js/car-specs.js'; import { at } from '../js/route.js'; import { keyRate } from '../js/input.js';
+import { makeRide, idle } from '../js/sim.js'; import { stand, DT, rpm } from '../js/physics.js'; import { CARS, ORDER, torqueAt, carSpec, DEFAULT_CAR } from '../js/car-specs.js'; import { tidy, unpack } from '../js/looks.js'; import { at } from '../js/route.js'; import { keyRate } from '../js/input.js';
 const G = 9.81, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), EMPTY = 3010;
 const rig = (bike, o = {}) => { const r = makeRide({ bike, ...o }), b = r.bike; r.env.nails = false; r.needs.purse = null; r.traffic.cows.length = r.traffic.tuks.length = r.traffic.dogs.length = 0; b.key = b.running = true; b.we = b.spec.idle / 9.549; r.log = []; r.go = (t, inp) => { for (let i = 0; i < Math.round(t / DT); i++) r.tick({ ...idle(), ...(typeof inp === 'function' ? inp(i * DT) : inp) }, r.log); return r; }; return r; };
 const roll = (r, v) => { const b = r.bike, S = b.spec; b.v = v; b.gear = S.gears.length; while (b.gear > 1 && v / S.rR * S.gears[b.gear - 2] * 9.549 < S.redline * 0.8) b.gear--; b.locked = true; b.we = v / S.rR * S.gears[b.gear - 1]; b.sinceShift = 1; return r; };
@@ -18,3 +18,17 @@ test('every car: at speed on the keyboard a press leans gently and letting go st
   const r = rig(id), b = r.bike, q = at(3016); b.x = q.x; b.z = q.z; b.y = q.y; b.h = b.m = q.h; b.s = 3016; b.lat = 0; roll(r, v); let st = 0, peak = 0; const D = plan.reduce((a, p) => a + p[0], 0); for (let i = 0; i < (D + 1.3) * 60; i++) { let k = 0, a = 0; for (const p of plan) { if (i / 60 >= a && i / 60 < a + p[0]) k = p[1]; a += p[0]; } const d = keyRate(k, st, v); st += Math.max(-d, Math.min(d, k - st)); r.go(DT, { steer: st, throttle: 0.6 }); b.v = v; peak = Math.max(peak, Math.abs(b.lean)); }
   const off = Math.abs(wrap(at(b.s).h - b.m)) * 57.3; assert.ok(!b.crash, id); assert.ok(peak < 0.6, `${id} leans ${peak}`); assert.ok(off < 4.5 && Math.abs(b.lean) < 0.14, `${id} at ${v} ends ${off.toFixed(1)} deg off, lean ${b.lean.toFixed(2)}`); } });
 test('every car: braking hard in a turn with help does not drop it, on tar, wet tar and dirt', () => { for (const id of ORDER) for (const [s, wet] of [[3014, 0], [3014, 1], [4900, 0]]) for (const v of [14, 22]) for (const way of [1, -1]) { const r = rig(id), b = r.bike; stand(b, s, 0); b.running = true; roll(r, v); let st = 0; for (let i = 0; i < 70 && Math.abs(b.lat) < 6; i++) { st = Math.min(1, st + 0.05); r.env.wet = wet; r.go(DT, { front: 0.7, rear: 0.55, steer: st * way }); assert.ok(!b.crash, `${id} falls at ${s}, wet ${wet}, ${v}`); assert.ok(Math.abs(b.slip) < 0.15, id + ' slides'); } } });
+
+test('stale saved look never gives an undefined car spec (regression: reading shape)', () => {
+  for (const saved of [{ bike: 'drz' }, { car: 'drz' }, {}, null, undefined, 'drz', 42, { car: null }, { bike: null }]) {
+    const look = tidy(saved), spec = carSpec(look.car);
+    assert.equal(look.car, DEFAULT_CAR, JSON.stringify(saved)); assert.ok(spec && spec.shape, JSON.stringify(saved));
+  }
+  assert.equal(tidy({ bike: 'sultan' }).car, 'sultan', 'valid old bike-era id migrates');
+  assert.equal(tidy({ car: 'fmj', bike: 'sultan' }).car, 'fmj', 'valid car wins over old bike');
+  assert.equal(tidy({ car: 'drz', bike: 'sultan' }).car, 'sultan', 'invalid car falls back to valid old id');
+  assert.equal(carSpec(undefined), CARS[DEFAULT_CAR]); assert.equal(carSpec('nope'), CARS[DEFAULT_CAR]);
+  assert.equal(unpack('m.trail.slate.cream.c.drz.rust').car, DEFAULT_CAR, 'network look with old id');
+  assert.equal(makeRide({ bike: 'drz' }).bike.spec.id, DEFAULT_CAR, 'sim with stale id');
+  assert.equal(makeRide({}).bike.spec.id, 'sultan', 'sim default unchanged');
+});

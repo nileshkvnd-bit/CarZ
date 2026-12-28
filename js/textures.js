@@ -1,6 +1,6 @@
 // Every surface is painted here at start-up: colour maps with matching normal maps, a noise tile and a foliage atlas.
-import { THREE } from './gfx.js?v=car1';
-import { rng, fbm, noise, ridge, hash, clamp, lerp, smooth } from './math.js?v=car1';
+import { THREE } from './gfx.js?v=car2';
+import { rng, fbm, noise, ridge, hash, clamp, lerp, smooth } from './math.js?v=car2';
 
 let N = 512;
 const layer = () => ({ c: new Float32Array(N * N * 3), h: new Float32Array(N * N) });

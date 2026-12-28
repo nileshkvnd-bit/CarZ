@@ -1,8 +1,8 @@
 // A simple autopilot, used by the tests and by ?bot=1 for demos and screenshots.
-import { at, roadOf, LENGTH } from './route.js?v=car1';
-import { clamp, wrapPi } from './math.js?v=car1';
-import { POTHOLES, LOGS, MUD, MOUNDS } from './course.js?v=car1';
-import { idle } from './sim.js?v=car1';
+import { at, roadOf, LENGTH } from './route.js?v=car2';
+import { clamp, wrapPi } from './math.js?v=car2';
+import { POTHOLES, LOGS, MUD, MOUNDS } from './course.js?v=car2';
+import { idle } from './sim.js?v=car2';
 export function makeBot({ pace = 1, ramps = false } = {}) {
   let want = -1.3; const p = {};
   return ride => {

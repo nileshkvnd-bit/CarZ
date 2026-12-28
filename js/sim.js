@@ -1,21 +1,21 @@
 // One session in the world: car, traffic and contact between them, stepped together at 60 Hz. Browser and tests share this.
-import { makeBike, step, bounce, crash, rescue, DT, HARD } from './physics.js?v=car1';
-import { makeTraffic, rainAt, HALF } from './course.js?v=car1';
-import { CARS } from './car-specs.js?v=car1';
-import { touch } from './world.js?v=car1';
-import { place } from './route.js?v=car1';
-import { lerp, damp } from './math.js?v=car1';
-import { makeBackfire } from './backfire.js?v=car1';
-import { makeRevs } from './revs.js?v=car1';
-import { makeNeeds } from './needs.js?v=car1';
-import { makePolice } from './police.js?v=car1';
-import { makeFoot } from './foot.js?v=car1';
-import { soft } from './needs.js?v=car1';
-import { RATE, START, restFor } from './clock.js?v=car1';
+import { makeBike, step, bounce, crash, rescue, DT, HARD } from './physics.js?v=car2';
+import { makeTraffic, rainAt, HALF } from './course.js?v=car2';
+import { carSpec } from './car-specs.js?v=car2';
+import { touch } from './world.js?v=car2';
+import { place } from './route.js?v=car2';
+import { lerp, damp } from './math.js?v=car2';
+import { makeBackfire } from './backfire.js?v=car2';
+import { makeRevs } from './revs.js?v=car2';
+import { makeNeeds } from './needs.js?v=car2';
+import { makePolice } from './police.js?v=car2';
+import { makeFoot } from './foot.js?v=car2';
+import { soft } from './needs.js?v=car2';
+import { RATE, START, restFor } from './clock.js?v=car2';
 
 export const idle = () => ({ throttle: 0, front: 0, rear: 0, clutch: 0, steer: 0, key: false, start: false, kill: false, up: false, down: false, light: false, left: false, right: false, horn: false, rescue: false, use: false, leave: false, wheelie: false, stoppie: false });
-export function makeRide({ bike: id = 'sultan', help = 0.6, assist = 0, gearbox = 'auto', s, lat, dice } = {}) {
-  const bike = makeBike(CARS[id], s, lat), traffic = makeTraffic(), fire = makeBackfire(CARS[id], dice), revs = makeRevs(CARS[id], dice), needs = makeNeeds(dice), police = needs.police = makePolice(dice), foot = makeFoot(), others = [], mine = { s: 0, lat: 0, v: 0, scare: false }, n = { x: 0, z: 0 }, o = {}, box = {}; let resc = false;
+export function makeRide({ bike: id, car, help = 0.6, assist = 0, gearbox = 'auto', s, lat, dice } = {}) {
+  const spec = carSpec(car ?? id ?? 'sultan'), bike = makeBike(spec, s, lat), traffic = makeTraffic(), fire = makeBackfire(spec, dice), revs = makeRevs(spec, dice), needs = makeNeeds(dice), police = needs.police = makePolice(dice), foot = makeFoot(), others = [], mine = { s: 0, lat: 0, v: 0, scare: false }, n = { x: 0, z: 0 }, o = {}, box = {}; let resc = false;
   const ride = { others, bike, foot, traffic, fire, revs, needs, police, env: { revs: true, nails: true, wet: 0, help, assist, gearbox }, acc: 0, time: 0,
     /** The clock. shared: the lobby sets it; passes: false holds it still. */ day: { min: START, shared: false, passes: true },
     /** Everybody rests: the hours go by at once. */

@@ -44,6 +44,9 @@ CARS.sentinel = car({ id: 'sentinel', name: 'Ubermacht Sentinel GTS', mark: ['SE
 CARS.evx = car({ id: 'evx', name: 'Bravado Buffalo EVX', mark: ['BUFFALO', 'EVX'], shape: 'evmuscle', paint: 'night', kind: 'Electric muscle', about: 'All-electric AWD muscle. Instant torque, light bar, no exhaust, all attitude.', mass: 1820, peak: 610, red: 7200, gs: 1.06, tank: 62, tar: 1.0, cda: 0.64, lf: 1.48, lr: 1.44, r: 0.355, cyl: 4, bore: 0.7, flick: 6.0, thirst: 4.2e-7 });
 
 export const ORDER = ['fmj', 'sentinel', 'evx', 'sultan', 'futo', 'blista', 'issi', 'dilettante', 'buffalo', 'dominator', 'vigero', 'phoenix', 'emperor', 'tailgater', 'schafter', 'oracle'];
+/** Fallback for any unknown, missing or old bike-era car id: never undefined. */
+export const DEFAULT_CAR = 'fmj';
+export const carSpec = id => (typeof id === 'string' && Object.hasOwn(CARS, id) ? CARS[id] : CARS[DEFAULT_CAR]);
 export const DRIVER_MASS = 76;
 /** Drag of the surface itself, as a share of weight. */
 export const ROLL = { tar: 0.014, earth: 0.028, grass: 0.045, sand: 0.085, mud: 0.09, bush: 0.17 };

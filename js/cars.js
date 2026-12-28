@@ -1,8 +1,9 @@
 // Car models, built from scratch for Drivers' Diary. Closed cabin, solid roof,
 // dark tinted glass, four wheels in arches. Model space: x left, y up, z forward,
 // origin on the ground under the centre of mass. Driver sits at x=-0.38 (right-hand drive).
-import { THREE, mat } from './gfx.js?v=car1';
-import { clamp } from './math.js?v=car1';
+import { THREE, mat } from './gfx.js?v=car2';
+import { clamp } from './math.js?v=car2';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car2';
 
 export const CAR_BODY = {
   rust: ['#c23a16', '#ece9e0'], teal: ['#0f6a63', '#efe6cf'], blue: ['#1f4f9c', '#ece9e0'],
@@ -25,6 +26,7 @@ const STYLE = {
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {}) {
+  if (!S || typeof S !== 'object' || !S.shape || !Number.isFinite(S.lf) || !Number.isFinite(S.lr)) S = CARS[DEFAULT_CAR];
   const Y = STYLE[S.shape] || STYLE.sedan;
   const W = Y.w / 2;                       // half width
   const nose = S.lf + Y.nose, tail = -(S.lr + Y.tail);

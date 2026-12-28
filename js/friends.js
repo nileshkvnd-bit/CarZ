@@ -1,20 +1,20 @@
 // Friends in the world: their bikes and riders, flames, sound, name tags, and what our own bike tells them.
-import { THREE, U } from './gfx.js?v=car1';
-import { makeRider } from './rider.js?v=car1';
-import { makeFlame } from './flame.js?v=car1';
-import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js?v=car1';
-import { makeBike, stand } from './physics.js?v=car1';
-import { unpack } from './looks.js?v=car1';
-import { enclosed } from './course.js?v=car1';
-import { clamp, damp } from './math.js?v=car1';
+import { THREE, U } from './gfx.js?v=car2';
+import { makeRider } from './rider.js?v=car2';
+import { makeFlame } from './flame.js?v=car2';
+import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js?v=car2';
+import { makeBike, stand } from './physics.js?v=car2';
+import { unpack } from './looks.js?v=car2';
+import { enclosed } from './course.js?v=car2';
+import { clamp, damp } from './math.js?v=car2';
 
 /** Places on the start line, two abreast. */
 export const SPOT = i => ({ s: 7.6 - (i >> 1) * 2.7, lat: i % 2 ? -0.35 : -1.85 });
-import { CARS } from './car-specs.js?v=car1';
+import { carSpec } from './car-specs.js?v=car2';
 export function makeFriends({ scene, audio, hq, coarse, onPop }) {
   const all = new Map(), send = makeSender(), tags = document.getElementById('tags'), V = new THREE.Vector3(), tip = new THREE.Vector3(), dir = new THREE.Vector3(), vel = new THREE.Vector3(); let sentT = 0, room = null, was = -1;
   function add(r) {
-    const look = unpack(r.look), spec = CARS[look.car], el = document.createElement('div'), name = document.createElement('b'), far = document.createElement('span'); el.append(name, far); el.hidden = true; tags.append(el); const rider = makeRider(scene, spec, { coarse, hq, lamp: false, look }), flame = makeFlame(scene), ghost = makeGhost(spec);
+    const look = unpack(r.look), spec = carSpec(look.car), el = document.createElement('div'), name = document.createElement('b'), far = document.createElement('span'); el.append(name, far); el.hidden = true; tags.append(el); const rider = makeRider(scene, spec, { coarse, hq, lamp: false, look }), flame = makeFlame(scene), ghost = makeGhost(spec);
     const f = { id: r.id, spec, look: r.look, rider, flame, ghost, foot: makeWalker(), at: null, voice: null, el, name, far, queue: [], rtt: 120, d: 0, tun: 0, body: { solid: false, x: 0, y: 0, z: 0, h: 0, m: 0, v: 0, s: 0, lat: 0, scare: false }, park: null, blend: 0, shown: null, last: 0 }; all.set(r.id, f); place(f, r.slot); return f;
   }
   /** Before any news arrives a friend waits at their place on the start line. */
@@ -23,7 +23,7 @@ export function makeFriends({ scene, audio, hq, coarse, onPop }) {
   return {
     all, sender: send, get(id) { return all.get(id); },
     /** Match the riders on screen to the list in the lobby. */
-    roster(r, me) { room = r; const ids = new Set(); if (r) for (const x of r.riders) { if (x.id === me) continue; ids.add(x.id); let f = all.get(x.id); if (f && CARS[unpack(x.look).bike] !== f.spec) { remove(x.id); f = null; } if (!f) f = add(x); else if (f.look !== x.look) { f.look = x.look; f.rider.wear(unpack(x.look)); } if (f.slot !== x.slot) place(f, x.slot); f.name.textContent = x.name; f.off = Boolean(x.off); } for (const id of [...all.keys()]) if (!ids.has(id)) remove(id); },
+    roster(r, me) { room = r; const ids = new Set(); if (r) for (const x of r.riders) { if (x.id === me) continue; ids.add(x.id); let f = all.get(x.id); if (f && carSpec(unpack(x.look).car) !== f.spec) { remove(x.id); f = null; } if (!f) f = add(x); else if (f.look !== x.look) { f.look = x.look; f.rider.wear(unpack(x.look)); } if (f.slot !== x.slot) place(f, x.slot); f.name.textContent = x.name; f.off = Boolean(x.off); } for (const id of [...all.keys()]) if (!ids.has(id)) remove(id); },
     line() { for (const f of all.values()) { f.ghost = makeGhost(f.spec); f.foot = makeWalker(); f.queue.length = 0; } send.reset(); },
     /** A message from a friend's bike. d: { i, s, e?, w?, r } */
     hear(d, now, rtt) { const f = all.get(d.i); if (!f) return null; f.rtt = clamp(+d.r || 120, 0, 1000); if (!f.ghost.take(d.s, now, clamp((rtt + f.rtt) / 2, 10, 300))) return null; f.foot.take(d.f, d.o, now); if (Array.isArray(d.e)) for (const e of d.e.slice(0, 12)) if (Array.isArray(e) && EVENTS[e[0]] && e.every(Number.isFinite)) f.queue.push({ type: EVENTS[e[0]], at: f.ghost.local(e[1]) + 110, a: clamp(e[2], 0, 20), n: clamp(e[3], 0, 1) }); return f; },

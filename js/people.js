@@ -1,9 +1,9 @@
 // People: one anatomical recipe driven by joint positions, dressed as the rider, villagers and tea pluckers.
-import { THREE, lin } from './gfx.js?v=car1';
-import { vol, meshVolumes, ball, join } from './sdf.js?v=car1';
-import { makeRig } from './rig.js?v=car1';
-import { lerp, damp } from './math.js?v=car1';
-import { JACKET, HELMET, SKIN as TONE, tidy } from './looks.js?v=car1';
+import { THREE, lin } from './gfx.js?v=car2';
+import { vol, meshVolumes, ball, join } from './sdf.js?v=car2';
+import { makeRig } from './rig.js?v=car2';
+import { lerp, damp } from './math.js?v=car2';
+import { JACKET, HELMET, SKIN as TONE, tidy } from './looks.js?v=car2';
 
 export const B = { hips: 0, spine: 1, chest: 2, neck: 3, head: 4, shL: 5, elL: 6, wrL: 7, shR: 8, elR: 9, wrR: 10, hiL: 11, knL: 12, anL: 13, hiR: 14, knR: 15, anR: 16 };
 const both = (l, r = p => [-p[0], p[1], p[2]]) => [...l, ...l.map(r)];
