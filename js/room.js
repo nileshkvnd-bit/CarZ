@@ -24,13 +24,13 @@ export function makeRoom({ me, create, connect, hear, max = MAX, now = Date.now,
   const changes = (a, b) => { // tell the screen what is different between two lists
     if (!a) return; for (const r of b.riders) { if (r.id === me.id) continue; const o = a.riders.find(x => x.id === r.id); if (!o) hear('joined', { r }); else if (o.off && !r.off) hear('back', { r }); else if (!o.off && r.off) hear('lost', { r }); } for (const o of a.riders) if (o.id !== me.id && !b.riders.some(r => r.id === o.id)) hear('left', { r: o }); };
   function receive(d) {
-    const n = d.room; if (!n || !Array.isArray(n.riders) || n.riders.length > 8 || typeof n.host !== 'string') return; n.riders = n.riders.filter(r => r && typeof r.id === 'string').map(r => ({ id: r.id.slice(0, 24), name: cleanName(r.name) || 'Rider', look: String(r.look || '').slice(0, 60), slot: r.slot | 0, ready: Boolean(r.ready), off: Number(r.off) || 0 })); n.skip = clean(n.skip);
+    const n = d.room; if (!n || !Array.isArray(n.riders) || n.riders.length > 8 || typeof n.host !== 'string') return; n.riders = n.riders.filter(r => r && typeof r.id === 'string').map(r => ({ id: r.id.slice(0, 24), name: cleanName(r.name) || 'Driver', look: String(r.look || '').slice(0, 60), slot: r.slot | 0, ready: Boolean(r.ready), off: Number(r.off) || 0 })); n.skip = clean(n.skip);
     if (room && !better(n, room)) { if (hosting() && n.host !== me.id) publish(); return; } const was = room, wasHost = hosting(), listed = n.riders.some(r => r.id === me.id); if (!was && !listed) return; // still at the door
     if (inside && (!listed || n.riders.find(r => r.id === me.id).off)) { if (now() - askT > 900) { askT = now(); send('hello', { r: mine() }); } }
     const started = was && n.go && !was.go; room = n; heardHost = now(); t0 = now() - (n.t || 0) * 1000; changes(was, n); if (was && was.host !== n.host) hear('host', { me: false, r: find(n.host) }); if (wasHost && !hosting() && !listed) return; if (listed) enter(); hear('room', room); if (started) hear('start', room);
   }
   function hello(r) { // only the host answers
-    if (!r || typeof r.id !== 'string') return; const o = find(r.id), p = { name: cleanName(r.name) || 'Rider', look: String(r.look || '').slice(0, 60) };
+    if (!r || typeof r.id !== 'string') return; const o = find(r.id), p = { name: cleanName(r.name) || 'Driver', look: String(r.look || '').slice(0, 60) };
     if (o) { const was = o.off; Object.assign(o, p, { off: 0 }); publish(); if (was) hear('back', { r: o }); return; }
     let i = slot(); if (i < 0) { const gone = room.riders.filter(x => x.off).sort((a, b) => a.off - b.off)[0]; if (gone && now() - gone.off > 20000) { room.riders.splice(room.riders.indexOf(gone), 1); hear('left', { r: gone }); i = slot(); } } // a place kept for someone long gone goes to whoever is at the door
     if (i < 0) return void send('no', { to: r.id, why: 'full' }); const n = { id: r.id.slice(0, 24), ...p, slot: i, ready: false, off: 0 }; room.riders.push(n); room.riders.sort((a, b) => a.slot - b.slot); hear('joined', { r: n }); publish();
