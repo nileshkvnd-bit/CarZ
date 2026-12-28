@@ -2,11 +2,11 @@
 // swept along the car, smooth normals), closed cabin, twin headlights, four wheels
 // in arches. Model space: x left, y up, z forward, origin on the ground under the
 // centre of mass. Driver sits at x=-0.38 (right-hand drive).
-import { THREE, mat } from './gfx.js?v=car4';
-import { clamp } from './math.js?v=car4';
-import { CARS, DEFAULT_CAR } from './car-specs.js?v=car4';
-import { CAR_MODELS } from './car-models.js?v=car4';
-import { parseCarGLB } from './glb.js?v=car4';
+import { THREE, mat } from './gfx.js?v=car5';
+import { clamp } from './math.js?v=car5';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car5';
+import { CAR_MODELS } from './car-models.js?v=car5';
+import { parseCarGLB } from './glb.js?v=car5';
 
 // Detailed licensed GLB body per style (see CREDITS.md). Loft body below is
 // the fallback + interior/dash/beams/wheel-interface donor.
@@ -302,7 +302,8 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
 
   // ---- detailed GLB body (licensed models, CREDITS.md) over the loft fallback
   let glbWheels = [], paintMats = [], glbGroup = null;
-  const tpl = modelTemplate(MODEL_FOR[S.shape] || 'sedan');
+  const modelKey = S.id === 'sentinel' ? 'sentinel' : (MODEL_FOR[S.shape] || 'sedan');
+  const tpl = modelTemplate(modelKey);
   if (tpl) {
     glbGroup = tpl.group.clone(true);
     // clone materials so paint() per car doesn't recolour every car
@@ -316,7 +317,8 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
     const allMats = [...matClone.values()];
     paintMats = allMats.filter(m => /body|paint|chasis|chassis|^(blue|white|orange|red|lightblue)$/i.test(m.name));
     if (!paintMats.length) paintMats = allMats.filter(m => !/glass|window|tire|tyre|black|grey|gray|chrome|metal|light|rim|plastic|bottom|interior/i.test(m.name)).slice(0, 1);
-    for (const m of paintMats) { m.map = null; m.metalness = 0.25; m.roughness = 0.32; m.needsUpdate = true; }
+    if (modelKey === 'sentinel') { paintMats = []; for (const m of allMats) { m.metalness = 0.08; m.roughness = 0.42; m.needsUpdate = true; } }
+    else for (const m of paintMats) { m.map = null; m.metalness = 0.25; m.roughness = 0.32; m.needsUpdate = true; }
     for (const m of allMats) if (/glass|window/i.test(m.name)) {
       m.color.set('#10161e'); m.transparent = true; m.opacity = 0.92; m.metalness = 0.4; m.roughness = 0.12; m.map = null; m.needsUpdate = true;
     }
@@ -379,7 +381,7 @@ export function makeCar(S, { colour = 'rust', hq = true, lamp: real = true } = {
     seat: V3(-0.38, seatY, seatZ),
     HEAD: V3(-0.38, belt - 0.02, 0.32),
     cabin: { roof: roofY + 0.04, glass: { x: glassW, y0: belt, y1: roofY, z0: Y.cabR, z1: Y.cabF } },
-    model: glbGroup ? (MODEL_FOR[S.shape] || 'sedan') : null, glbWheels: glbWheels.length, paintMats: paintMats.length,
+    model: glbGroup ? modelKey : null, glbWheels: glbWheels.length, paintMats: paintMats.length,
     /** p: { steer (+ right), wheelF, wheelR, cF, cR, light, ind, blink, brakeOn, key } */
     pose(p) {
       const cF = clamp(p.cF || 0, -S.droop, S.travel + 0.02), cR = clamp(p.cR || 0, -S.droop, S.travel + 0.02);

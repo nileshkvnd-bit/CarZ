@@ -1,5 +1,5 @@
 // The time of day. Minutes since the first midnight; pure rules, so every player and the tests agree.
-import { smooth, clamp } from './math.js?v=car4';
+import { smooth, clamp } from './math.js?v=car5';
 export const DAY = 1440, RATE = 0.5, START = 8 * 60, NOON = 10 * 60; // a day lasts 48 minutes of play; a trip begins at eight; the hour used when time is switched off
 export const hour = m => (((m % DAY) + DAY) % DAY) / 60;
 /** 0 by day, 1 at night. */

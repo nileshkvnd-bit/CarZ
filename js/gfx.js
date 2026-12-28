@@ -1,6 +1,6 @@
 // Rendering foundations: shared uniforms, layered height fog, the material factory, and a mesh builder.
 import * as THREE from 'three';
-import { TAU } from './math.js?v=car4';
+import { TAU } from './math.js?v=car5';
 export { THREE };
 
 const u = value => ({ value });

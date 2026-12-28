@@ -1,7 +1,7 @@
 // Minimal GLB (binary glTF 2.0) parser for the embedded CC0/CC-BY car models.
 // Meshes, node transforms, PBR base colour/metal/rough/emissive, embedded
 // textures, vertex colours. No skins/animations (cars don't need them).
-import { THREE } from './gfx.js?v=car4';
+import { THREE } from './gfx.js?v=car5';
 
 const TYPES = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
@@ -42,7 +42,7 @@ function accessor(j, bin, i) {
 
 function texture(j, bin, texIdx) {
   const tex = j.textures?.[texIdx]; if (!tex) return null;
-  const img = j.images[tex.source];
+  const img = j.images[tex.source ?? tex.extensions?.EXT_texture_webp?.source]; if (!img) return null;
   if (img.bufferView === undefined || typeof document === 'undefined') return null;
   const bv = j.bufferViews[img.bufferView];
   const bytes = bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength);

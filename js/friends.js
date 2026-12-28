@@ -1,16 +1,16 @@
 // Friends in the world: their bikes and riders, flames, sound, name tags, and what our own bike tells them.
-import { THREE, U } from './gfx.js?v=car4';
-import { makeRider } from './rider.js?v=car4';
-import { makeFlame } from './flame.js?v=car4';
-import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js?v=car4';
-import { makeBike, stand } from './physics.js?v=car4';
-import { unpack } from './looks.js?v=car4';
-import { enclosed } from './course.js?v=car4';
-import { clamp, damp } from './math.js?v=car4';
+import { THREE, U } from './gfx.js?v=car5';
+import { makeRider } from './rider.js?v=car5';
+import { makeFlame } from './flame.js?v=car5';
+import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js?v=car5';
+import { makeBike, stand } from './physics.js?v=car5';
+import { unpack } from './looks.js?v=car5';
+import { enclosed } from './course.js?v=car5';
+import { clamp, damp } from './math.js?v=car5';
 
 /** Places on the start line, two abreast. */
 export const SPOT = i => ({ s: 7.6 - (i >> 1) * 2.7, lat: i % 2 ? -0.35 : -1.85 });
-import { carSpec } from './car-specs.js?v=car4';
+import { carSpec } from './car-specs.js?v=car5';
 export function makeFriends({ scene, audio, hq, coarse, onPop }) {
   const all = new Map(), send = makeSender(), tags = document.getElementById('tags'), V = new THREE.Vector3(), tip = new THREE.Vector3(), dir = new THREE.Vector3(), vel = new THREE.Vector3(); let sentT = 0, room = null, was = -1;
   function add(r) {

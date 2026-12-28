@@ -1,6 +1,6 @@
 // Exhaust backfire: a flame with a blue-white core and an orange tail, sparks, and a flash that lights whatever is near.
-import { THREE, U } from './gfx.js?v=car4';
-import { clamp } from './math.js?v=car4';
+import { THREE, U } from './gfx.js?v=car5';
+import { clamp } from './math.js?v=car5';
 
 const NOISE = 'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); } float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1.,0.)), f.x), mix(h(i + vec2(0.,1.)), h(i + 1.), f.x), f.y); }', END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
 const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };

@@ -1,10 +1,10 @@
 // Terrain chunks, the fine road ribbon, decals (potholes, mud), distant ranges. One shader paints land and road together.
-import { THREE, U, mat } from './gfx.js?v=car4';
-import { clamp, lerp, smooth, fbm, ridge, noise, hash } from './math.js?v=car4';
-import * as TR from './terrain.js?v=car4';
-import { at, place, LENGTH, PAD, ROAD_HALF, VERGE, tarAt, within, spine, ROADS, JOINTS, JOIN_S } from './route.js?v=car4';
-import { POTHOLES, MUD, moundAt } from './course.js?v=car4';
-import { setTea } from './world.js?v=car4';
+import { THREE, U, mat } from './gfx.js?v=car5';
+import { clamp, lerp, smooth, fbm, ridge, noise, hash } from './math.js?v=car5';
+import * as TR from './terrain.js?v=car5';
+import { at, place, LENGTH, PAD, ROAD_HALF, VERGE, tarAt, within, spine, ROADS, JOINTS, JOIN_S } from './route.js?v=car5';
+import { POTHOLES, MUD, moundAt } from './course.js?v=car5';
+import { setTea } from './world.js?v=car5';
 
 export function makeGround(T, q, scene) {
   const un = {}; for (const k of ['tar', 'soil', 'grass', 'litter', 'rock']) { un['t_' + k] = { value: T[k].map }; un['n_' + k] = { value: T[k].nrm }; }

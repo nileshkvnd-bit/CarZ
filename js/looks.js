@@ -1,5 +1,5 @@
 // What a rider can choose, and the short text that carries it to friends: who.gear.jacket.helmet.skin.car.paint
-import { CARS, DEFAULT_CAR } from './car-specs.js?v=car4';
+import { CARS, DEFAULT_CAR } from './car-specs.js?v=car5';
 export const WHO = [['m', 'Man'], ['f', 'Woman']], GEAR = [['road', 'Road'], ['trail', 'Trail'], ['town', 'Town']];
 export const JACKET = { slate: ['#59626a', '#c23a16'], sand: ['#b39a6c', '#22372c'], leaf: ['#3f5f3a', '#e0a21a'], sea: ['#1f5a78', '#ece3cf'], plum: ['#6b2c4c', '#e6b9a0'], coal: ['#26282b', '#e0a21a'] };
 export const HELMET = { cream: '#ece9e0', brick: '#b3301f', teal: '#0f6a63', sun: '#e0a21a', navy: '#22395f', black: '#1b1c1e' };

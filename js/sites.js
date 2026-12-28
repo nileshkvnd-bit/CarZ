@@ -1,8 +1,8 @@
 // Where buildings and roadside walls stand. Shared by the model builder and the collision grid, so they always agree.
-import { hash } from './math.js?v=car4';
-import { place, LENGTH, ROADS, jointNear } from './route.js?v=car4';
-import * as TR from './terrain.js?v=car4';
-import { DOG_GATES, TUNNELS } from './course.js?v=car4';
+import { hash } from './math.js?v=car5';
+import { place, LENGTH, ROADS, jointNear } from './route.js?v=car5';
+import * as TR from './terrain.js?v=car5';
+import { DOG_GATES, TUNNELS } from './course.js?v=car5';
 // s, lateral offset, wall colour, roof 0 tiles / 1 tin, width along the road, depth, shop?
 export const HOUSES = [[616, 13, '#d9c9a4', 0, 9, 7, 0], [642, 14, '#8fb3b0', 1, 10, 6.5, 1], [662, -13.5, '#e7e0cf', 0, 9, 7, 0], [684, 13, '#d8a07a', 0, 11, 7, 1], [706, -13, '#c5cf9a', 1, 9, 6.5, 1], [728, 14, '#ece6d8', 0, 10, 7.5, 0], [752, -14, '#d9b26a', 0, 10, 7, 0], [778, 13, '#a9c0d0', 1, 9, 6.5, 1], [800, -12.5, '#e3d2c0', 0, 8, 6.5, 0], [506, -17, '#e7dcc2', 1, 12, 6, 0], [545, 18, '#cfd8c4', 1, 11, 6, 0]];
 export const FACTORY = { s: 462, l: 29, w: 52, d: 15 };

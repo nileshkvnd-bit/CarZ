@@ -1,9 +1,9 @@
 // Police checkpoints. An officer looks at each rider coming near and either waves them on or puts a hand up. Pure rules, stepped at 60 Hz.
-import { POSTS } from './sites.js?v=car4';
-import { PRICE } from './purse.js?v=car4';
-import { at, roadOf } from './route.js?v=car4';
-import { DT } from './physics.js?v=car4';
-import { rng, wrapPi } from './math.js?v=car4';
+import { POSTS } from './sites.js?v=car5';
+import { PRICE } from './purse.js?v=car5';
+import { at, roadOf } from './route.js?v=car5';
+import { DT } from './physics.js?v=car5';
+import { rng, wrapPi } from './math.js?v=car5';
 
 export const SEE = 125, HALT = [-6, 40], PAST = -12, HEAR = 60; // metres before the line: seen; where to stop; gone through; a bang is heard
 export function makePolice(seed = 1) {

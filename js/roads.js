@@ -1,5 +1,5 @@
 // How far it is along the roads. Used by the map, the wallet and the tests.
-import { ROADS, JOIN_S, T_VILLAGE, T_LIGHT, roadOf } from './route.js?v=car4';
+import { ROADS, JOIN_S, T_VILLAGE, T_LIGHT, roadOf } from './route.js?v=car5';
 /** Metres along the roads between two places, taking the shorter way round. */
 const NODES = { start: [[0, JOIN_S], [1, 3000]], village: [[0, T_VILLAGE], [1, ROADS[1].end]], light: [[1, T_LIGHT], [2, ROADS[2].s0]] };
 export function roadDistance(a, b) {

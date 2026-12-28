@@ -1,6 +1,6 @@
 // Everything placed along the road: potholes, branches, mud, earth ramps, cattle, tuk-tuks, weather. Pure data plus a little motion.
-import { clamp, smooth, damp, hash, lerp } from './math.js?v=car4';
-import { at, within, LENGTH, mood, gentleAhead } from './route.js?v=car4';
+import { clamp, smooth, damp, hash, lerp } from './math.js?v=car5';
+import { at, within, LENGTH, mood, gentleAhead } from './route.js?v=car5';
 
 const hole = (s, lat, r = 0.42) => ({ s, lat, r });
 export const POTHOLES = [

@@ -1,7 +1,7 @@
 // A rider with nothing to do plays with the throttle: a few short blips, a slow roll up, a big rev, and a bang from the silencer.
 // Only in neutral, standing still, hands off everything else. Any input ends it at once. Seeded dice, 60 Hz, no graphics.
-import { DT, rpm } from './physics.js?v=car4';
-import { clamp, lerp, rng } from './math.js?v=car4';
+import { DT, rpm } from './physics.js?v=car5';
+import { clamp, lerp, rng } from './math.js?v=car5';
 
 export function makeRevs(spec, seed = 5) {
   const R = rng(seed), between = (a, b) => a + (b - a) * R(); let still = 0, wait = 3, plan = [], now = null, t = 0;

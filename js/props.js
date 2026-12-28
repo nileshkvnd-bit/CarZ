@@ -1,14 +1,14 @@
 // Man-made things: tea factory, village, gates, stone bridge, walls, posts, wires, signs, summit shelter, tuk-tuks.
-import { THREE, U, Mesh3, mat, lin } from './gfx.js?v=car4';
-import { rng, clamp, lerp, smooth, hash, TAU } from './math.js?v=car4';
-import { at, place, project, FINISH, LENGTH } from './route.js?v=car4';
-import * as TR from './terrain.js?v=car4';
-import { LOGS, DOG_GATES, TUNNELS } from './course.js?v=car4';
-import { makeTunnels } from './tunnel.js?v=car4';
-import { addSolid } from './world.js?v=car4';
-import { HOUSES, FACTORY, roadside, PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS, CARDS } from './sites.js?v=car4';
-import { makeCards } from './cards.js?v=car4';
-import { buildTown, makeBus, SIGNS2, SIGNS3 } from './town.js?v=car4';
+import { THREE, U, Mesh3, mat, lin } from './gfx.js?v=car5';
+import { rng, clamp, lerp, smooth, hash, TAU } from './math.js?v=car5';
+import { at, place, project, FINISH, LENGTH } from './route.js?v=car5';
+import * as TR from './terrain.js?v=car5';
+import { LOGS, DOG_GATES, TUNNELS } from './course.js?v=car5';
+import { makeTunnels } from './tunnel.js?v=car5';
+import { addSolid } from './world.js?v=car5';
+import { HOUSES, FACTORY, roadside, PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS, CARDS } from './sites.js?v=car5';
+import { makeCards } from './cards.js?v=car5';
+import { buildTown, makeBus, SIGNS2, SIGNS3 } from './town.js?v=car5';
 
 const pt = (s, l) => { const p = place(s, l, {}); return { x: p.x, z: p.z, h: p.h, y: p.y }; };
 /** Places where nothing may grow. */

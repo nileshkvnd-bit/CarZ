@@ -70,7 +70,7 @@ test('detailed licensed GLB body on every car', async () => {
   for (const id of ORDER) {
     const c = makeCar(CARS[id], { colour: 'red' });
     assert.ok(c.model, id + ' has GLB model');
-    assert.ok(c.paintMats >= 1, id + ' paint material');
+    assert.ok(id === 'sentinel' ? c.model === 'sentinel' : c.paintMats >= 1, id + ' paint material / TRELLIS body');
     const box = new THREE.Box3(); c.root.traverse(o=>{if(o.isMesh&&o.visible)box.expandByObject(o)}); const size = box.getSize(new THREE.Vector3());
     assert.ok(size.z > 3.4 && size.z < 5.6, id + ' length ' + size.z.toFixed(2));
     assert.ok(size.x > 1.5 && size.x < 2.4, id + ' width ' + size.x.toFixed(2));

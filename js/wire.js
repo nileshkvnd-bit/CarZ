@@ -1,11 +1,11 @@
 // What friends' bikes send each other, and how the other screen fills the gaps. Both ends run the same prediction: a bike only
 // sends when its friends' picture of it would be wrong, and small corrections are eased in, so motion stays smooth on few messages.
-import { ground } from './world.js?v=car4';
-import { clamp, damp, wrapPi, smooth } from './math.js?v=car4';
-import { CRASH_TIME, rpm } from './physics.js?v=car4';
-import { soft } from './needs.js?v=car4';
-import { pace } from './gait.js?v=car4';
-import { benchAt } from './bench.js?v=car4';
+import { ground } from './world.js?v=car5';
+import { clamp, damp, wrapPi, smooth } from './math.js?v=car5';
+import { CRASH_TIME, rpm } from './physics.js?v=car5';
+import { soft } from './needs.js?v=car5';
+import { pace } from './gait.js?v=car5';
+import { benchAt } from './bench.js?v=car5';
 
 const SURF = ['tar', 'earth', 'grass', 'mud', 'bush', 'sand'], F = ['x', 'z', 'y', 'h', 'm', 'v', 'lean', 'steer', 'pitch', 'vy', 'kappa', 'acc', 'trick', 'cF', 'cR', 'rpm', 'load', 'thr', 'spinR', 'crash', 'crashV', 'crashF', 'crashL', 'crashSpin', 'stopped', 's', 'revIn'], DP = [2, 2, 3, 3, 3, 2, 3, 3, 3, 2, 4, 1, 3, 3, 3, 0, 1, 2, 1, 2, 1, 2, 2, 2, 2, 1, 2];
 export const EVENTS = ['pop', 'horn', 'crash', 'land', 'shift', 'crank', 'recover'];
