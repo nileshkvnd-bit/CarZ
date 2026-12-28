@@ -1,6 +1,6 @@
 // Skeletons with analytic two-bone inverse kinematics. Bones are kept flat in model space, which makes IK simple and exact.
-import { THREE, mat, U, SMEAR, STILL } from './gfx.js';
-import { clamp } from './math.js';
+import { THREE, mat, U, SMEAR, STILL } from './gfx.js?v=car1';
+import { clamp } from './math.js?v=car1';
 const V = () => new THREE.Vector3(), X = V(), Y = V(), Z = V(), D = V(), A = V(), m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion();
 
 let bodyM = null; export const flap = { value: 0 }, trim = { value: new THREE.Color('#c23a16') };

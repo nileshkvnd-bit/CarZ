@@ -1,9 +1,9 @@
 // Getting off, walking, and the wheel rescue: alone with a tuk-tuk, and with a friend over the real messages.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import * as TR from '../js/terrain.js'; import { buildSolids, hit } from '../js/world.js'; TR.build(); buildSolids();
-import { makeRide, idle } from '../js/sim.js'; import { stand } from '../js/physics.js'; import { makePurse, placeOf } from '../js/purse.js'; import { makeSender, makeGhost, makeWalker } from '../js/wire.js'; import { pace, stride } from '../js/gait.js'; import { soft } from '../js/needs.js'; import { benches } from '../js/bench.js'; import { BIKES } from '../js/bikes.js'; import { wrapPi } from '../js/math.js';
+import { makeRide, idle } from '../js/sim.js'; import { stand } from '../js/physics.js'; import { makePurse, placeOf } from '../js/purse.js'; import { makeSender, makeGhost, makeWalker } from '../js/wire.js'; import { pace, stride } from '../js/gait.js'; import { soft } from '../js/needs.js'; import { benches } from '../js/bench.js'; import { CARS } from '../js/car-specs.js'; import { wrapPi } from '../js/math.js';
 
-const S = BIKES.sultan;
+const S = CARS.sultan;
 function rider(id, s, lat = -1.3) {
   const r = makeRide({ s, lat, dice: 7 }), P = { id, ride: r, bike: r.bike, F: r.foot, inp: idle(), ev: [], all: [] }; r.needs.purse = makePurse(null); r.env.nails = false; r.traffic.cows.length = r.traffic.tuks.length = r.traffic.dogs.length = 0;
   P.run = (sec, o = {}, until) => { for (let i = 0; i < sec * 60; i++) { P.ev.length = 0; Object.assign(P.inp, idle(), typeof o === 'function' ? o(P, i) : o); r.tick(P.inp, P.ev); P.all.push(...P.ev.map(e => ({ ...e }))); P.after?.(); if (until?.(P)) return true; } return !until; };

@@ -1,12 +1,12 @@
 // What a road trip asks of the rider: petrol in the tank and air in the tyres. Pure simulation, so the tests run it too.
 // Nobody is ever stuck: an empty bike can be pushed, a friend or a passing driver can give a little petrol, and a flat tyre can be ridden slowly.
-import { clamp, rng } from './math.js';
-import { reliefAt } from './course.js';
-import { PLACES } from './sites.js';
-import { DT, rpm } from './physics.js';
-import { PRICE, COVER } from './purse.js';
-import { MENU, ROOM } from './body.js';
-import { dark } from './clock.js';
+import { clamp, rng } from './math.js?v=car1';
+import { reliefAt } from './course.js?v=car1';
+import { PLACES } from './sites.js?v=car1';
+import { DT, rpm } from './physics.js?v=car1';
+import { PRICE, COVER } from './purse.js?v=car1';
+import { MENU, ROOM } from './body.js?v=car1';
+import { dark } from './clock.js?v=car1';
 
 const IDLE = 3.5e-4, FILL = 4, PATCH = 5, WAIT = 12; // litres a second at idle and from the pump; seconds to mend a tyre and for a driver to stop
 export const HELP = 1.5, GIFT = 1; // litres from a passing driver, and from a friend

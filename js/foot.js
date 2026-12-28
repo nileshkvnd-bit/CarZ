@@ -1,14 +1,14 @@
 // Off the bike: walking, taking a flat wheel out, carrying it, and riding on the back seat of a friend's bike to a tyre shop and home again.
 // Pure simulation, so the tests run it too. Nobody is ever stuck: the wheel is always in the rider's hands, a tuk-tuk gives a lift both ways, and R goes back to the bike.
-import { ground, hit, touch, EDGE } from './world.js';
-import { clamp, damp, wrapPi } from './math.js';
-import { DT, rpm } from './physics.js';
-import { soft } from './needs.js';
-import { PRICE } from './purse.js';
-import { PLACES } from './sites.js';
-import { roadDistance } from './roads.js';
-import { pace } from './gait.js';
-import { benchAt } from './bench.js';
+import { ground, hit, touch, EDGE } from './world.js?v=car1';
+import { clamp, damp, wrapPi } from './math.js?v=car1';
+import { DT, rpm } from './physics.js?v=car1';
+import { soft } from './needs.js?v=car1';
+import { PRICE } from './purse.js?v=car1';
+import { PLACES } from './sites.js?v=car1';
+import { roadDistance } from './roads.js?v=car1';
+import { pace } from './gait.js?v=car1';
+import { benchAt } from './bench.js?v=car1';
 
 export const WALK = 3.6, LADEN = 2.8, SEAT = 2, NEAR = 1.9, FAR = 60; // m/s on foot and with a wheel; metres to a friend's seat, to the own bike, and from where a tuk-tuk is worth it
 const TIME = { take: 5, fit: 5, mend: 4, lift: 8, eat: 3, room: 1.4 }, g = {}, g2 = {}, n = { x: 0, z: 0 }, box = { w: 0.3, l: 0.95 };
@@ -16,7 +16,7 @@ const TIME = { take: 5, fit: 5, mend: 4, lift: 8, eat: 3, room: 1.4 }, g = {}, g
 export const bad = b => { const f = soft(b); return f === 1 ? 'F' : f ? 'R' : ''; };
 const shop = F => PLACES.some(p => p.kind === 'tyre' && Math.hypot(p.x - F.x, p.z - F.z) < 13); // anywhere on the forecourt
 const still = v => Math.abs(v) < 0.6;
-/** Distance from a point to the middle line of a motorcycle. */
+/** Distance from a point to the middle line of a car. */
 const gap = (b, x, z) => { const dx = x - b.x, dz = z - b.z, sh = Math.sin(b.h), ch = Math.cos(b.h), a = clamp(dx * sh + dz * ch, -0.8, 0.8); return Math.hypot(dx - sh * a, dz - ch * a); };
 export function makeFoot() {
   const F = {
@@ -45,12 +45,12 @@ export function makeFoot() {
     lie(b, bed) { F.bed = bed; F.v = F.wave = F.look = 0; F.job = null; if (bed === 1) F.sit = 0; else if (!F.sit) F.sit = 1; say(b, 'bed', { bed }); },
     up(b, why = 'up') { if (!F.bed) return; F.bed = 0; say(b, why); },
     rise(b) { const on = F.sit === 2; F.sit = 0; F.h = wrapPi(F.h + F.look); F.look = 0; if (on) { F.x += Math.sin(F.h) * 0.5; F.z += Math.cos(F.h) * 0.5; feel(); } say(b, 'stood'); },
-    /** Stand beside a motorcycle, on its left if there is room. */
+    /** Stand beside a car, on its left if there is room. */
     beside(b, back = 0) { const sh = Math.sin(b.h), ch = Math.cos(b.h); let best = null; for (const [l, a] of [[0.8, back], [-0.8, back], [0.9, back - 0.9], [-0.9, back - 0.9], [0.9, back + 0.9], [0.1, -1.7], [1.6, 0], [-1.6, 0]]) { const x = b.x + ch * l + sh * a, z = b.z - sh * l + ch * a; ground(x, z, g); if (hit(x, z, 0.3) || g.water > 0.5 || Math.abs(g.y - b.y) > 0.9) continue; best = [x, z]; break; } best ||= [b.x + ch * 0.8, b.z - sh * 0.8]; F.put(best[0], best[1], b.h); },
     off(b) { if (b.running) { b.running = false; b.events.push({ type: 'engineOff', why: 'stop', rpm: rpm(b) }); } b.key = false; b.crank = 0; b.we = 0; b.gear = 0; b.ind = 0; b.brakeOn = false; for (const k of ['v', 'lean', 'leanV', 'steer', 'kappa', 'acc', 'spinF', 'spinR', 'push', 'load', 'slip', 'trick', 'trickV', 'revIn', 'thr']) b[k] = 0; b.stopped = 1; F.beside(b); F.mode = 'walk'; F.job = null; F.on = null; say(b, 'off'); },
     ride(b) { F.mode = 'ride'; F.sit = F.wave = F.bed = 0; F.job = null; F.v = 0; b.key = true; b.kill = false; b.stopped = 1; say(b, 'on'); },
     down(b, why = 'down') { const h = F.find(F.on) || (F.last && { ...F.last }); F.mode = 'walk'; F.on = null; if (h) F.beside(h, -0.45); say(b, why); },
-    /** Back to our own motorcycle from anywhere. */
+    /** Back to our own car from anywhere. */
     home(b) { F.mode = 'walk'; F.on = null; F.job = null; F.beside(b); F.blink = 1; },
     /** Once per step while off the bike. */
     step(b, inp, purse) {

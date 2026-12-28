@@ -1,14 +1,14 @@
 // Man-made things: tea factory, village, gates, stone bridge, walls, posts, wires, signs, summit shelter, tuk-tuks.
-import { THREE, U, Mesh3, mat, lin } from './gfx.js';
-import { rng, clamp, lerp, smooth, hash, TAU } from './math.js';
-import { at, place, project, FINISH, LENGTH } from './route.js';
-import * as TR from './terrain.js';
-import { LOGS, DOG_GATES, TUNNELS } from './course.js';
-import { makeTunnels } from './tunnel.js';
-import { addSolid } from './world.js';
-import { HOUSES, FACTORY, roadside, PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS, CARDS } from './sites.js';
-import { makeCards } from './cards.js';
-import { buildTown, makeBus, SIGNS2, SIGNS3 } from './town.js';
+import { THREE, U, Mesh3, mat, lin } from './gfx.js?v=car1';
+import { rng, clamp, lerp, smooth, hash, TAU } from './math.js?v=car1';
+import { at, place, project, FINISH, LENGTH } from './route.js?v=car1';
+import * as TR from './terrain.js?v=car1';
+import { LOGS, DOG_GATES, TUNNELS } from './course.js?v=car1';
+import { makeTunnels } from './tunnel.js?v=car1';
+import { addSolid } from './world.js?v=car1';
+import { HOUSES, FACTORY, roadside, PLACES, SHOPS, CLOCK, LIGHT, BOATS, POSTS, CARDS } from './sites.js?v=car1';
+import { makeCards } from './cards.js?v=car1';
+import { buildTown, makeBus, SIGNS2, SIGNS3 } from './town.js?v=car1';
 
 const pt = (s, l) => { const p = place(s, l, {}); return { x: p.x, z: p.z, h: p.h, y: p.y }; };
 /** Places where nothing may grow. */

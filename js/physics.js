@@ -1,9 +1,9 @@
-// The motorcycle. Fixed 60 Hz ticks, each split into four smaller steps for the springs and the drivetrain.
+// The car. Fixed 60 Hz ticks, each split into four smaller steps for the springs and the drivetrain.
 // Knows nothing about rendering. Two sprung wheels, engine, clutch, gearbox, and a grip budget shared by driving, braking and turning.
-import { clamp, lerp, damp, smooth, wrapPi } from './math.js';
-import { at, place, project, roadOf } from './route.js';
-import { ground, hit, touch, clear, EDGE } from './world.js';
-import { torqueAt, RIDER_MASS, revs, ROLL } from './bikes.js';
+import { clamp, lerp, damp, smooth, wrapPi } from './math.js?v=car1';
+import { at, place, project, roadOf } from './route.js?v=car1';
+import { ground, hit, touch, clear, EDGE } from './world.js?v=car1';
+import { torqueAt, DRIVER_MASS, revs, ROLL } from './car-specs.js?v=car1';
 
 export const DT = 1 / 60, G = 9.81, CRASH_TIME = 3.1;
 const SUB = 4, dt = DT / SUB, RHO = 1.12, KIN = 0.84, RPM = 60 / (2 * Math.PI);
@@ -69,7 +69,7 @@ export function step(b, inp, env) {
   const S = b.spec; b.time += DT; b.grace = Math.max(0, b.grace - DT); b.bumpT = Math.max(0, b.bumpT - DT); b.wet = env.wet || 0;
   if (b.crash > 0) return crashStep(b, env);
   controls(b, inp, env);
-  const help = env.help ?? 0.6, assist = env.assist || 0, sure = Math.min(1, help / 0.6), v = Math.abs(b.v), M = S.mass + RIDER_MASS, tyres = lerp(0.6, 1, smooth(0, 0.7, Math.min(b.airF, b.airR))), mu = lerp(S.grip[b.surf], S.grip[b.surf + 'Wet'], clamp(b.wet)) * tyres;
+  const help = env.help ?? 0.6, assist = env.assist || 0, sure = Math.min(1, help / 0.6), v = Math.abs(b.v), M = S.mass + DRIVER_MASS, tyres = lerp(0.6, 1, smooth(0, 0.7, Math.min(b.airF, b.airR))), mu = lerp(S.grip[b.surf], S.grip[b.surf + 'Wet'], clamp(b.wet)) * tyres;
 
   // ---- hands: throttle rolls on and off, the clutch lever, and the automatic box when it is chosen
   let front = inp.front || 0, rear = inp.rear || 0; const nose = !!inp.stoppie && !b.air && (v > 5 || b.trick < -0.04) && v > 0.8, wheelie = !!inp.wheelie && !nose && b.running && front < 0.1;

@@ -1,8 +1,8 @@
 // Petrol from a friend. A rider with an empty tank asks by themselves when a friend stops close by; the friend presses the action button to give.
 // Messages can be lost or come twice, so a gift has a number: it is poured in once, and only leaves the giver's tank when the other side says it arrived.
-import { GIFT } from './needs.js';
+import { GIFT } from './needs.js?v=car1';
 export const REACH = 4.5; // metres between the bikes
-/** me: id. bike(): our motorcycle. friends(): [{ id, d metres, v }]. send(data). say(type, data): 'given' { id, l }, 'got' { id, l }, 'lost' { id }. now(): ms. */
+/** me: id. bike(): our car. friends(): [{ id, d metres, v }]. send(data). say(type, data): 'given' { id, l }, 'got' { id, l }, 'lost' { id }. now(): ms. */
 export function makeGifts({ me, bike, friends, send, say, now }) {
   const asks = new Map(), seen = new Map(), still = v => Math.abs(v) < 0.6, close = id => friends().find(f => f.id === id && f.d < REACH && still(f.v)); let askT = -1e9, out = null, n = 0;
   const g = {

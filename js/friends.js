@@ -1,20 +1,20 @@
 // Friends in the world: their bikes and riders, flames, sound, name tags, and what our own bike tells them.
-import { THREE, U } from './gfx.js';
-import { makeRider } from './rider.js';
-import { makeFlame } from './flame.js';
-import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js';
-import { makeBike, stand } from './physics.js';
-import { unpack } from './looks.js';
-import { enclosed } from './course.js';
-import { clamp, damp } from './math.js';
+import { THREE, U } from './gfx.js?v=car1';
+import { makeRider } from './rider.js?v=car1';
+import { makeFlame } from './flame.js?v=car1';
+import { makeGhost, makeSender, makeWalker, EVENTS } from './wire.js?v=car1';
+import { makeBike, stand } from './physics.js?v=car1';
+import { unpack } from './looks.js?v=car1';
+import { enclosed } from './course.js?v=car1';
+import { clamp, damp } from './math.js?v=car1';
 
 /** Places on the start line, two abreast. */
 export const SPOT = i => ({ s: 7.6 - (i >> 1) * 2.7, lat: i % 2 ? -0.35 : -1.85 });
-import { BIKES } from './bikes.js';
+import { CARS } from './car-specs.js?v=car1';
 export function makeFriends({ scene, audio, hq, coarse, onPop }) {
   const all = new Map(), send = makeSender(), tags = document.getElementById('tags'), V = new THREE.Vector3(), tip = new THREE.Vector3(), dir = new THREE.Vector3(), vel = new THREE.Vector3(); let sentT = 0, room = null, was = -1;
   function add(r) {
-    const look = unpack(r.look), spec = BIKES[look.bike], el = document.createElement('div'), name = document.createElement('b'), far = document.createElement('span'); el.append(name, far); el.hidden = true; tags.append(el); const rider = makeRider(scene, spec, { coarse, hq, lamp: false, look }), flame = makeFlame(scene), ghost = makeGhost(spec);
+    const look = unpack(r.look), spec = CARS[look.car], el = document.createElement('div'), name = document.createElement('b'), far = document.createElement('span'); el.append(name, far); el.hidden = true; tags.append(el); const rider = makeRider(scene, spec, { coarse, hq, lamp: false, look }), flame = makeFlame(scene), ghost = makeGhost(spec);
     const f = { id: r.id, spec, look: r.look, rider, flame, ghost, foot: makeWalker(), at: null, voice: null, el, name, far, queue: [], rtt: 120, d: 0, tun: 0, body: { solid: false, x: 0, y: 0, z: 0, h: 0, m: 0, v: 0, s: 0, lat: 0, scare: false }, park: null, blend: 0, shown: null, last: 0 }; all.set(r.id, f); place(f, r.slot); return f;
   }
   /** Before any news arrives a friend waits at their place on the start line. */
@@ -23,7 +23,7 @@ export function makeFriends({ scene, audio, hq, coarse, onPop }) {
   return {
     all, sender: send, get(id) { return all.get(id); },
     /** Match the riders on screen to the list in the lobby. */
-    roster(r, me) { room = r; const ids = new Set(); if (r) for (const x of r.riders) { if (x.id === me) continue; ids.add(x.id); let f = all.get(x.id); if (f && BIKES[unpack(x.look).bike] !== f.spec) { remove(x.id); f = null; } if (!f) f = add(x); else if (f.look !== x.look) { f.look = x.look; f.rider.wear(unpack(x.look)); } if (f.slot !== x.slot) place(f, x.slot); f.name.textContent = x.name; f.off = Boolean(x.off); } for (const id of [...all.keys()]) if (!ids.has(id)) remove(id); },
+    roster(r, me) { room = r; const ids = new Set(); if (r) for (const x of r.riders) { if (x.id === me) continue; ids.add(x.id); let f = all.get(x.id); if (f && CARS[unpack(x.look).bike] !== f.spec) { remove(x.id); f = null; } if (!f) f = add(x); else if (f.look !== x.look) { f.look = x.look; f.rider.wear(unpack(x.look)); } if (f.slot !== x.slot) place(f, x.slot); f.name.textContent = x.name; f.off = Boolean(x.off); } for (const id of [...all.keys()]) if (!ids.has(id)) remove(id); },
     line() { for (const f of all.values()) { f.ghost = makeGhost(f.spec); f.foot = makeWalker(); f.queue.length = 0; } send.reset(); },
     /** A message from a friend's bike. d: { i, s, e?, w?, r } */
     hear(d, now, rtt) { const f = all.get(d.i); if (!f) return null; f.rtt = clamp(+d.r || 120, 0, 1000); if (!f.ghost.take(d.s, now, clamp((rtt + f.rtt) / 2, 10, 300))) return null; f.foot.take(d.f, d.o, now); if (Array.isArray(d.e)) for (const e of d.e.slice(0, 12)) if (Array.isArray(e) && EVENTS[e[0]] && e.every(Number.isFinite)) f.queue.push({ type: EVENTS[e[0]], at: f.ghost.local(e[1]) + 110, a: clamp(e[2], 0, 20), n: clamp(e[3], 0, 1) }); return f; },
@@ -37,7 +37,7 @@ export function makeFriends({ scene, audio, hq, coarse, onPop }) {
       U.uPop.value.w = 0; const t = U.uTime.value;
       for (const f of all.values()) {
         const g = f.ghost, live = g.known, q = live ? g.step(now, dt, clamp((rtt + f.rtt) / 2, 10, 300)) : f.park, W = f.foot; f.p = q; W.step(now, dt); const seat = W.mode === 'pillion' ? (W.on === mine.id ? mine.p : all.get(W.on)?.p) : null, at = f.at = W.mode === 'walk' ? W : seat || q, d = Math.hypot(at.x - p.x, at.z - p.z), bikeD = Math.hypot(q.x - p.x, q.z - p.z), near = Math.min(d, bikeD) < far; f.d = d; f.soft = live ? q.soft || 0 : 0; f.rider.show(bikeD < far, d < far && W.act !== 7); f.lost = f.off || (playing && live && g.quiet(now) > 5000); const o = f.body; o.x = q.x; o.y = q.y; o.z = q.z; o.h = q.h; o.m = q.m; o.v = q.v; o.s = q.s; o.lat = q.lat; o.solid = playing && live && !f.lost && !g.away && !q.crash; o.scare = false;
-        if (near) { f.rider.update(dt, q, { throttle: q.thr || 0, steer: q.steer * 1.6 }, W); f.rider.root.updateMatrixWorld(true); f.rider.bike.tipAt(tip, dir); vel.set(Math.sin(q.h), 0, Math.cos(q.h)).multiplyScalar(q.v); }
+        if (near) { f.rider.update(dt, q, { throttle: q.thr || 0, steer: q.steer * 1.6 }, W); f.rider.root.updateMatrixWorld(true); f.rider.car.tipAt(tip, dir); vel.set(Math.sin(q.h), 0, Math.cos(q.h)).multiplyScalar(q.v); }
         // sound: left or right of the way we are looking
         if (playing && !f.voice && audio.on) f.voice = audio.voice(f.spec); const fx = q.x - cam.position.x, fz = q.z - cam.position.z, tx = at.x - cam.position.x, tz = at.z - cam.position.z, L = Math.hypot(fx, fz) || 1, e = cam.matrixWorld.elements, side = (fx * e[0] + fz * e[2]) / L, closing = (f.was === undefined ? 0 : (f.was - L) / Math.max(dt, 0.001)); f.was = L; f.cl = damp(f.cl || 0, clamp(closing, -60, 60), 5, dt); f.tun = damp(f.tun, enclosed(q.s, q.lat), 3, dt); f.voice?.set({ d: L, side, rpm: q.rpm || 0, load: q.load || 0, on: live && q.running && !f.lost, tunnel: Math.max(f.tun, tun * 0.6), closing: f.cl, quiet: quiet || !playing });
         for (let i = f.queue.length - 1; i >= 0; i--) { const v = f.queue[i]; if (v.at > now && v.at < now + 3000) continue; f.queue.splice(i, 1); if (!playing) continue; if (v.type === 'pop') { f.voice?.pop(clamp(v.a), v.n, level < 2); if (near && bikeD < 120) { f.flame.pop(clamp(v.a), v.n, f.spec.pop.size, level, Math.max(dark, f.tun * 0.8), vel); onPop(clamp(v.a), tip, dir, vel, d); } } else if (v.type === 'horn') { f.voice?.horn(); o.scare = true; } else if (v.type === 'crash') { f.voice?.crash(); } }

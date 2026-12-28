@@ -1,7 +1,7 @@
 // The rider's own needs: food, water and sleep, each 1 when full. They change the pay and the walk, never how the bike handles, and nobody comes to harm.
-import { clamp } from './math.js';
-import { DT } from './physics.js';
-import { RATE } from './clock.js';
+import { clamp } from './math.js?v=car1';
+import { DT } from './physics.js?v=car1';
+import { RATE } from './clock.js?v=car1';
 const USE = { food: 1 / 1200, water: 1 / 900, sleep: 1 / 1080 }, SLOW = 0.4; // of a full store, for each minute on the game's clock; the share used while asleep
 export const LOW = 0.25, WORN = 0.03, ROOM = 800;
 /** What each food stall serves. */

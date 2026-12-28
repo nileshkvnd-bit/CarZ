@@ -1,6 +1,6 @@
 // First person: the view from inside the helmet. The head levels itself against the lean and looks into the bend.
-import { THREE } from './gfx.js';
-import { clamp, damp, smooth } from './math.js';
+import { THREE } from './gfx.js?v=car1';
+import { clamp, damp, smooth } from './math.js?v=car1';
 const P = new THREE.Vector3();
 export function makeCockpit(rider) {
   const s = { yaw: 0, roll: 0, pitch: 0, fov: 81, bob: 0, vy: 0, y: 0 };

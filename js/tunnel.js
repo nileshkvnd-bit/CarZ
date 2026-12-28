@@ -1,9 +1,9 @@
 // Stone road tunnels: an arched lining, a portal wall at each end, and an earth bank over the top.
-import { THREE, Mesh3, U } from './gfx.js';
-import { at, place } from './route.js';
-import * as TR from './terrain.js';
-import { TUNNELS } from './course.js';
-import { hash, lerp, smooth } from './math.js';
+import { THREE, Mesh3, U } from './gfx.js?v=car1';
+import { at, place } from './route.js?v=car1';
+import * as TR from './terrain.js?v=car1';
+import { TUNNELS } from './course.js?v=car1';
+import { hash, lerp, smooth } from './math.js?v=car1';
 
 export function makeTunnels(grp, stone, turf) {
   const p = {};

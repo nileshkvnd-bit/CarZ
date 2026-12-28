@@ -47,10 +47,10 @@ test('the sea stops a bike, and it is stood up again on land', () => {
   const r = rig(), b = r.bike, p = place(4420, -30, {}); standAt(b, p.x, p.z, Math.PI / 2); r.log.length = 0; for (let i = 0; i < 900 && !r.has('crash', 'water'); i++) r.go(1 / 60, { throttle: 0.6 }); assert.ok(r.has('crash', 'water')); r.go(4); assert.ok(!ground(b.x, b.z, {}).water, 'dry'); assert.equal(b.surf === undefined, false);
 });
 
-import { makeGifts } from '../js/gifts.js'; import { roadDistance, nearest } from '../js/map.js'; import { BIKES } from '../js/bikes.js'; import { rng } from '../js/math.js';
+import { makeGifts } from '../js/gifts.js'; import { roadDistance, nearest } from '../js/map.js'; import { CARS } from '../js/car-specs.js'; import { rng } from '../js/math.js';
 /** Two riders side by side on a network that loses and doubles messages. */
 function pair(lose, twice, seed = 5) {
-  let t = 1000; const r = rng(seed), q = [], log = [], S = BIKES.sultan, B = { a: { fuel: 0, v: 0, crash: 0, spec: S }, b: { fuel: 5, v: 0, crash: 0, spec: S } }, G = {}, P = { d: 3 };
+  let t = 1000; const r = rng(seed), q = [], log = [], S = CARS.sultan, B = { a: { fuel: 0, v: 0, crash: 0, spec: S }, b: { fuel: 5, v: 0, crash: 0, spec: S } }, G = {}, P = { d: 3 };
   for (const id of ['a', 'b']) { const o = id === 'a' ? 'b' : 'a'; G[id] = makeGifts({ me: id, bike: () => B[id], friends: () => [{ id: o, d: P.d, v: B[o].v }], now: () => t, say: (type, d) => log.push(id + ':' + type), send: d => { for (let n = r() < twice ? 2 : 1; n--;) if (r() >= lose) q.push([t + 80, o, JSON.parse(JSON.stringify(d))]); } }); }
   return { B, G, P, log, run(sec) { for (const e = t + sec * 1000; t < e; t += 250) { G.a.tick(); G.b.tick(); for (const m of q.splice(0)) G[m[1]].hear(m[2]); } } };
 }

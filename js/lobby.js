@@ -1,8 +1,8 @@
 // The screens before a ride: rider and bike, riding with friends, and the lobby. Uses the small helpers from ui.js.
-import { BIKES, ORDER } from './bikes.js';
-import { WHO, GEAR, JACKET, HELMET, SWATCH, PAINT } from './looks.js';
-import { BODY } from './motorcycle.js';
-import { readCode } from './room.js';
+import { CARS, ORDER } from './car-specs.js?v=car1';
+import { WHO, GEAR, JACKET, HELMET, SWATCH, PAINT } from './looks.js?v=car1';
+import { CAR_BODY } from './cars.js?v=car1';
+import { readCode } from './room.js?v=car1';
 
 const PAINTS = { rust: 'Rust', red: 'Red', orange: 'Orange', sun: 'Yellow', lime: 'Green', teal: 'Teal', blue: 'Blue', snow: 'White', night: 'Black' };
 const peak = S => Math.max(...S.torque.map(([n, t]) => n * t / 9549)), off = S => (S.grip.earth + S.grip.mud + S.grip.sand) / 3, part = (v, a, b) => Math.max(0.06, Math.min(1, (v - a) / (b - a)));
@@ -26,9 +26,9 @@ export function lobbyPages({ el, btn, row, P, seg, body, api, open, ui }) {
     fill, fail(t) { error = t; busy = false; },
     pages: {
       garage() {
-        const L = api.me().look, set = (k, v) => api.setMe({ look: { [k]: v } }); const sheet = el('div', { className: 'facts', 'aria-live': 'polite' }), rack = el('div', { className: 'rack', role: 'group', 'aria-label': 'Car' }), tell = () => { const S = BIKES[api.me().look.bike]; sheet.replaceChildren(el('p', { text: S.about }), ...facts(S).map(([t, v]) => { const m = el('i'); m.style.transform = `scaleX(${v.toFixed(2)})`; return el('div', { role: 'img', 'aria-label': `${t} ${Math.round(v * 10)} of 10` }, el('span', { text: t }), el('div', {}, m)); }), el('small', { text: `${S.kind}, ${S.mass} kg, ${S.tank} litres, ${S.gears.length} gears` })); };
-        for (const id of ORDER) { const S = BIKES[id], b = el('button', { type: 'button', 'aria-pressed': String(id === L.bike), onclick: () => { api.click(); rack.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); api.setMe({ look: { bike: id, paint: S.paint } }); body.querySelectorAll('[aria-label="Car colour"] button').forEach((x, i) => x.setAttribute('aria-pressed', String(PAINT[i] === S.paint))); tell(); } }, el('b', { text: S.name.split(' ').slice(1).join(' ') }), el('span', { text: S.name.split(' ')[0] })); rack.append(b); } tell();
-        body.append(el('h2', { text: 'Driver and car' }), rack, sheet, swatches('Car colour', L.paint, PAINT.map(k => [k, PAINTS[k], ...BODY[k]]), v => set('paint', v)), field('Name', nameBox('nm1')), seg('Driver', L.who, WHO, v => set('who', v)), seg('Gear', L.gear, GEAR, v => set('gear', v)), swatches('Jacket', L.jacket, Object.entries(JACKET).map(([k, c]) => [k, cap(k), ...c]), v => set('jacket', v)), swatches('Skin', L.skin, Object.entries(SWATCH).map(([k, c], i) => [k, 'Tone ' + (i + 1), c]), v => set('skin', v)), row(btn('Done', ui.close, true)));
+        const L = api.me().look, set = (k, v) => api.setMe({ look: { [k]: v } }); const sheet = el('div', { className: 'facts', 'aria-live': 'polite' }), rack = el('div', { className: 'rack', role: 'group', 'aria-label': 'Car' }), tell = () => { const S = CARS[api.me().look.car]; sheet.replaceChildren(el('p', { text: S.about }), ...facts(S).map(([t, v]) => { const m = el('i'); m.style.transform = `scaleX(${v.toFixed(2)})`; return el('div', { role: 'img', 'aria-label': `${t} ${Math.round(v * 10)} of 10` }, el('span', { text: t }), el('div', {}, m)); }), el('small', { text: `${S.kind}, ${S.mass} kg, ${S.tank} litres, ${S.gears.length} gears` })); };
+        for (const id of ORDER) { const S = CARS[id], b = el('button', { type: 'button', 'aria-pressed': String(id === L.car), onclick: () => { api.click(); rack.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); api.setMe({ look: { car: id, paint: S.paint } }); body.querySelectorAll('[aria-label="Car colour"] button').forEach((x, i) => x.setAttribute('aria-pressed', String(PAINT[i] === S.paint))); tell(); } }, el('b', { text: S.name.split(' ').slice(1).join(' ') }), el('span', { text: S.name.split(' ')[0] })); rack.append(b); } tell();
+        body.append(el('h2', { text: 'Driver and car' }), rack, sheet, swatches('Car colour', L.paint, PAINT.map(k => [k, PAINTS[k], ...CAR_BODY[k]]), v => set('paint', v)), field('Name', nameBox('nm1')), seg('Driver', L.who, WHO, v => set('who', v)), seg('Gear', L.gear, GEAR, v => set('gear', v)), swatches('Jacket', L.jacket, Object.entries(JACKET).map(([k, c]) => [k, cap(k), ...c]), v => set('jacket', v)), swatches('Skin', L.skin, Object.entries(SWATCH).map(([k, c], i) => [k, 'Tone ' + (i + 1), c]), v => set('skin', v)), row(btn('Done', ui.close, true)));
       },
       friends() {
         busy = false;

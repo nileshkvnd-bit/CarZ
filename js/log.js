@@ -1,6 +1,6 @@
 // What a rider has done: metres ridden, places stopped at and trips made. Pure, so the tests run it. The same rules are in supabase/leaderboard.sql.
-import { placeAt } from './needs.js';
-import { PLACES } from './sites.js';
+import { placeAt } from './needs.js?v=car1';
+import { PLACES } from './sites.js?v=car1';
 export const TRIP = { metres: 3000, places: 2 }; // since the last trip was counted
 const IDS = new Set(PLACES.map(p => p.id)), num = v => (Number.isFinite(v) && v > 0 ? v : 0), ids = a => [...new Set(Array.isArray(a) ? a.filter(x => IDS.has(x)) : [])];
 export function makeLog(was) {

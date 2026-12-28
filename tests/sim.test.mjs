@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import * as TR from '../js/terrain.js'; import { buildSolids, ground, hit } from '../js/world.js'; TR.build(); buildSolids();
 import { makeRide, idle } from '../js/sim.js'; import { makeBot } from '../js/bot.js'; import { DT, G, rpm, stand, standAt, crash, CRASH_TIME } from '../js/physics.js';
-import { at, place, LENGTH } from '../js/route.js'; import { MOUNDS, LOGS } from '../js/course.js'; import { torqueAt, BIKES } from '../js/bikes.js';
+import { at, place, LENGTH } from '../js/route.js'; import { MOUNDS, LOGS } from '../js/course.js'; import { torqueAt, CARS } from '../js/car-specs.js';
 
 const EMPTY = 700; // straight, level village street
 /** A ride with no traffic and, unless told otherwise, the engine already running. */
@@ -22,7 +22,7 @@ test('car does not move with engine off: no push, no reverse, no creep; moves af
 });
 test('acceleration, top speed and engine braking are in the range of a sports sedan', () => {
   const r = rig({ help: 1 }), b = r.bike; stand(b, 385, 0); let t50, t80; for (let i = 0; i < 60 * 12 && !t80; i++) { r.go(DT, { throttle: 1 }); if (!t50 && b.v > 13.9) t50 = i / 60; if (b.v > 22.2) t80 = i / 60; }
-  let top = 0; const S = BIKES.sultan; for (let v = 5; v < 60; v += 0.2) { const f = Math.max(...S.gears.map(g => { const n = v / S.rR * g * 9.549; return n > S.limit ? 0 : torqueAt(S, n) * g * S.eff / S.rR; })); if (f > 0.56 * S.cda * v * v + 0.014 * (S.mass + 76) * G) top = v; }
+  let top = 0; const S = CARS.sultan; for (let v = 5; v < 60; v += 0.2) { const f = Math.max(...S.gears.map(g => { const n = v / S.rR * g * 9.549; return n > S.limit ? 0 : torqueAt(S, n) * g * S.eff / S.rR; })); if (f > 0.56 * S.cda * v * v + 0.014 * (S.mass + 76) * G) top = v; }
   const c = roll(rig(), 20); stand(c.bike, EMPTY, -1); roll(c, 20); c.go(2, {}); console.log('  0-50', t50?.toFixed(2), 's  0-80', t80?.toFixed(2), 's  top', (top * 3.6).toFixed(0), 'km/h  72 km/h then throttle shut 2 s:', (c.bike.v * 3.6).toFixed(0)); assert.ok(t50 > 2 && t50 < 4.5); assert.ok(t80 > 4 && t80 < 9.5); assert.ok(top * 3.6 > 180 && top * 3.6 < 260); assert.ok(c.bike.v < 19.6 && c.bike.v > 14);
 });
 test('braking: distance grows with speed, both brakes beat one, wet and grass are longer, front dips', () => {
