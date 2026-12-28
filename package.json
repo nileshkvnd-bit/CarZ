@@ -1,0 +1,11 @@
+{
+  "name": "riders-diary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Riders' Diary: a car road trip in Sri Lanka. Static site: no build step.",
+  "scripts": {
+    "start": "node tests/serve.mjs . 8080",
+    "test": "node --test tests/sim.test.mjs tests/friends.test.mjs tests/map.test.mjs tests/money.test.mjs tests/foot.test.mjs tests/photo.test.mjs tests/night.test.mjs tests/bikes.test.mjs tests/board.test.mjs"
+  }
+}

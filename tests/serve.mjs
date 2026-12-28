@@ -1,0 +1,3 @@
+import http from 'http';import fs from 'fs';import path from 'path';
+const root=process.argv[2],port=+process.argv[3];const T={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.css':'text/css','.jpg':'image/jpeg','.mp3':'audio/mpeg','.svg':'image/svg+xml','.json':'application/json'};
+http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);if(!path.resolve(f).startsWith(path.resolve(root))){s.writeHead(403);return s.end()}fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream','cache-control':'no-store'});s.end(d)})}).listen(port,'127.0.0.1');
